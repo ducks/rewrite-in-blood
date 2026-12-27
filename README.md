@@ -29,6 +29,10 @@ For real work substitute an external source and choose `--intent assessment-only
 
 ## Five-minute Order Desk repair
 
+![Order Desk replay. Alphabetical ties fail FIRST at stdout byte 2. Restoring insertion order passes 9 of 9 cases.](docs/order-desk.gif)
+
+[Terminal transcript](docs/order-desk.cast) · [Recorder](scripts/record-demo.py). The replay condenses JSON from a fresh run. GIF timing is adjusted for readability. Regenerate with Python, Pillow, Noto Sans Mono and the pinned compiler using `python3 scripts/record-demo.py target/release/rewrite-in-blood`.
+
 Use the pinned compiler and Python 3. The easiest setup from the repository is `nix develop .#full`, then repeat the Cargo build and PATH export above. With dependencies cached the exercises run offline. Use a fresh directory for each run.
 
 ```sh

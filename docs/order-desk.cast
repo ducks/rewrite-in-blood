@@ -1,0 +1,12 @@
+{"version": 2, "width": 90, "height": 15, "title": "Order Desk \u00b7 compact JSON replay"}
+[0.0, "o", "$ rewrite-in-blood example run python-order --output desk --json\r\n"]
+[4.584, "o", "  fresh curated native execution   \u00b7   replaying both builds\r\n"]
+[4.598, "o", "$ rewrite-in-blood verify desk --history negative --json\r\n"]
+[4.62, "o", "  FAIL   FIRST   \u00b7   stdout byte 2   \u00b7   exit 4\r\n"]
+[4.635, "o", "  source    1 \u00d7 vanilla    1 \u00d7 chocolate\r\n"]
+[4.647, "o", "  target    1 \u00d7 chocolate    1 \u00d7 vanilla\r\n"]
+[4.658, "o", "  Repair in the reference run\r\n"]
+[4.672, "o", "  \u2212 tie-break   a.name.cmp(b.name)\r\n"]
+[4.686, "o", "  + tie-break   a.first.cmp(b.first)\r\n"]
+[4.702, "o", "$ rewrite-in-blood verify desk --json\r\n"]
+[4.723, "o", "  PASS   9/9 cases   \u00b7   COUNT, FIRST, INVALID\r\n"]
