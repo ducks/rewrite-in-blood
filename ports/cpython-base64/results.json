@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "negative": {
+    "tools": {
+      "binary_sha256": "bd9e935eb75ad5443d88f048261b5c76bd95594130217a1fa64058b22763f5d8",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_OFFLINE": "1",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "CPython 3.14.10",
+      "schema_version": 1,
+      "source": [
+        "python3",
+        "-I",
+        "-B",
+        "-m",
+        "base64"
+      ],
+      "target": [
+        "./app"
+      ]
+    },
+    "source": {
+      "base64.py": {
+        "bytes": 22301,
+        "sha256": "87fca266896d1069fa218eafd976be35bca402b29fdf24bc2863f855e60c2027"
+      }
+    },
+    "target": {
+      "blood/main.blood": "74419586f773b87e2111b4030f1017fa91e84e16d060c05c626444fb3a2c8967",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "decode",
+        "flags",
+        "files",
+        "TTY",
+        "over 4096"
+      ],
+      "failures": [
+        {
+          "case": "bytes-58",
+          "difference": {
+            "byte": 76,
+            "field": "stdout",
+            "source": "MzQ1Njc4\nOQ==\n",
+            "source_byte": 10,
+            "target": "MzQ1Njc4OQ==\n",
+            "target_byte": 79
+          },
+          "input": "fixtures/bytes-58",
+          "property": "WRAP",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "bytes-114",
+          "difference": {
+            "byte": 76,
+            "field": "stdout",
+            "source": "MzQ1Njc4\nOTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "source_byte": 10,
+            "target": "MzQ1Njc4OTo7\nPD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "target_byte": 79
+          },
+          "input": "fixtures/bytes-114",
+          "property": "WRAP",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "bytes-115",
+          "difference": {
+            "byte": 76,
+            "field": "stdout",
+            "source": "MzQ1Njc4\nOTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "source_byte": 10,
+            "target": "MzQ1Njc4OTo7\nPD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "target_byte": 79
+          },
+          "input": "fixtures/bytes-115",
+          "property": "WRAP",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "bytes-256",
+          "difference": {
+            "byte": 76,
+            "field": "stdout",
+            "source": "MzQ1Njc4\nOTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "source_byte": 10,
+            "target": "MzQ1Njc4OTo7\nPD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "target_byte": 79
+          },
+          "input": "fixtures/bytes-256",
+          "property": "ALPHABET",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "bytes-4096",
+          "difference": {
+            "byte": 76,
+            "field": "stdout",
+            "source": "MzQ1Njc4\nOTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "source_byte": 10,
+            "target": "MzQ1Njc4OTo7\nPD0+P0BBQkNERUZHSElKS0xNTk9QUVJ",
+            "target_byte": 79
+          },
+          "input": "fixtures/bytes-4096",
+          "property": "WRAP",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        }
+      ],
+      "matched": 6,
+      "native_tests": null,
+      "origin": "supplied captures, execution unverified",
+      "policy": "exact",
+      "run": "negative",
+      "tested": [
+        "ALPHABET",
+        "EMPTY",
+        "PADDING",
+        "WRAP"
+      ],
+      "total": 11,
+      "untested": []
+    },
+    "contract": "4dd97a5eb8f05cfd3ded55705760320afd0b17000cf3e37e885f39d8ca1ffb28",
+    "cases": {
+      "bytes-0": "match",
+      "bytes-1": "match",
+      "bytes-2": "match",
+      "bytes-3": "match",
+      "bytes-56": "match",
+      "bytes-57": "match",
+      "bytes-58": "mismatch",
+      "bytes-114": "mismatch",
+      "bytes-115": "mismatch",
+      "bytes-256": "mismatch",
+      "bytes-4096": "mismatch"
+    }
+  },
+  "repaired": {
+    "tools": {
+      "binary_sha256": "d5b4226b23d023a4e9b25db30f81f1c711f43f158e7fe1d7db367a1f8c50621a",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_OFFLINE": "1",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "CPython 3.14.10",
+      "schema_version": 1,
+      "source": [
+        "python3",
+        "-I",
+        "-B",
+        "-m",
+        "base64"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+      }
+    },
+    "source": {
+      "base64.py": {
+        "bytes": 22301,
+        "sha256": "87fca266896d1069fa218eafd976be35bca402b29fdf24bc2863f855e60c2027"
+      }
+    },
+    "target": {
+      "blood/main.blood": "f7d65f99e96c2d0eebdb879ad58b1e1bdb0dd0ac14a62e09854e65870d3ca7f0",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "decode",
+        "flags",
+        "files",
+        "TTY",
+        "over 4096"
+      ],
+      "failures": [],
+      "matched": 11,
+      "native_tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+      },
+      "origin": "supplied captures, execution unverified",
+      "policy": "exact",
+      "run": "repaired",
+      "tested": [
+        "ALPHABET",
+        "EMPTY",
+        "PADDING",
+        "WRAP"
+      ],
+      "total": 11,
+      "untested": []
+    },
+    "contract": "4dd97a5eb8f05cfd3ded55705760320afd0b17000cf3e37e885f39d8ca1ffb28",
+    "cases": {
+      "bytes-0": "match",
+      "bytes-1": "match",
+      "bytes-2": "match",
+      "bytes-3": "match",
+      "bytes-56": "match",
+      "bytes-57": "match",
+      "bytes-58": "match",
+      "bytes-114": "match",
+      "bytes-115": "match",
+      "bytes-256": "match",
+      "bytes-4096": "match"
+    }
+  }
+}

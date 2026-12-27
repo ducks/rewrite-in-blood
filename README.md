@@ -45,6 +45,10 @@ The runner captures the original once, builds an alphabetical tie-break, checks 
 
 The runner creates a separate private rib-source-* sibling for the immutable source snapshot. Keep it with the workspace. Revalidation reads saved bytes and current files, with no compilation. For a fresh execution repeat example run with another output. For your own implementation follow the [capture protocol](docs/protocol.md).
 
+## Real utility migration
+
+Try the [CPython Base64 filter](ports/cpython-base64/README.md) to compare a native Blood implementation with the installed Python standard library CLI.
+
 ## Evidence from the reference runs
 
 Linux x86_64, CLI 0.1.0, Blood 0.0.23 build #1b505c10, store #ce5d0f30. The [pin](upstream/blood.lock.toml) records guidance revision f3fc22cb0beab5bef698feaf274a7d472deb61af. Each run executed a native source test, one Blood test, check, lint, native build and byte comparisons. The table counts one suite per example. The strict gate repeats each suite in a new directory.
