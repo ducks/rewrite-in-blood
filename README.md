@@ -23,11 +23,17 @@ rewrite-in-blood assess "$work/desk" --file main.py --file test_order.py
 rewrite-in-blood next "$work/desk"
 ```
 
+For project-local discovery run `rewrite-in-blood install "$work/desk"`. Use `--agent codex`, `--agent claude` or `--agent claux` to select one. Codex and Claude Code get local skill entries in .agents/skills and .claude/skills. Claux reads CLAUDE.md in trusted projects. All entries point to the workspace workflow. Repeating installation preserves matching files and refuses conflicting instructions. No home directory changes.
+
 Open the new directory in Claux, Codex, Claude Code or a Markdown-capable agent. Start with AGENTS.md. For a blind exercise give the agent the source directory and the [batch contract](solutions/python-order/contract.md) only. Keep solutions/ and the reference run out of its context. On reopening, run `rewrite-in-blood next .` there. The earliest missing evidence controls the next step. Without a reviewed feature map the recommendation is investigate.
 
 For real work substitute an external source and choose `--intent assessment-only`, `plan-only` or the default `port-one-slice`. Require a new output under an existing trusted parent. Use `--from rust`, `python` or `go` for the selected component. Stop if the only useful feature needs an unavailable backend, the owner cannot permit rollback or a platform requirement cannot be demonstrated. See the [stop review](docs/milestone-0.md). Try both synthetic judgments with `make demo`.
 
 ## Five-minute Order Desk repair
+
+![Order Desk replay. Alphabetical ties fail FIRST at stdout byte 2. Restoring insertion order passes 9 of 9 cases.](docs/order-desk.gif)
+
+[Terminal transcript](docs/order-desk.cast) · [Recorder](scripts/record-demo.py). The replay condenses JSON from a fresh run. GIF timing is adjusted for readability. Regenerate with Python, Pillow, Noto Sans Mono and the pinned compiler using `python3 scripts/record-demo.py target/release/rewrite-in-blood`.
 
 Use the pinned compiler and Python 3. The easiest setup from the repository is `nix develop .#full`, then repeat the Cargo build and PATH export above. With dependencies cached the exercises run offline. Use a fresh directory for each run.
 
@@ -44,6 +50,10 @@ rewrite-in-blood next .
 The runner captures the original once, builds an alphabetical tie-break, checks that FIRST fails, repairs the target and runs the tie first followed by the remaining cases. Read fixtures/tie, then compare captures/negative/{source,target}/tie/stdout. Both exit 0. Byte 2 is `v` versus `c`. The corrected secondary key is the first insertion index. Compare artifacts/history/negative.blood with blood/main.blood. Both versions, the raw failed observations and the successful comparison remain local. Append a comment to the **generated** blood/main.blood and run next again to see stale evidence.
 
 The runner creates a separate private rib-source-* sibling for the immutable source snapshot. Keep it with the workspace. Revalidation reads saved bytes and current files, with no compilation. For a fresh execution repeat example run with another output. For your own implementation follow the [capture protocol](docs/protocol.md).
+
+## Real utility migration
+
+Try the [CPython Base64 filter](ports/cpython-base64/README.md) to compare a native Blood implementation with the installed Python standard library CLI.
 
 ## Evidence from the reference runs
 

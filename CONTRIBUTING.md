@@ -1,6 +1,6 @@
 # Local development
 
-Use stable Rust (edition 2024) and Linux. make help lists targets. make setup fetches locked Cargo dependencies explicitly. Run make ci for fmt, check, Clippy, catalog and compiler-free tests. Run make verify-examples for the strict native gate with Python 3, go, rustc, cc and compatible Blood. A missing tool fails the gate. CI labels portable and dispatch-only full jobs separately. Only use a trusted isolated full runner for reviewed revisions.
+Use stable Rust (edition 2024) and Linux. make help lists targets. make setup fetches locked Cargo dependencies explicitly. Run make ci for fmt, check, Clippy, catalog and compiler-free tests. Run make verify-examples for the strict native gate with Python 3, go, rustc, cc and compatible Blood. A missing tool fails the gate. CI labels portable and automatic full jobs separately. Both run on disposable GitHub-hosted Linux runners with read-only repository access. The full job exercises the Nix package on pushes and pull requests.
 
 ## Toolchain
 

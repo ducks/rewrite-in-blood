@@ -1,16 +1,31 @@
-name: local checks
+name: Migration checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: migration-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   portable:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - run: make ci
   full:
-    if: github.event_name == 'workflow_dispatch' && vars.BLOOD_RUNNER == 'enabled'
-    runs-on: [self-hosted, blood-0.0.23]
+    name: Pinned Blood native comparisons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: make verify-examples
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v31
+      - run: nix flake check --no-write-lock-file
+      - run: nix build --no-write-lock-file
+      - name: Test the packaged executable twice with each source runtime
+        run: |
+          export BIN="$PWD/result/bin/rewrite-in-blood"
+          nix develop --no-write-lock-file .#full -c python3 tests/full.py

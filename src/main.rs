@@ -11,6 +11,7 @@ use std::{
 mod catalog;
 mod evidence;
 mod examples;
+mod install;
 #[derive(Subcommand)]
 enum Example {
     List,
@@ -40,6 +41,12 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    /// Install local discovery entries in an initialized migration workspace
+    Install {
+        workspace: PathBuf,
+        #[arg(long, value_enum, default_value = "all")]
+        agent: install::Agent,
+    },
     /// Run only embedded, reviewed examples
     Example {
         #[command(subcommand)]
@@ -128,6 +135,7 @@ enum Cmd {
 fn run(cmd: Cmd) -> Result<Value> {
     let c = catalog()?;
     Ok(match cmd {
+        Cmd::Install { workspace, agent } => install::install(&workspace, agent)?,
         Cmd::Example { action } => match action {
             Example::List => json!(examples::NAMES),
             Example::Run { name, output } => examples::run(&name, &output)?,

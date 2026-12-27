@@ -200,3 +200,27 @@ fn supplied_capture_regressions() {
     fs::remove_file(w.join("captures/fresh/source/x/stdout")).unwrap();
     run(&verify, 5);
 }
+#[test]
+fn install_locally() {
+    let tmp = setup();
+    let d = tmp.path();
+    cli(d, &INIT, 0);
+    let args = ["install", "out"];
+    assert_eq!(
+        cli(d, &["install", "out", "--agent", "claux"], 0)["created"],
+        0
+    );
+    let entry = d.join("out/.claude/skills/rib-port/SKILL.md");
+    fs::create_dir_all(entry.parent().unwrap()).unwrap();
+    fs::write(&entry, "mine").unwrap();
+    cli(d, &args, 5);
+    assert!(!d.join("out/.agents").exists());
+    assert_eq!(fs::read_to_string(&entry).unwrap(), "mine");
+    fs::remove_file(entry).unwrap();
+    assert_eq!(cli(d, &args, 0)["created"], 38);
+    assert_eq!(cli(d, &args, 0)["created"], 0);
+    for root in [".agents", ".claude"] {
+        let p = d.join("out").join(root).join("skills/rib-port");
+        assert!(p.join("../../../skills/rib-port/SKILL.md").is_file());
+    }
+}

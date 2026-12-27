@@ -1,0 +1,28 @@
+namespace app
+
+priv fn encode(data: [u8]) -> str {
+    let out = ""
+    let width: u64 = 57
+    loop (start: u64 = 0) {
+        if start >= data.len() { break }
+        let end = std.num.min(start + width, data.len())
+        out.push(std.enc.base64_str(data[start..end], .Standard))
+        out.push("\n")
+        continue(end)
+    }
+    out
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let input = std.sys.Stdio.read_all_bytes(4097)?
+        if input.len() > 4096 { return 2 }
+        std.sys.Stdio.write_out(encode(input.view_of()))?
+        0
+    }
+}
+
+test "binary padding and final newline" {
+    assert encode(b"") == ""
+    assert encode(b"\xff") == "/w==\n"
+}
