@@ -35,3 +35,7 @@ Author one SKILL.md per ID with simple name and description frontmatter matching
 ## Local release
 
 make dist builds and validates the release, archives the binary and licenses, checks SHA-256 and compares archive and packaged-crate catalogs. Check dist/ and target/package/. make docker-test builds a non-root CLI container and runs validate with networking disabled. The runtime contains no example toolchain. make clean removes Cargo outputs only. No publishing step.
+
+## Versioning
+
+Use [DateVer](https://date-ver.com/) with a UTC release day. Cargo versions use YYYYMMDD.N.0, where N starts at zero each day. Tag the tested commit with v followed by the Cargo version. For example, use v20261227.0.0 then v20261227.1.0. Keep historical evidence labeled with the CLI version that captured it.
