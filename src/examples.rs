@@ -1,7 +1,7 @@
 use super::*;
 use crate::{evidence::*, process::*};
 pub const NAMES: [&str; 3] = ["python-order", "rust-lease", "go-dispatch"];
-fn copy(prefix: &str, d: &Path) -> Result<()> {
+pub fn copy(prefix: &str, d: &Path) -> Result<()> {
     for (p, b) in ASSETS {
         if let Some(name) = p.strip_prefix(prefix) {
             write(d, name, b)?
@@ -9,7 +9,7 @@ fn copy(prefix: &str, d: &Path) -> Result<()> {
     }
     Ok(())
 }
-fn build(dir: &Path, exe: &Path, args: &[&str]) -> Result<String> {
+pub fn build(dir: &Path, exe: &Path, args: &[&str]) -> Result<String> {
     execute(dir, exe, args, &[], 120)?
         .success()
         .with_context(|| format!("blocked building {args:?}"))
@@ -18,6 +18,9 @@ fn capture(w: &Path, side: &str, dir: &Path, exe: &Path, args: &[&str], case: &C
     let data = read(w, &format!("fixtures/{}", case.id))?;
     let result = execute(dir, exe, args, &data, 5)?;
     let base = format!("captures/repaired/{side}/{}", case.id);
+    save(w, &base, &data, result)
+}
+pub fn save(w: &Path, base: &str, data: &[u8], result: Output) -> Result<()> {
     write(w, &format!("{base}/stdin"), data)?;
     write(w, &format!("{base}/stdout"), result.out)?;
     write(w, &format!("{base}/stderr"), result.err)?;

@@ -14,3 +14,5 @@ Say two tested ties passed and file permissions are unknown. Never call finite c
 Write report.md with reproduction, recommendation and next experiment. Stop at requested scope. Reopen assessment for changed goals.
 
 Next when applicable → [rewrite-in-blood](../rewrite-in-blood/SKILL.md)
+
+After a recheck compare `regression report OLD NEW` with `compatibility matrix --from rust --run OLD --run NEW`. Cite exact case IDs, compiler versions, exclusions and any conflicts. Keep an unresolved check visible even when totals agree. Record the reason and reviewer for any accepted divergence and keep the measured difference. For a downstream file use `export bloodwork NEW --output PUBLIC` and validate with `eval validate PUBLIC`. Stop on stale evidence. BW-006 simulations provide no model performance data.

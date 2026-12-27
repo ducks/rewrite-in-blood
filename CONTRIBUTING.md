@@ -39,3 +39,9 @@ make dist builds and validates the release, archives the binary and licenses, ch
 ## Versioning
 
 Use [DateVer](https://date-ver.com/) with a UTC release day. Cargo versions use YYYYMMDD.N.0, where N starts at zero each day. Tag the tested commit with v followed by the Cargo version. For example, use v20261227.0.0 then v20261227.1.0. Keep historical evidence labeled with the CLI version that captured it.
+
+## Adding a donor
+
+Choose a narrow licensed helper with a real caller. Pin the clean revision, retain the notice and document exact extraction in corpus/ID/README.md. Copy the unchanged helper to source/original.rs and call it from a std-only main.rs. Before porting, write contract.json following corpus/top. Register one property by adding its uppercase ID and promise to properties, then give it literal examples with that property ID. Include at least ten cases overall. Compute each sha256 over the exact UTF-8 input. Mark only public examples public. Null means status 2 and invalid plus LF on stderr.
+
+Add a native test and a Blood package with a single test. Record a unique correct substring, replacement, affected property and successful distinguishing case in mutation. Add the specimen to IDS in src/donor/mod.rs and review its exact file allowlist. Keep IDs unique and sorted. Run `bash scripts/assets.sh`, review assets.txt, then run `make ci donor-integration dist`. Check the compiled mutation and repair independently. Keep evaluator answers outside prepared agent directories. See [the workflow](docs/donors.md).

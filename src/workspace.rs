@@ -145,18 +145,24 @@ fn publish(root: &Path, dest: &Path) -> Result<()> {
 fn publish(_: &Path, _: &Path) -> Result<()> {
     bail!("blocked: exclusive workspace creation requires Linux")
 }
+const LEGACY: &str = "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71";
 pub fn metadata(w: &Path) -> Result<Value> {
     let m = get(w, "migration.json")?;
     guide(string(&m, "from")?)?;
     ensure!(
-        m["catalog"] == revision() && m["upstream"] == pin()?.revision,
+        (m["catalog"] == revision() || m["catalog"] == LEGACY) && m["upstream"] == pin()?.revision,
         "catalog or pin changed"
     );
     ensure!(
         matches!(
             string(&m, "intent")?,
             "assessment-only" | "plan-only" | "port-one-slice"
-        ) && m["version"] == VERSION
+        ) && (m["version"] == VERSION
+            || (m["catalog"] == LEGACY
+                && matches!(
+                    m["version"].as_str(),
+                    Some("0.1.0" | "20261227.0.0" | "20261227.1.0")
+                )))
             && m["revision"].is_string(),
         "invalid migration metadata"
     );
@@ -167,15 +173,23 @@ pub fn metadata(w: &Path) -> Result<Value> {
     );
     Ok(m)
 }
+fn legacy_asset(path: &str, data: &[u8]) -> Result<bool> {
+    let hashes: Value = serde_json::from_slice(asset("corpus/v1-skills.json")?)?;
+    Ok(hashes[path] == hash(data))
+}
 pub fn check(w: &Path) -> Result<()> {
-    metadata(w)?;
+    let legacy = metadata(w)?["catalog"] == LEGACY;
     for (p, b) in ASSETS {
         if p.starts_with("skills")
             || p.starts_with("guides/")
             || p.starts_with("upstream/")
             || p.starts_with("schemas/")
         {
-            ensure!(read(w, p)? == *b, "changed asset {p}")
+            let data = read(w, p)?;
+            ensure!(
+                data == *b || (legacy && legacy_asset(p, &data)?),
+                "changed asset {p}"
+            )
         }
     }
     for p in ["contracts", "compatibility", "inventory", "evidence"] {
@@ -218,7 +232,15 @@ struct Review {
     benefit: String,
     features: Vec<[String; 9]>,
 }
-pub fn assess(w: &Path, mut files: Vec<String>, review: Option<&Path>) -> Result<Value> {
+pub fn assess(w: &Path, files: Vec<String>, review: Option<&Path>) -> Result<Value> {
+    assess_with(w, files, review, None)
+}
+pub fn assess_with(
+    w: &Path,
+    mut files: Vec<String>,
+    review: Option<&Path>,
+    lead: Option<Value>,
+) -> Result<Value> {
     let m = metadata(w)?;
     let src = Path::new(string(&m, "source")?);
     let r = if let Some(p) = review {
@@ -296,6 +318,12 @@ pub fn assess(w: &Path, mut files: Vec<String>, review: Option<&Path>) -> Result
             blockers.push(id.clone())
         }
         rows.push(json!({"id":id,"responsibility":responsibility,"source":file,"candidate":candidate,"status":state,"evidence":evidence,"uncertainty":uncertainty,"fallback":fallback,"impact":impact}));
+    }
+    if let Some(record) = lead {
+        let id = string(&record, "capability")?.to_string();
+        blockers.push(id.clone());
+        critical_gap = true;
+        rows.push(json!({"id":id,"status":"unknown","evidence":record,"impact":"critical","uncertainty":"Check actual caller requirements, domain and compiler locally"}));
     }
     let (decision, reason) = if stop {
         ("retain", "required_dependency_unavailable")

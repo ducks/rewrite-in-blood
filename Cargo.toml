@@ -5,7 +5,7 @@ repository="https://github.com/ducks/rewrite-in-blood"
 edition="2024"
 license="MIT"
 description="Local evidence and agent skills for bounded Blood migrations"
-include=["assets.txt","src/**","build.rs","skills/**","skills.json","guides/**","templates/**","schemas/**","upstream/**","examples/**","solutions/**","tests/**","README.md","LICENSE"]
+include=["assets.txt","corpus/**","src/**","build.rs","skills/**","skills.json","guides/**","templates/**","schemas/**","upstream/**","examples/**","solutions/**","tests/**","README.md","LICENSE"]
 autoexamples=false
 
 [dependencies]

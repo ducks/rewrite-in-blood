@@ -6,6 +6,10 @@ tmp=$(mktemp -d)
 mkdir "$tmp/$name"
 cp LICENSE README.md target/release/rewrite-in-blood "$tmp/$name/"
 cp upstream/anomaly/LICENSE "$tmp/$name/ANOMALY-LICENSE"
+for donor in corpus/*/source/LICENSE; do
+  id=$(basename "$(dirname "$(dirname "$donor")")")
+  cp "$donor" "$tmp/$name/$id-LICENSE"
+done
 tar -C "$tmp" -czf "dist/$name.tar.gz" "$name"
 (cd dist && sha256sum "$name.tar.gz" >"$name.tar.gz.sha256" && sha256sum -c "$name.tar.gz.sha256")
 mkdir "$tmp/unpacked"

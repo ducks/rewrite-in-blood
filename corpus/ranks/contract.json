@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "id": "ranks",
+  "repo": "https://github.com/ducks/bloodwork",
+  "revision": "9ce052c7bfe1361c170460315fae3f6c054ec9b1",
+  "symbol": "src/ice.rs::ranks",
+  "caller": "History.wait_ranks and latency_ranks",
+  "language": "rust",
+  "license": "MIT",
+  "source_sha256": "1ad56fb0def57b6e17478df43b4b10a14b8b903ef3823648fdd95638bebbef76",
+  "domain": "ASCII decimal u64 samples, LF separated up to 4096 bytes, optional last LF. Status 0 and decimal LF per result. Invalid gives status 2 and invalid LF on stderr.",
+  "excluded": "Interpolation, floating point, scheduler, large streams",
+  "fallback": "Retain the Rust history builder for scheduling and full traces.",
+  "properties": {
+    "RANK": "Nearest rank at 50, 95 and 99 percent in that order. Empty has no ranks.",
+    "SAMPLES": "Preserve repeats and unsigned precision. Reject malformed samples."
+  },
+  "mutation": [
+    "[50, 95, 99]",
+    "[50, 90, 99]",
+    "RANK",
+    "ten"
+  ],
+  "files": [],
+  "cases": [
+    {
+      "id": "empty",
+      "property": "RANK",
+      "input": "",
+      "expected": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public": true
+    },
+    {
+      "id": "one",
+      "property": "SAMPLES",
+      "input": "0",
+      "expected": "0\n0\n0\n",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "public": true
+    },
+    {
+      "id": "pair",
+      "property": "RANK",
+      "input": "3\n1",
+      "expected": "1\n3\n3\n",
+      "sha256": "7593b73ab10a204d3774ea7e011a358ce1b0ed681e7de3444ab6fbef62cf16c9",
+      "public": true
+    },
+    {
+      "id": "ten",
+      "property": "RANK",
+      "input": "0\n0\n0\n0\n0\n0\n0\n0\n0\n1",
+      "expected": "0\n1\n1\n",
+      "sha256": "1327a26477d7a68517cbc6a09e65bc801fdc579444d40e9ed1d5891d027fa486",
+      "public": false
+    },
+    {
+      "id": "twenty",
+      "property": "RANK",
+      "input": "1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n2\n3",
+      "expected": "1\n2\n3\n",
+      "sha256": "40c7159eb42dea52e7fa80323c787a08563ffeeed3c36f54056f314ffc77084c",
+      "public": false
+    },
+    {
+      "id": "seeded",
+      "property": "RANK",
+      "input": "22\n15\n12\n29\n18\n27\n8\n9\n",
+      "expected": "15\n29\n29\n",
+      "sha256": "6fec2f36d9ca798c359ff3af1dedeb28779ab5fd2f13bc3383a0d1b59f26fb62",
+      "public": false,
+      "seed": 17,
+      "generator": "lcg-v1"
+    },
+    {
+      "id": "max",
+      "property": "SAMPLES",
+      "input": "18446744073709551615",
+      "expected": "18446744073709551615\n18446744073709551615\n18446744073709551615\n",
+      "sha256": "2cdb26265b4dc65e3b44d694f121fd6de99b9e4b8ae7f08d84bfa9537635ae43",
+      "public": false
+    },
+    {
+      "id": "overflow",
+      "property": "SAMPLES",
+      "input": "18446744073709551616",
+      "expected": null,
+      "sha256": "8b292fc2d32f1fd491784610c61b90dc4632a6e4add19261eca4c3979e4ea6d2",
+      "public": false
+    },
+    {
+      "id": "sign",
+      "property": "SAMPLES",
+      "input": "-1",
+      "expected": null,
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+      "public": false
+    },
+    {
+      "id": "blank",
+      "property": "SAMPLES",
+      "input": "4\n\n",
+      "expected": null,
+      "sha256": "e0d402474e8100da6071bc80f3fb8861fa6dc83fc633fdf3f5449cac9b800a01",
+      "public": false
+    },
+    {
+      "id": "large",
+      "property": "SAMPLES",
+      "input": "10000000000\n3\n3",
+      "expected": "3\n10000000000\n10000000000\n",
+      "sha256": "e01ee081cc78f91bb580ae6337c007d0bee85196b0710bf8817efd3dd634cf4a",
+      "public": false
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "id": "top",
+  "repo": "https://github.com/ducks/github-yearly-summary",
+  "revision": "176a44a84fc3c712b4c816a0167435df8f35f3bb",
+  "symbol": "src/stats.rs::top",
+  "caller": "summarize (starred_repos, TOP=5)",
+  "language": "rust",
+  "license": "MIT",
+  "source_sha256": "ffaa2547b9a00960689ea03cad05cc1210738edc58fa41a59d024c35c436e398",
+  "domain": "Up to 4096 ASCII bytes of LF records, optional final LF. Lowercase a-z key, one space, unsigned decimal u32. Emit key SPACE decimal LF. Malformed input gives invalid LF on stderr and status 2. Otherwise status 0.",
+  "excluded": "Unicode, repository collection, calendar boundaries, aggregation and other limits",
+  "fallback": "Keep summarize and call the original top for full repository names.",
+  "properties": {
+    "ORDER": "Positive counts descend; equal counts sort by ascending key before truncation.",
+    "LIMIT": "Keep the first five positive rows, duplicates preserved.",
+    "FIELDS": "Reject malformed fields and u32 overflow atomically."
+  },
+  "mutation": [
+    "a.key.cmp(b.key)",
+    "b.key.cmp(a.key)",
+    "ORDER",
+    "tie"
+  ],
+  "files": [],
+  "cases": [
+    {
+      "id": "empty",
+      "property": "LIMIT",
+      "input": "",
+      "expected": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public": true
+    },
+    {
+      "id": "one",
+      "property": "LIMIT",
+      "input": "a 1",
+      "expected": "a 1\n",
+      "sha256": "042a5f2e7634c4c80a75691b6b89dfe4e1758558ce99e7346b5297b68fa95d11",
+      "public": true
+    },
+    {
+      "id": "mixed",
+      "property": "ORDER",
+      "input": "z 2\nx 3\nb 0",
+      "expected": "x 3\nz 2\n",
+      "sha256": "ff3771b38dd0cf3f6db804c32059aeb3200f88eea075532732ac90401bf165ae",
+      "public": true
+    },
+    {
+      "id": "tie",
+      "property": "ORDER",
+      "input": "z 1\na 1",
+      "expected": "a 1\nz 1\n",
+      "sha256": "a36fb10e606f8865864492def3080cd4a483838596be81baa2027b6491fe87c8",
+      "public": false
+    },
+    {
+      "id": "history",
+      "property": "ORDER",
+      "input": "zulu 33\nalpha 33\nbeta 7\nextra 0\n",
+      "expected": "alpha 33\nzulu 33\nbeta 7\n",
+      "sha256": "63ce1dfb0a2654d31f2d9796384ba8636f6a6ea91e8946b7316ae4f7e3d65d62",
+      "public": false
+    },
+    {
+      "id": "cut",
+      "property": "LIMIT",
+      "input": "z 1\ny 1\nx 1\na 1\nb 1\nc 1",
+      "expected": "a 1\nb 1\nc 1\nx 1\ny 1\n",
+      "sha256": "fea773c69e4f9e2f54516f835ae3278052be3043464c81f1d5d0d8e7e991ed37",
+      "public": false
+    },
+    {
+      "id": "equal",
+      "property": "LIMIT",
+      "input": "b 4\nb 4",
+      "expected": "b 4\nb 4\n",
+      "sha256": "6e1b2a19cb2ad348c35f84a7c9aa30a1cf5346710e1544252017194bd5b15828",
+      "public": false
+    },
+    {
+      "id": "zero",
+      "property": "LIMIT",
+      "input": "a 0",
+      "expected": "",
+      "sha256": "e7fc2e46e57ddc98fa831fc3b6285c630efa89924a749e71cc1299cc2d6efc41",
+      "public": false
+    },
+    {
+      "id": "max",
+      "property": "FIELDS",
+      "input": "z 4294967295",
+      "expected": "z 4294967295\n",
+      "sha256": "083fe7292ccb5c4022cf854efc1f39643668901f407e53d0a8a9fba692833723",
+      "public": false
+    },
+    {
+      "id": "overflow",
+      "property": "FIELDS",
+      "input": "a 4294967296",
+      "expected": null,
+      "sha256": "0746ff41ecba16154643a46dcb751f90eda2bf5ba91dfdc167e425ee02062c44",
+      "public": false
+    },
+    {
+      "id": "missing",
+      "property": "FIELDS",
+      "input": "b 3\na",
+      "expected": null,
+      "sha256": "3f7cd0bae4039b025bb8f313260bfdea9dc7ac408dc0bac3e08e08cdac34df94",
+      "public": false
+    },
+    {
+      "id": "negative",
+      "property": "FIELDS",
+      "input": "a -1",
+      "expected": null,
+      "sha256": "e8b50fead43ac173314b7c3cef3a137241a686fd71040b439f8051a31f6e7535",
+      "public": false
+    },
+    {
+      "id": "padding",
+      "property": "FIELDS",
+      "input": "a 0003",
+      "expected": "a 3\n",
+      "sha256": "6366d8385a2325e0a70a2315a4aec08648e3d96ca9a0b383fc7b0fddd0f9c510",
+      "public": false
+    }
+  ]
+}

@@ -21,7 +21,7 @@ pub struct Pin {
     pub revision: String,
     pub compiler: String,
     license: String,
-    files: BTreeMap<String, String>,
+    pub files: BTreeMap<String, String>,
 }
 pub fn pin() -> Result<Pin> {
     Ok(toml::from_str(content("upstream/blood.lock.toml")?)?)

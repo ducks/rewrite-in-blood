@@ -14,3 +14,5 @@ Extract a parser while keeping mandatory credential storage. A package with a si
 Write assessment.md with benefit, rollback and proceed, extract, investigate or retain reasons. Stop on retain or assessment-only. Spike unknown blockers in isolation.
 
 Next when applicable → [rib-inventory](../rib-inventory/SKILL.md)
+
+For a registry lead, inspect `compatibility show top.ORDER --run OLD`. Compare the caller, domain, version, target and exclusions with the requirement. A matching package name alone proves nothing. A Unicode caller still needs investigation even after ASCII ranking passed. Record the gap with `assess . --capability top.ORDER --requirement 'Unicode collation' --observation OLD`. Require a fresh local case. Retaining a resolver can be the right decision. Document the decoded value interface and how to restore the original caller.

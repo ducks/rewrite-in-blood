@@ -1,7 +1,8 @@
 use std::{env, fs, path::Path};
 fn main() {
+    println!("cargo:rerun-if-changed=assets.txt");
     let mut body = String::from("&[");
-    for file in include_str!("assets.txt").lines() {
+    for file in fs::read_to_string("assets.txt").unwrap().lines() {
         assert!(
             Path::new(file)
                 .components()
