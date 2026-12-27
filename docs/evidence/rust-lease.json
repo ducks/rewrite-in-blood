@@ -1,0 +1,213 @@
+{
+  "version": "0.1.0",
+  "upstream": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+  "catalog": "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71",
+  "schema_version": 1,
+  "slice": "rust-lease",
+  "negative": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [
+        {
+          "case": "tie",
+          "difference": {
+            "byte": 0,
+            "field": "stdout",
+            "source": "on-time\n",
+            "source_byte": 111,
+            "target": "late\n",
+            "target_byte": 108
+          },
+          "input": "fixtures/tie",
+          "property": "DEADLINE",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "zero",
+          "difference": {
+            "byte": 0,
+            "field": "stdout",
+            "source": "on-time\n",
+            "source_byte": 111,
+            "target": "late\n",
+            "target_byte": 108
+          },
+          "input": "fixtures/zero",
+          "property": "DEADLINE",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "upper",
+          "difference": {
+            "byte": 0,
+            "field": "stdout",
+            "source": "on-time\n",
+            "source_byte": 111,
+            "target": "late\n",
+            "target_byte": 108
+          },
+          "input": "fixtures/upper",
+          "property": "DEADLINE",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        }
+      ],
+      "matched": 8,
+      "native_tests": {
+        "blood": "not run",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "negative",
+      "tested": [
+        "DEADLINE",
+        "INVALID",
+        "STALE"
+      ],
+      "total": 11,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "fce0c51baf9de01912da66aacd55c22967984f04da619a02bf3f08e98391f19b",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "a5602afa436ab48dbf4a3a5969d1a5dd65c4394b9b84f8a02cf0367a1a58c1bc",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "schema_version": 1,
+      "source": [
+        "./original"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "not run",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "before": "match",
+      "tie": "mismatch",
+      "after": "match",
+      "early": "match",
+      "both": "match",
+      "zero": "mismatch",
+      "upper": "mismatch",
+      "overflow": "match",
+      "digits": "match",
+      "missing": "match",
+      "oversize": "match"
+    }
+  },
+  "source": {
+    "lib.rs": {
+      "bytes": 969,
+      "sha256": "89207eb50dfc462c9f68ecfdebf44a53dd8630ccb21cfbc42f80705dd9e8fe47"
+    },
+    "main.rs": {
+      "bytes": 471,
+      "sha256": "981963a638f6d9125f30477b4178b54aec1bb0c4dc07e3e51e9aebde247a6f89"
+    }
+  },
+  "contract": "34f99d8dccd227df661610bff1d15c558fec65dad1efb25311aabe2fb9304c55",
+  "spec": "8807ac91553e4d88099e513db5afafde6ac962cd8fcef0baeba8f143f252bb99",
+  "policy": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+  "repaired": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [],
+      "matched": 11,
+      "native_tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "repaired",
+      "tested": [
+        "DEADLINE",
+        "INVALID",
+        "STALE"
+      ],
+      "total": 11,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "3a9fa25e2de05437f8a7e43539a6238025d10e1e7c7fbcf209860688551625e5",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "dc2142a6e00f6b7f28b0147a203af0a2c79d269fca9ac0ca1976f71a278e6623",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "schema_version": 1,
+      "source": [
+        "./original"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "before": "match",
+      "tie": "match",
+      "after": "match",
+      "early": "match",
+      "both": "match",
+      "zero": "match",
+      "upper": "match",
+      "overflow": "match",
+      "digits": "match",
+      "missing": "match",
+      "oversize": "match"
+    }
+  }
+}

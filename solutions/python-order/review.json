@@ -1,0 +1,32 @@
+{
+  "goal": "Compare one bounded batch",
+  "files": [
+    "main.py",
+    "test_order.py"
+  ],
+  "benefit": "Isolate deterministic logic",
+  "features": [
+    [
+      "batch",
+      "transform stdin",
+      "main.py",
+      "Blood std",
+      "documented_only",
+      "official skill",
+      "pipe errors",
+      "keep original",
+      "slice"
+    ],
+    [
+      "caller",
+      "operate",
+      "main.py",
+      "existing process",
+      "retained",
+      "contract",
+      "deployment",
+      "keep original",
+      "outside"
+    ]
+  ]
+}

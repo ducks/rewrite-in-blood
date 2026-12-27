@@ -1,0 +1,61 @@
+namespace app
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(4097)?
+        if data.len() <= 4096 {
+            if (try data.to_str()) is .Ok(text) {
+                if solve(text) is .Some(result) {
+                    std.sys.Stdio.write_out(result)?
+                    return 0
+                }
+            }
+        }
+        std.sys.Stdio.write_err_bytes("invalid\n")?
+        2
+    }
+}
+
+priv fn number(field: str) -> Option<u64> {
+    if field.is_empty() { return .None }
+    let value: u64 = 0
+    for i in 0..field.len() {
+        let digit = field.byte(i)
+        if digit < 48 || digit > 57 { return .None }
+        value = value * 10 + digit.to_u64() - 48
+        if value > 999999 { return .None }
+    }
+    .Some(value)
+}
+
+priv fn unframe(text: str) -> str {
+    if text.ends_with("\n") { return text[0..text.len()-1].clone() }
+    text.clone()
+}
+
+@derive(Copy)
+priv enum Decision { Stale, OnTime, Late }
+
+priv fn decide(current: u64, generation: u64, deadline: u64, arrival: u64) -> Decision {
+    if current != generation { return .Stale }
+    if arrival <= deadline { .OnTime } else { .Late }
+}
+
+priv fn solve(text: str) -> Option<str> {
+    let fields = unframe(text).split(" ")
+    if fields.len() != 4 { return .None }
+    let values: Vec<u64> = []
+    for field in fields {
+        let .Some(n) = number(field) else { return .None }
+        values.push(n)
+    }
+    match decide(values[0], values[1], values[2], values[3]) {
+        .Stale => .Some("stale\n"),
+        .OnTime => .Some("on-time\n"),
+        .Late => .Some("late\n"),
+    }
+}
+
+test "inclusive" {
+    assert decide(1, 1, 9, 9) is .OnTime
+}

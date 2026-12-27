@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "rewrite-in-blood",
+      "description": "Route a migration or resume after context loss",
+      "requires": [],
+      "kind": "workflow"
+    },
+    {
+      "name": "rib-assess",
+      "description": "Decide whether moving a boundary is worthwhile",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-inventory",
+      "description": "Trace caller-visible responsibilities",
+      "requires": [
+        "rib-assess"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-characterize",
+      "description": "Freeze observable source behavior",
+      "requires": [
+        "rib-inventory"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-specify",
+      "description": "Turn observations into durable properties",
+      "requires": [
+        "rib-characterize"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-plan",
+      "description": "Design a reversible slice",
+      "requires": [
+        "rib-specify"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-port",
+      "description": "Implement one reviewed Blood boundary",
+      "requires": [
+        "rib-plan"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-verify",
+      "description": "Compare independent raw observations",
+      "requires": [
+        "rib-port"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-repair",
+      "description": "Reduce a regression without moving the goal",
+      "requires": [
+        "rib-verify"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-review",
+      "description": "Judge residual risk and reversibility",
+      "requires": [
+        "rib-verify"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-report",
+      "description": "Summarize support without overclaiming",
+      "requires": [
+        "rib-review"
+      ],
+      "kind": "stage"
+    },
+    {
+      "name": "rib-services",
+      "description": "Isolate effects behind replaceable inputs",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-ownership",
+      "description": "Preserve aliases and resource lifetimes",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-errors",
+      "description": "Preserve the failure channel",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-types",
+      "description": "Make invalid states and bounds explicit",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-concurrency",
+      "description": "Separate ordering promises from scheduling",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-dependencies",
+      "description": "Decide what stays outside the port",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-testing",
+      "description": "Design evidence with explicit limits",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-nix",
+      "description": "Reproduce a clean toolchain boundary",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    }
+  ],
+  "guides": [
+    "python",
+    "rust",
+    "go"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "slice": "python-order",
+  "policy": "exact",
+  "properties": [
+    "COUNT",
+    "FIRST",
+    "INVALID"
+  ],
+  "cases": [
+    {
+      "id": "blank",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "repeat",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "tie",
+      "property": "FIRST",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "spaces",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "accent",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "case",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "invalid",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "crlf",
+      "property": "COUNT",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "oversize",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    }
+  ],
+  "excluded": [
+    "deployment",
+    "file permissions",
+    "concurrent callers"
+  ]
+}

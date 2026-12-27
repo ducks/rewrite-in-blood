@@ -1,0 +1,17 @@
+schema_version = 2
+status = "draft"
+what = "Identify the smallest valuable slice"
+why = "Preserve observable behavior"
+how = "Characterize callers and compare independent runs"
+backup = "Retain the current implementation"
+
+[context]
+scope = ["One reviewed component"]
+non_goals = ["Deployment"]
+inputs = "Reviewed fixtures"
+outputs = "Observations"
+acceptance = ["Compare exact streams and status"]
+tests = ["rewrite-in-blood verify ."]
+evidence = []
+risks = ["Unknown platform support"]
+open_questions = ["Which caller?"]

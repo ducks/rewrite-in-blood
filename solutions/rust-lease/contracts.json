@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "slice": "rust-lease",
+  "policy": "exact",
+  "properties": [
+    "DEADLINE",
+    "INVALID",
+    "STALE"
+  ],
+  "cases": [
+    {
+      "id": "before",
+      "property": "DEADLINE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "tie",
+      "property": "DEADLINE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "after",
+      "property": "DEADLINE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "early",
+      "property": "STALE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "both",
+      "property": "STALE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "zero",
+      "property": "DEADLINE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "upper",
+      "property": "DEADLINE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "overflow",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "digits",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "missing",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "oversize",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    }
+  ],
+  "excluded": [
+    "deployment",
+    "file permissions",
+    "concurrent callers"
+  ]
+}

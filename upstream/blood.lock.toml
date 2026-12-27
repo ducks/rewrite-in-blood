@@ -1,0 +1,11 @@
+repository = "https://github.com/anomalyco/blood"
+revision = "f3fc22cb0beab5bef698feaf274a7d472deb61af"
+license = "MIT"
+compiler = "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)"
+[files]
+"LICENSE" = "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021"
+"skills/blood/SKILL.md" = "4851a33595502a1d8053eb8aea4c6f9e1593cd7fb7e7bdaab6b60e3dc0432c47"
+"skills/blood/references/language.md" = "580c6d7e52ea8e0d1fec79953d367de87168fa09aa637801313552d23c4a0bd0"
+"skills/blood/references/traps.md" = "a9d10a0f53e74d2928d096fe7a1e7562f38136d0f4894bd13ec7886fee3a0b90"
+"skills/blood/references/errors.md" = "e5727aeae46e29d9a03a2dc267176110bcb01baa8a6bff7db5c638d5eca1c2ae"
+"docs/guide/packages.md" = "829bc45ec1390d3a13899e8bfc572faf3319806a10e05e09b7fab195cc3fe29b"

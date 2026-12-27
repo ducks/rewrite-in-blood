@@ -1,0 +1,16 @@
+*
+!src/
+!Cargo.toml
+!Cargo.lock
+!README.md
+!LICENSE
+!assets.txt
+!build.rs
+!skills.json
+!skills/
+!guides/
+!schemas/
+!templates/
+!examples/
+!solutions/
+!upstream/

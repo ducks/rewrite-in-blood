@@ -1,0 +1,5 @@
+# The Delivery Window
+
+Operation Soft Serve could supply current generation, completion generation, deadline and arrival as four single-space separated ASCII decimals with optional final LF. Each is 0..999999 inclusive, leading zeros allowed. Time is integer milliseconds from a shared epoch. STALE generation mismatch wins over time. DEADLINE includes equality. Output stale, on-time or late with LF. Thus 1 1 9 9 is on-time. Supply timestamps at the caller. No live clock, scheduler, Bloodwork dependency or persistence.
+
+INVALID malformed input including invalid UTF-8 or over 4096 bytes gives status 2, empty stdout and exactly invalid plus LF on stderr. Success gives status 0 and empty stderr. Fresh batch per process, no files, network, wall clock or external dependencies beyond runtime and std. No intentional deviations. Limit to working pipes and bounded input, exclude resource exhaustion. Roll back by continuing to invoke the original. Acceptance is the example run and saved verification in README.md.

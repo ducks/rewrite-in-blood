@@ -1,0 +1,17 @@
+schema_version = 2
+status = "draft"
+what = "Order Desk UTF-8 count and stable ranking"
+why = "Extract one deterministic transformation"
+how = "Validate before emitting and retain insertion sequence"
+backup = "Continue invoking Python main.py"
+
+[context]
+scope = ["COUNT", "FIRST", "INVALID"]
+non_goals = ["Persistent orders", "Deployment"]
+inputs = "At most 4096 bytes of UTF-8, one product per LF"
+outputs = "Count TAB name LF, or status 2 and invalid on stderr"
+acceptance = ["All nine reviewed cases match including status and stderr", "Alphabetical ties fail FIRST"]
+tests = ["rewrite-in-blood example run python-order --output desk"]
+evidence = ["desk/artifacts/history/negative.json", "desk/artifacts/evidence.json"]
+risks = ["Pre-alpha toolchain", "No live pipe failure testing"]
+open_questions = ["Who owns caller integration?"]

@@ -1,0 +1,32 @@
+{
+  "goal": "Compare one bounded batch",
+  "files": [
+    "main.go",
+    "main_test.go"
+  ],
+  "benefit": "Isolate deterministic logic",
+  "features": [
+    [
+      "batch",
+      "transform stdin",
+      "main.go",
+      "Blood std",
+      "documented_only",
+      "official skill",
+      "pipe errors",
+      "keep original",
+      "slice"
+    ],
+    [
+      "caller",
+      "operate",
+      "main.go",
+      "existing process",
+      "retained",
+      "contract",
+      "deployment",
+      "keep original",
+      "outside"
+    ]
+  ]
+}

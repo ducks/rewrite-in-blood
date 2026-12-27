@@ -1,0 +1,211 @@
+{
+  "version": "0.1.0",
+  "upstream": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+  "catalog": "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71",
+  "schema_version": 1,
+  "slice": "go-dispatch",
+  "negative": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [
+        {
+          "case": "tie",
+          "difference": {
+            "byte": 0,
+            "field": "stdout",
+            "source": "z\na\n",
+            "source_byte": 122,
+            "target": "a\nz\n",
+            "target_byte": 97
+          },
+          "input": "fixtures/tie",
+          "property": "SEQUENCE",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "ties",
+          "difference": {
+            "byte": 0,
+            "field": "stdout",
+            "source": "z\na\nx\nb\n",
+            "source_byte": 122,
+            "target": "a\nz\nb\nx\n",
+            "target_byte": 97
+          },
+          "input": "fixtures/ties",
+          "property": "SEQUENCE",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "burst",
+          "difference": {
+            "byte": 1,
+            "field": "stdout",
+            "source": "az\nas\nal\nae\nbx\nbq\nbj\nbc\ncv\nco\nch\nca\nd",
+            "source_byte": 122,
+            "target": "ae\nal\nas\naz\nbc\nbj\nbq\nbx\nca\nch\nco\ncv\nd",
+            "target_byte": 101
+          },
+          "input": "fixtures/burst",
+          "property": "ORDER",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        }
+      ],
+      "matched": 6,
+      "native_tests": {
+        "blood": "not run",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "negative",
+      "tested": [
+        "DUPLICATE",
+        "INVALID",
+        "ORDER",
+        "SEQUENCE"
+      ],
+      "total": 9,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "3250df71f756423121d30eea5b4fff880ad689547f6d92587600a993640b1c84",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "ef4d6bd589d3da0824e22f551d66a514f6a39e840565294ab3841fc209f82c18",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "go version go1.27.4-X:nodwarf5 linux/amd64",
+      "schema_version": 1,
+      "source": [
+        "./original"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "not run",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "blank": "match",
+      "tie": "mismatch",
+      "order": "match",
+      "ties": "mismatch",
+      "duplicate": "match",
+      "malformed": "match",
+      "timestamp": "match",
+      "burst": "mismatch",
+      "oversize": "match"
+    }
+  },
+  "source": {
+    "main.go": {
+      "bytes": 1139,
+      "sha256": "778eee811f7d5344dd3cabffe2d856fec8988f1240893c0bf6a285a86151cdb9"
+    },
+    "main_test.go": {
+      "bytes": 221,
+      "sha256": "b6920db846b7a3987e5d2fc1804b9f663d4bd9d9b8ed6aca1da5f2e0791ab3a8"
+    }
+  },
+  "contract": "f7bf28ab8221cfba2215e90362c5a4d0f1b3ecfa780ea4bb737b387b23b14419",
+  "spec": "98447b4bbcab761dbb4a706abdf51d8237ba89c2f17effef503f3b5831487594",
+  "policy": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+  "repaired": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [],
+      "matched": 9,
+      "native_tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "repaired",
+      "tested": [
+        "DUPLICATE",
+        "INVALID",
+        "ORDER",
+        "SEQUENCE"
+      ],
+      "total": 9,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "4da07d5e0c9fc3f9fca69447e07cd7780b9519310f6129d4599e8d36e6fc8a6d",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "73e67789c9e752e2c54f8b8816c5a55e83c99e6b397b08200c70a140f7fc8371",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "go version go1.27.4-X:nodwarf5 linux/amd64",
+      "schema_version": 1,
+      "source": [
+        "./original"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "blank": "match",
+      "tie": "match",
+      "order": "match",
+      "ties": "match",
+      "duplicate": "match",
+      "malformed": "match",
+      "timestamp": "match",
+      "burst": "match",
+      "oversize": "match"
+    }
+  }
+}

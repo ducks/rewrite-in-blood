@@ -1,0 +1,7 @@
+# Rust boundary
+
+Read Cargo workspace members, default and optional features, target cfgs, build scripts and proc macros without running them. Trace trait dispatch, derives, iterator short circuiting, serialization defaults, From conversions and panic paths. Check debug versus release integer overflow. Isolate unsafe or platform-dependent code. Retain drivers until ABI and cancellation on async future drop are characterized.
+
+In a disposable copy of examples/rust-lease run `rustc --edition=2021 --test main.rs -o tests`, `./tests`, then `rustc --edition=2021 main.rs -o original` and `./original < INPUT`. Decision::Stale maps to .Stale before comparison. OnTime includes equality. Rust parse returns None for malformed fields. Blood solve returns .None and main owns stderr and status 2. A supplied millisecond value keeps clocks outside. Test previous generation plus late arrival and 1000000 rejection.
+
+Trace borrows across iterator boundaries. Cloning a shared view can hide later mutations and pay a full allocation per call. Test through the original owner. Inventory Drop order on early returns and ensure cleanup on both success and failure. UTF-8 byte indexing can panic mid-codepoint and OsString need not be Unicode. Keep native path operations until byte behavior is proven. See [ownership and variants](../upstream/anomaly/skills/blood/references/language.md) and [traps](../upstream/anomaly/skills/blood/references/traps.md). Other mappings are conceptual.

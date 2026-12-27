@@ -1,0 +1,70 @@
+# Rewrite in Blood
+
+*Some patients are better left alone.*
+
+Start with a working program and a reason to change it. The CLI creates a private workspace, selects guidance, fingerprints reviewed files and compares saved observations. Your agent reads the program, judges feasibility and writes Blood. Only the three built-in exercises execute code. They use hand-authored reference ports. No translation service, deployment, model credentials or global agent setup.
+
+## Start without Blood
+
+On x86_64 Linux use stable Rust with Cargo and a linker, or enter `nix develop`. The first dependency fetch needs a cache or network. Once built, the binary embeds its own catalog.
+
+```sh
+cargo build --locked
+export PATH="$PWD/target/debug:$PATH"
+rewrite-in-blood doctor
+rewrite-in-blood validate
+rewrite-in-blood tree
+rewrite-in-blood show rib-assess
+rewrite-in-blood guide python
+rewrite-in-blood context rib-port --from python --with rib-services
+work=$(mktemp -d)
+rewrite-in-blood init --source ./examples/python-order --from python --output "$work/desk"
+rewrite-in-blood assess "$work/desk" --file main.py --file test_order.py
+rewrite-in-blood next "$work/desk"
+```
+
+Open the new directory in Claux, Codex, Claude Code or a Markdown-capable agent. Start with AGENTS.md. For a blind exercise give the agent the source directory and the [batch contract](solutions/python-order/contract.md) only. Keep solutions/ and the reference run out of its context. On reopening, run `rewrite-in-blood next .` there. The earliest missing evidence controls the next step. Without a reviewed feature map the recommendation is investigate.
+
+For real work substitute an external source and choose `--intent assessment-only`, `plan-only` or the default `port-one-slice`. Require a new output under an existing trusted parent. Use `--from rust`, `python` or `go` for the selected component. Stop if the only useful feature needs an unavailable backend, the owner cannot permit rollback or a platform requirement cannot be demonstrated. See the [stop review](docs/milestone-0.md). Try both synthetic judgments with `make demo`.
+
+## Five-minute Order Desk repair
+
+Use the pinned compiler and Python 3. The easiest setup from the repository is `nix develop .#full`, then repeat the Cargo build and PATH export above. With dependencies cached the exercises run offline. Use a fresh directory for each run.
+
+```sh
+work=$(mktemp -d)
+rewrite-in-blood example run python-order --output "$work/order"
+cd "$work/order"
+rewrite-in-blood verify . --history negative  # expected exit 4
+rewrite-in-blood verify .
+rewrite-in-blood report . --json
+rewrite-in-blood next .
+```
+
+The runner captures the original once, builds an alphabetical tie-break, checks that FIRST fails, repairs the target and runs the tie first followed by the remaining cases. Read fixtures/tie, then compare captures/negative/{source,target}/tie/stdout. Both exit 0. Byte 2 is `v` versus `c`. The corrected secondary key is the first insertion index. Compare artifacts/history/negative.blood with blood/main.blood. Both versions, the raw failed observations and the successful comparison remain local. Append a comment to the **generated** blood/main.blood and run next again to see stale evidence.
+
+The runner creates a separate private rib-source-* sibling for the immutable source snapshot. Keep it with the workspace. Revalidation reads saved bytes and current files, with no compilation. For a fresh execution repeat example run with another output. For your own implementation follow the [capture protocol](docs/protocol.md).
+
+## Evidence from the reference runs
+
+Linux x86_64, CLI 0.1.0, Blood 0.0.23 build #1b505c10, store #ce5d0f30. The [pin](upstream/blood.lock.toml) records guidance revision f3fc22cb0beab5bef698feaf274a7d472deb61af. Each run executed a native source test, one Blood test, check, lint, native build and byte comparisons. The table counts one suite per example. The strict gate repeats each suite in a new directory.
+
+| Example and runtime | Broken matches | Repaired matches | Tested properties | First tie difference |
+|---|---:|---:|---:|---|
+| [python-order](solutions/python-order/contract.md) · Python 3.14.10 | 6/9 | 9/9 | 3 | FIRST byte 2 |
+| [rust-lease](solutions/rust-lease/contract.md) · rustc 1.100.1 | 8/11 | 11/11 | 3 | DEADLINE byte 0 |
+| [go-dispatch](solutions/go-dispatch/contract.md) · Go 1.27.4 | 6/9 | 9/9 | 4 | SEQUENCE byte 0 |
+
+For Delivery Window, strict less-than emits late at equality. Restore less-than-or-equal after checking generation. For Dispatch Queue, sorting IDs moves a before z. Restore acceptance sequence as secondary key. Keep the original two-order input. The generated burst uses 100 records, timestamp (17 × index) modulo 7, ID from ascending blocks of 26 and descending letters within each block.
+
+```sh
+work=$(mktemp -d)
+rewrite-in-blood example run rust-lease --output "$work/lease"
+rewrite-in-blood example run go-dispatch --output "$work/queue"
+```
+
+These samples exclude production integration, file permissions and concurrent callers. No independent agent trial was performed. Blood is pre-alpha. Keep credential handling and unaudited crypto or TLS out of production ports.
+
+See [development and releases](CONTRIBUTING.md), [precedents](docs/precedents.md), [evidence and safety](docs/protocol.md) and [roadmap](ROADMAP.md).
+
+The [saved run summaries](docs/evidence/) include source and target identities, every case decision and the original counterexamples. Use example run to regenerate a workspace with the raw streams. These summaries alone cannot be verified as captures.

@@ -1,0 +1,10 @@
+schema_version = 2
+status = "draft"
+what = "Order Desk batch"
+why = "Preserve stable ties across a bounded parser change"
+
+[[steps]]
+order = 1
+spec = "migration"
+summary = "Count a single bounded stdin batch"
+depends_on = []

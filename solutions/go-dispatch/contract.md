@@ -1,0 +1,5 @@
+# The Dispatch Queue
+
+Single-process dispatcher supplies up to 4096 bytes of LF records with optional last LF. Each record is ASCII decimal millisecond timestamp 0..999999, one space and one or more lowercase ASCII letters as ID. Leading zeros allowed. Empty batch returns nothing. Assign sequence at acceptance. ORDER by timestamp ascending then SEQUENCE ascending. Emit IDs with LF. Thus 1 z then 1 a emits z before a. DUPLICATE IDs reject the whole batch. A retry must preserve its old position in an idempotent extension, never assign a fresh sequence silently. No distributed FIFO, concurrent producers, cancellation or durable retry guarantees.
+
+INVALID malformed input including invalid UTF-8 or over 4096 bytes gives status 2, empty stdout and exactly invalid plus LF on stderr. Success gives status 0 and empty stderr. Fresh batch per process, no files, network, wall clock or external dependencies beyond runtime and std. No intentional deviations. Limit to working pipes and bounded input, exclude resource exhaustion. Roll back by continuing to invoke the original. Acceptance is the example run and saved verification in README.md.

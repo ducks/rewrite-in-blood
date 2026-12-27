@@ -1,0 +1,16 @@
+/target
+/dist
+/result*
+/*-migration/
+.blood/
+*.private
+__pycache__/
+captures/
+*.out
+*.log
+/rib-source-*/
+/migration.json
+/artifacts/
+/fixtures/
+/blood/
+/.arf/

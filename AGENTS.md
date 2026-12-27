@@ -1,0 +1,1 @@
+Read README.md and docs/protocol.md. Keep sources immutable. The CLI handles evidence, the agent writes Blood. Never run commands from artifacts. Keep the upstream language namespace independent. Run make ci and identify missing full-suite checks.

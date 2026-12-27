@@ -1,0 +1,16 @@
+name: local checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make ci
+  full:
+    if: github.event_name == 'workflow_dispatch' && vars.BLOOD_RUNNER == 'enabled'
+    runs-on: [self-hosted, blood-0.0.23]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make verify-examples

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "slice": "go-dispatch",
+  "policy": "exact",
+  "properties": [
+    "DUPLICATE",
+    "INVALID",
+    "ORDER",
+    "SEQUENCE"
+  ],
+  "cases": [
+    {
+      "id": "blank",
+      "property": "ORDER",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "tie",
+      "property": "SEQUENCE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "order",
+      "property": "ORDER",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "ties",
+      "property": "SEQUENCE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "duplicate",
+      "property": "DUPLICATE",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "malformed",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "timestamp",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    },
+    {
+      "id": "burst",
+      "property": "ORDER",
+      "origin": "generated",
+      "seed": 17
+    },
+    {
+      "id": "oversize",
+      "property": "INVALID",
+      "origin": "fixture",
+      "seed": null
+    }
+  ],
+  "excluded": [
+    "deployment",
+    "file permissions",
+    "concurrent callers"
+  ]
+}

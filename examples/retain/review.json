@@ -1,0 +1,1 @@
+{"goal":"Replace only credential access while preserving the required backend and no bridge","files":["dependencies.txt"],"benefit":"None under this constraint","features":[["credential-store","authenticate","dependencies.txt","none permitted","incompatible","synthetic backend has no available binding","future bridge approval","keep original","critical"]]}

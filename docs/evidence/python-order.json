@@ -1,0 +1,213 @@
+{
+  "version": "0.1.0",
+  "upstream": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+  "catalog": "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71",
+  "schema_version": 1,
+  "slice": "python-order",
+  "negative": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [
+        {
+          "case": "tie",
+          "difference": {
+            "byte": 2,
+            "field": "stdout",
+            "source": "1\tvanilla\n1\tchocolate\n",
+            "source_byte": 118,
+            "target": "1\tchocolate\n1\tvanilla\n",
+            "target_byte": 99
+          },
+          "input": "fixtures/tie",
+          "property": "FIRST",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "spaces",
+          "difference": {
+            "byte": 2,
+            "field": "stdout",
+            "source": "1\tice  cream\n1\tIce\n",
+            "source_byte": 105,
+            "target": "1\tIce\n1\tice  cream\n",
+            "target_byte": 73
+          },
+          "input": "fixtures/spaces",
+          "property": "COUNT",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        },
+        {
+          "case": "case",
+          "difference": {
+            "byte": 2,
+            "field": "stdout",
+            "source": "1\ta\n1\tA\n",
+            "source_byte": 97,
+            "target": "1\tA\n1\ta\n",
+            "target_byte": 65
+          },
+          "input": "fixtures/case",
+          "property": "COUNT",
+          "reproduce": "rewrite-in-blood verify . --history negative",
+          "source_exit": 0,
+          "target_exit": 0
+        }
+      ],
+      "matched": 6,
+      "native_tests": {
+        "blood": "not run",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "negative",
+      "tested": [
+        "COUNT",
+        "FIRST",
+        "INVALID"
+      ],
+      "total": 9,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "c9863eab3d8b63333db59509d8f35310f0eea42b5d9e0adf74d02501148660d3",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "5e4b43782dedb48c96960c88e195b39c0dc918b6daf9d91f396e20ecffab3750",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "Python 3.14.10",
+      "schema_version": 1,
+      "source": [
+        "python3",
+        "-B",
+        "main.py"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "not run",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "blank": "match",
+      "repeat": "match",
+      "tie": "mismatch",
+      "spaces": "mismatch",
+      "accent": "match",
+      "case": "mismatch",
+      "invalid": "match",
+      "crlf": "match",
+      "oversize": "match"
+    }
+  },
+  "source": {
+    "main.py": {
+      "bytes": 593,
+      "sha256": "505dbb143b828175d90ffb9fcf57f32f72e86b1cc948f7a957e0932694cbf755"
+    },
+    "test_order.py": {
+      "bytes": 98,
+      "sha256": "0dfa5f19bf872f15953586d7eac98ec32a10f006baf26e7d494c63c0bc98ad5a"
+    }
+  },
+  "contract": "974667a288a9304d5de9bf0c91d363942b657ca85f6f92ec2ea5c53656bcdb8d",
+  "spec": "ca47427644d418463f7da608aaa99929bf83457bc6d9f5daaa7952f2e740b44c",
+  "policy": "fa79d4746c21cd960a17b92db8976ddef95a7e20b590721f8e0fa7847a05e486",
+  "repaired": {
+    "summary": {
+      "approved_changes": [],
+      "excluded": [
+        "deployment",
+        "file permissions",
+        "concurrent callers"
+      ],
+      "failures": [],
+      "matched": 9,
+      "native_tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      },
+      "origin": "curated native execution",
+      "policy": "exact",
+      "run": "repaired",
+      "tested": [
+        "COUNT",
+        "FIRST",
+        "INVALID"
+      ],
+      "total": 9,
+      "untested": []
+    },
+    "target": {
+      "blood/main.blood": "c705f4866ee56998d822b4148088b5bcc6fc788661e63c24f8d881840b4a3fa2",
+      "blood/package.blood": "f797708489485a137269ca6f278abc2941eb55ad55e357bed05295ac3a3ba54a"
+    },
+    "tools": {
+      "binary_sha256": "4e58dfafb6d8e41d0e28a179ef7c093b8d8fc9d4db1ba1f770b39a48b873fe3c",
+      "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+      "environment": {
+        "BLOOD_CACHE_DIR": "isolated",
+        "BLOOD_CALLS": "off",
+        "BLOOD_OFFLINE": "1",
+        "BLOOD_TOOLCHAIN": "local",
+        "BLOOD_TOOLCHAIN_AUTO": "0",
+        "GOCACHE": "temporary",
+        "GOENV": "off",
+        "GOPROXY": "off",
+        "GOTOOLCHAIN": "local",
+        "HOME": "temporary",
+        "LC_ALL": "C"
+      },
+      "runtime": "Python 3.14.10",
+      "schema_version": 1,
+      "source": [
+        "python3",
+        "-B",
+        "main.py"
+      ],
+      "target": [
+        "./app"
+      ],
+      "tests": {
+        "blood": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "source": "passed"
+      }
+    },
+    "decisions": {
+      "blank": "match",
+      "repeat": "match",
+      "tie": "match",
+      "spaces": "match",
+      "accent": "match",
+      "case": "match",
+      "invalid": "match",
+      "crlf": "match",
+      "oversize": "match"
+    }
+  }
+}

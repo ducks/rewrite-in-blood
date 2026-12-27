@@ -1,0 +1,10 @@
+schema_version = 2
+status = "draft"
+what = "Assess migration value"
+why = "Limit risk to callers"
+
+[[steps]]
+order = 1
+spec = "migration"
+summary = "Isolate a testable boundary"
+depends_on = []
