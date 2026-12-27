@@ -1,0 +1,35 @@
+name: Blood compatibility gap
+description: Report an unsupported feature or behavior mismatch.
+title: '[compatibility] '
+body:
+- type: markdown
+  attributes:
+    value: This issue is public. Remove credentials, customer data and private paths.
+      Keep migration.json and raw captures local.
+- type: textarea
+  attributes:
+    label: Required behavior
+    description: Which observable property does the caller need?
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Observed behavior
+    description: Include the first differing byte, status or compiler diagnostic and
+      a minimal synthetic input.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Fallback
+    description: What can remain in the original program? What would resolve this
+      gap?
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Reproduction
+    description: Give the CLI and Blood versions, OS and minimal commands to reproduce
+      on public or synthetic data.
+  validations:
+    required: true

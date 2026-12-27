@@ -1,0 +1,34 @@
+name: Migration report
+description: Share a port, extraction or decision to retain the original.
+title: '[migration] '
+body:
+- type: markdown
+  attributes:
+    value: This issue is public. Remove credentials, customer data and private paths.
+      Keep migration.json and raw captures local.
+- type: textarea
+  attributes:
+    label: Boundary
+    description: Which source language, caller and behavior did you evaluate?
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Decision
+    description: What did you choose and why? Include rollback and any retained components.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Evidence
+    description: List tested properties, case counts, known mismatches and untested
+      behavior. Distinguish recorded captures from a fresh execution.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Reproduction
+    description: Give the CLI and Blood versions, OS and minimal commands to reproduce
+      on public or synthetic data.
+  validations:
+    required: true
