@@ -23,6 +23,8 @@ rewrite-in-blood assess "$work/desk" --file main.py --file test_order.py
 rewrite-in-blood next "$work/desk"
 ```
 
+For project-local discovery run `rewrite-in-blood install "$work/desk"`. Use `--agent codex`, `--agent claude` or `--agent claux` to select one. Codex and Claude Code get local skill entries in .agents/skills and .claude/skills. Claux reads CLAUDE.md in trusted projects. All entries point to the workspace workflow. Repeating installation preserves matching files and refuses conflicting instructions. No home directory changes.
+
 Open the new directory in Claux, Codex, Claude Code or a Markdown-capable agent. Start with AGENTS.md. For a blind exercise give the agent the source directory and the [batch contract](solutions/python-order/contract.md) only. Keep solutions/ and the reference run out of its context. On reopening, run `rewrite-in-blood next .` there. The earliest missing evidence controls the next step. Without a reviewed feature map the recommendation is investigate.
 
 For real work substitute an external source and choose `--intent assessment-only`, `plan-only` or the default `port-one-slice`. Require a new output under an existing trusted parent. Use `--from rust`, `python` or `go` for the selected component. Stop if the only useful feature needs an unavailable backend, the owner cannot permit rollback or a platform requirement cannot be demonstrated. See the [stop review](docs/milestone-0.md). Try both synthetic judgments with `make demo`.
