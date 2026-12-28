@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "id": "dns",
+  "repo": "https://github.com/ducks/mailops",
+  "revision": "37c722e63b9b290f9d0955e1ee56391fb39b827c",
+  "symbol": "crates/mailops/src/doctor/dns.rs::normalized",
+  "caller": "Observed::selector",
+  "language": "rust",
+  "license": "MIT",
+  "source_sha256": "81dc6f9bbd2c1adb0cb469ff1878ac35f213be980f41e8d264a97635f2d7a5e8",
+  "domain": "Decoded printable ASCII values, LF separated up to 4096 bytes, optional final LF. Status 0 and empty streams. Write records.txt with LF per value. Empty input means no values.",
+  "excluded": "Wire decoding, joining chunks, Unicode normalization, comparing hostnames, network lookup",
+  "fallback": "Keep Observed::selector and the original resolver for wire data.",
+  "properties": {
+    "UNIQUE": "Deduplicate identical values including nonadjacent repeats.",
+    "ORDER": "Byte ordering preserves case, dots, quotes and spaces.",
+    "FILE": "Create records.txt even for an empty set."
+  },
+  "mutation": [
+    "if i == 0 || rows[i] != rows[i-1]",
+    "if i >= 0",
+    "UNIQUE",
+    "repeat"
+  ],
+  "files": [
+    "records.txt"
+  ],
+  "cases": [
+    {
+      "id": "empty",
+      "property": "FILE",
+      "input": "",
+      "expected": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public": true
+    },
+    {
+      "id": "one",
+      "property": "FILE",
+      "input": "x",
+      "expected": "x\n",
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "public": true
+    },
+    {
+      "id": "pair",
+      "property": "ORDER",
+      "input": "x\na",
+      "expected": "a\nx\n",
+      "sha256": "04444197bfc190ef0ade64a83200eee3fc04264b355953c63d7736937c4c6a06",
+      "public": true
+    },
+    {
+      "id": "repeat",
+      "property": "UNIQUE",
+      "input": "x\nx",
+      "expected": "x\n",
+      "sha256": "0fa0afceda852933329a907713f232a16021cb26bf1395108ceba7b5c81259c7",
+      "public": false
+    },
+    {
+      "id": "apart",
+      "property": "UNIQUE",
+      "input": "x\na\nx",
+      "expected": "a\nx\n",
+      "sha256": "60059b99f88e96743eb847549fbd2c9426a7aeb607e2950ade4ecdd17547dd3c",
+      "public": false
+    },
+    {
+      "id": "dots",
+      "property": "ORDER",
+      "input": "a.\na",
+      "expected": "a\na.\n",
+      "sha256": "d92938742bde536a24a882dade1373ac4ca6888f8438fae18e55de5107dfa87c",
+      "public": false
+    },
+    {
+      "id": "case",
+      "property": "ORDER",
+      "input": "a\nA",
+      "expected": "A\na\n",
+      "sha256": "31d1e2a824c46c7db74e65c5e5ca9328dbf4dd8c79c01e61f494616a34467bbd",
+      "public": false
+    },
+    {
+      "id": "chunks",
+      "property": "ORDER",
+      "input": "\"v\" \"1\"\nv1",
+      "expected": "\"v\" \"1\"\nv1\n",
+      "sha256": "a6fea46143a8570f8e06626f210764083ec2551f1f015c818951f70e69516728",
+      "public": false
+    },
+    {
+      "id": "space",
+      "property": "ORDER",
+      "input": "a \na",
+      "expected": "a\na \n",
+      "sha256": "0185bad47e85e472446c7dec0e1401b772ca602bf1a55e41a53b265818c31908",
+      "public": false
+    },
+    {
+      "id": "blank",
+      "property": "FILE",
+      "input": "\n",
+      "expected": "\n",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "public": false
+    },
+    {
+      "id": "triple",
+      "property": "UNIQUE",
+      "input": "a\na\na\n",
+      "expected": "a\n",
+      "sha256": "6f50d1619aec8d87cfda85a39fc9a71a7c270dd263d26a610b5c86c04fb70592",
+      "public": false
+    }
+  ]
+}

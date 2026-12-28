@@ -57,3 +57,15 @@ verify compares saved observations against the declared identities. Toolchain dr
 --json on either side of a command emits one schema_version, kind, data envelope. Errors go to stderr with data.code and data.message. Exit 0 includes retain, 2 indicates command syntax or unsupported selection, 3 a blocked tool prerequisite, 4 a verified mismatch and 5 a filesystem, validation, stale evidence or infrastructure error. Use status or next to inspect gaps without failing a script for an incomplete plan.
 
 Only doctor probes fixed tool names and example run executes reviewed embedded code. Tool resolution trusts installed absolute system, Nix and user Cargo/Rustup locations on PATH. Exclude untrusted tool installations. Child processes get argument arrays, minimal environment, finite file stdin, separate 64 KiB retained streams, process groups and time limits (5 seconds per case or probe, 120 per build). The runner stops ordinary descendants. It is not an adversarial sandbox. No workspace command, generated script or unreviewed source is executed by the CLI.
+
+## Donor schema 2
+
+The JSON CLI envelope remains version 1. The [donor workflow](donors.md) uses a separate run.json with identity, timestamps, compiler, runtime, source mode, checks, reproduction arguments, artifacts, cases and properties. Each case references source/ID and target/ID with the original stdin, stdout, stderr and version 1 exit.json format. Declared files are under files/ with SHA-256 or null for absence. A file with zero bytes differs from an absent file. All donor comparison is exact. Null differences mean equality on that comparison only.
+
+The run.sha256 seal covers compact sorted-key JSON. Recompute all rows and validate referenced bytes against the embedded identity before using a claim. A digest cannot authenticate the producer. Missing or corrupt data blocks verification. Raw paths, compiler diagnostics and reductions are local. The earlier version 1 workspace reader also recognizes the previous released catalog without upgrading the workspace.
+
+The BW-006 proposal uses schema_version 2, study, specimen, revision, cases_sha256, compiler_sha256, target_sha256, negative, scope, properties and null measurement fields. `eval validate DIRECTORY` checks exact keys, digests, pinned identities, property names and allowed verdicts against the built-in serializer. See the [generated sample](bw006/bw006.json). A valid public record is a summary and cannot substitute for raw evidence.
+
+## Crossmatching schema 3
+
+[Crossmatching](crossmatching.md) stores analysis.json with schema_version 3, CLI, parser policy, model and SHA-256 digest over the compact serialized model. The CLI envelope stays at 1. The file inventory, symbols, import maps, groups and requirements are canonical. Candidate lists, witnesses and reports are derived. local.json holds only a local root mapping and schema version. A plan keeps the selected facts in artifacts/selection.json and the source identity in artifacts/analysis-scope.json. A stale scan cannot initialize a fresh plan. Preserve old captures separately. No snapshot authenticates an author.

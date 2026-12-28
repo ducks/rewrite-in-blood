@@ -2,7 +2,52 @@
 
 *Some patients are better left alone.*
 
-Start with a working program and a reason to change it. The CLI creates a private workspace, selects guidance, fingerprints reviewed files and compares saved observations. Your agent reads the program, judges feasibility and writes Blood. Only the three built-in exercises execute code. They use hand-authored reference ports. No translation service, deployment, model credentials or global agent setup.
+Start with a working program and a reason to change it. The CLI creates a private workspace, selects guidance, fingerprints reviewed files and compares saved observations. Your agent reads the program, judges feasibility and writes Blood. Native comparisons execute reviewed embedded examples and donors with hand-authored reference ports. No translation service, deployment, model credentials or global agent setup.
+
+## What should move first?
+
+`make crossmatch-demo` compares a dispatch rule with a shorter wrapper. The wrapper reads the clock through a helper. The dispatch rule takes two timestamps as data, so the caller can replay a tie without controlling wall time.
+
+```sh
+make build
+export PATH="$PWD/target/debug:$PATH"
+work=$(mktemp -d)
+rewrite-in-blood analyze examples/rust-dispatch --goal pilot --output "$work/scan"
+rewrite-in-blood explain "$work/scan" stamp
+rewrite-in-blood plan "$work/scan" --candidate rules::dispatch --output "$work/port"
+rewrite-in-blood next "$work/port"
+```
+
+Excerpt from the CLI on the teaching fixture
+
+```text
+pilot | 3 files, 8 symbols, 0 gaps
+rules::dispatch  rules.rs:2  ready to characterize  []  bounded caller operation, no effects observed in analyzed scope
+stamp  main.rs:7  retain  ["clock"]  effect crosses the proposed boundary
+"clock": [
+  "stamp",
+  "timestamp",
+  "main.rs:6 Clock::now"
+]
+"next": "characterize baseline and specify artifacts/contracts.json"
+```
+
+The [Crossmatching guide](docs/crossmatching.md) covers Rust, Python and Go, a controlled edit, evidence matching and the installed CLI. Static commands work without Blood. Use `make crossmatch-integration` for the fresh native comparison.
+
+## Will my ports survive a compiler upgrade?
+
+`make donor-demo` builds a real repository ranking helper and a Blood port, reverses one tie, reduces the failure and checks the repair. It also runs the Go dispatch example. Both dispatchers deliver **three orders**. The original emits `z a b`, the faulty port emits `a z b`. Equal timestamps must preserve acceptance order. With just `0 z` and `0 a` on separate lines the bug survives. The repaired executable emits `z a`. Giving both sides the wrong history passes parity and fails the independent FIFO check.
+
+Use `nix develop .#full` for the native demos or supply Rust, Go, Python 3, a linker and Blood locally. After `make build` add target/debug to PATH. Keep the first directory for tomorrow.
+
+```sh
+rewrite-in-blood corpus run top --output before
+rewrite-in-blood recheck --baseline before --toolchain /absolute/path/to/blood --output after
+rewrite-in-blood regression report before after
+rewrite-in-blood compatibility show top.ORDER --run before --run after
+```
+
+For offline replay use `rewrite-in-blood report before`. The CLI embeds all three donors. [Donor guide](docs/donors.md) covers the 35 cases, exact compiler identities, reduced inputs and BW-006 handoff.
 
 ## Start without Blood
 

@@ -1,0 +1,48 @@
+namespace app
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(4097)?
+        if data.len() <= 4096 {
+            if (try data.to_str()) is .Ok(text) {
+                if solve(text) is .Some(result) {
+                    std.sys.Stdio.write_out(result)?
+                    return 0
+                }
+            }
+        }
+        std.sys.Stdio.write_err_bytes("invalid\n")?
+        2
+    }
+}
+
+priv fn number(field: str) -> Option<u64> {
+    if field.is_empty() { return .None }
+    let value: u64 = 0
+    for i in 0..field.len() {
+        let digit = field.byte(i)
+        if digit < 48 || digit > 57 { return .None }
+        value = value * 10 + digit.to_u64() - 48
+        if value > 4294967295 { return .None }
+    }
+    .Some(value)
+}
+
+priv fn unframe(text: str) -> str {
+    if text.ends_with("\n") { return text[0..text.len()-1].clone() }
+    text.clone()
+}
+
+priv fn solve(text: str) -> Option<str> {
+    let parts = unframe(text).split(" ")
+    if parts.len() != 2 { return .None }
+    let .Some(a) = number(parts[0]) else { return .None }
+    let .Some(b) = number(parts[1]) else { return .None }
+    if a <= b { return .Some("AB\n") }
+    .Some("BA\n")
+}
+
+test "acceptance" {
+    let .Some(s) = solve("1 1") else { assert false; return }
+    assert s == "AB\n"
+}

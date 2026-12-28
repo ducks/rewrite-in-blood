@@ -122,7 +122,7 @@ pub fn init(src: &Path, out: &Path, lang: &str, intent: &str) -> Result<Value> {
     Ok(json!({"created":dest,"intent":intent,"draft":true}))
 }
 #[cfg(target_os = "linux")]
-fn publish(root: &Path, dest: &Path) -> Result<()> {
+pub(crate) fn publish(root: &Path, dest: &Path) -> Result<()> {
     use std::os::unix::ffi::OsStrExt;
     let a = std::ffi::CString::new(root.as_os_str().as_bytes())?;
     let b = std::ffi::CString::new(dest.as_os_str().as_bytes())?;
@@ -142,21 +142,29 @@ fn publish(root: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 #[cfg(not(target_os = "linux"))]
-fn publish(_: &Path, _: &Path) -> Result<()> {
+pub(crate) fn publish(_: &Path, _: &Path) -> Result<()> {
     bail!("blocked: exclusive workspace creation requires Linux")
 }
+const DONOR_CATALOG: &str = "f2b6f5c79188ff539574d52b62cc703803d2ba3add7282abacbc504bf6a3f0eb";
+const LEGACY: &str = "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71";
 pub fn metadata(w: &Path) -> Result<Value> {
     let m = get(w, "migration.json")?;
     guide(string(&m, "from")?)?;
     ensure!(
-        m["catalog"] == revision() && m["upstream"] == pin()?.revision,
+        (m["catalog"] == revision() || m["catalog"] == DONOR_CATALOG || m["catalog"] == LEGACY)
+            && m["upstream"] == pin()?.revision,
         "catalog or pin changed"
     );
     ensure!(
         matches!(
             string(&m, "intent")?,
             "assessment-only" | "plan-only" | "port-one-slice"
-        ) && m["version"] == VERSION
+        ) && (m["version"] == VERSION
+            || (m["catalog"] == LEGACY
+                && matches!(
+                    m["version"].as_str(),
+                    Some("0.1.0" | "20261227.0.0" | "20261227.1.0")
+                )))
             && m["revision"].is_string(),
         "invalid migration metadata"
     );
@@ -167,15 +175,28 @@ pub fn metadata(w: &Path) -> Result<Value> {
     );
     Ok(m)
 }
+fn legacy_asset(path: &str, data: &[u8], donor: bool) -> Result<bool> {
+    let hashes: Value = serde_json::from_slice(asset(if donor {
+        "corpus/v2-skills.json"
+    } else {
+        "corpus/v1-skills.json"
+    })?)?;
+    Ok(hashes[path] == hash(data))
+}
 pub fn check(w: &Path) -> Result<()> {
-    metadata(w)?;
+    let catalog = metadata(w)?["catalog"].clone();
+    let legacy = catalog == LEGACY || catalog == DONOR_CATALOG;
     for (p, b) in ASSETS {
         if p.starts_with("skills")
             || p.starts_with("guides/")
             || p.starts_with("upstream/")
             || p.starts_with("schemas/")
         {
-            ensure!(read(w, p)? == *b, "changed asset {p}")
+            let data = read(w, p)?;
+            ensure!(
+                data == *b || (legacy && legacy_asset(p, &data, catalog == DONOR_CATALOG)?),
+                "changed asset {p}"
+            )
         }
     }
     for p in ["contracts", "compatibility", "inventory", "evidence"] {
@@ -218,7 +239,15 @@ struct Review {
     benefit: String,
     features: Vec<[String; 9]>,
 }
-pub fn assess(w: &Path, mut files: Vec<String>, review: Option<&Path>) -> Result<Value> {
+pub fn assess(w: &Path, files: Vec<String>, review: Option<&Path>) -> Result<Value> {
+    assess_with(w, files, review, None)
+}
+pub fn assess_with(
+    w: &Path,
+    mut files: Vec<String>,
+    review: Option<&Path>,
+    lead: Option<Value>,
+) -> Result<Value> {
     let m = metadata(w)?;
     let src = Path::new(string(&m, "source")?);
     let r = if let Some(p) = review {
@@ -297,6 +326,12 @@ pub fn assess(w: &Path, mut files: Vec<String>, review: Option<&Path>) -> Result
         }
         rows.push(json!({"id":id,"responsibility":responsibility,"source":file,"candidate":candidate,"status":state,"evidence":evidence,"uncertainty":uncertainty,"fallback":fallback,"impact":impact}));
     }
+    if let Some(record) = lead {
+        let id = string(&record, "capability")?.to_string();
+        blockers.push(id.clone());
+        critical_gap = true;
+        rows.push(json!({"id":id,"status":"unknown","evidence":record,"impact":"critical","uncertainty":"Check actual caller requirements, domain and compiler locally"}));
+    }
     let (decision, reason) = if stop {
         ("retain", "required_dependency_unavailable")
     } else if retained && slice && !critical_gap {
@@ -325,6 +360,12 @@ pub fn status(w: &Path) -> Result<Value> {
     let inv = get(w, INV)?;
     let comp = get(w, COMP)?;
     let mut v = json!({"intent":m["intent"],"next":"assess declared files","unknown":["dynamic dependencies","release readiness"],"release_ready":false,"decision":comp["decision"]});
+    if w.join("artifacts/analysis-scope.json").exists()
+        && !cross::current(w, Path::new(string(&m, "source")?)).unwrap_or(false)
+    {
+        v["next"] = json!("stale source scope, rescan before planning");
+        return Ok(v);
+    }
     if inv["draft"] == true {
         return Ok(v);
     }

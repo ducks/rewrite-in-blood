@@ -1,0 +1,32 @@
+{
+  "cases_sha256": "795658c8cc2a2a72d8b3c4fcca1113571b4aa8c13533374481f17d2460cf6baa",
+  "compiler_sha256": "9f0e646d41129a98fb8faf122af76083b81e15836d727d608e216f57b74d18e7",
+  "cost": null,
+  "measurements": {
+    "cost": null,
+    "declared_complete": null,
+    "harness": null,
+    "independently_accepted": null,
+    "input_tokens": null,
+    "model": null,
+    "output_tokens": null,
+    "provider": null,
+    "repair_attempts": null,
+    "time_budget_seconds": null,
+    "tool_calls": null
+  },
+  "model": null,
+  "negative": false,
+  "properties": {
+    "FIELDS": "matches_tested_cases",
+    "LIMIT": "matches_tested_cases",
+    "ORDER": "matches_tested_cases"
+  },
+  "revision": "176a44a84fc3c712b4c816a0167435df8f35f3bb",
+  "schema_version": 2,
+  "scope": "embedded cases only",
+  "specimen": "top",
+  "study": "BW-006",
+  "target_sha256": "e9f2af9c7c2f3e9adc8e1795c12eb5a173752a542cad627fd2ba4697159b2028",
+  "tokens": null
+}

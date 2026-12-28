@@ -78,7 +78,7 @@ pub fn target(w: &Path) -> Result<Value> {
     );
     Ok(json!(files))
 }
-fn observe(w: &Path, dir: &str, input: &[u8]) -> Result<(Value, Vec<u8>, Vec<u8>)> {
+pub fn observe(w: &Path, dir: &str, input: &[u8]) -> Result<(Value, Vec<u8>, Vec<u8>)> {
     ensure!(
         read(w, &format!("{dir}/stdin"))? == input,
         "input differs at {dir}"
@@ -117,7 +117,7 @@ fn normalize(policy: &str, data: &[u8]) -> Result<Vec<u8>> {
         _ => bail!("unknown normalizer"),
     })
 }
-fn diff(stream: &str, a: &[u8], b: &[u8]) -> Option<Value> {
+pub fn diff(stream: &str, a: &[u8], b: &[u8]) -> Option<Value> {
     if a == b {
         return None;
     }

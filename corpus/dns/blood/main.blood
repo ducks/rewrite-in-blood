@@ -1,0 +1,40 @@
+namespace app
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(4097)?
+        if data.len() <= 4096 {
+            if (try data.to_str()) is .Ok(text) {
+                if solve(text) is .Some(result) {
+                    std.sys.write_text("records.txt", result)?
+                    return 0
+                }
+            }
+        }
+        std.sys.Stdio.write_err_bytes("invalid\n")?
+        2
+    }
+}
+
+priv fn unframe(text: str) -> str {
+    if text.ends_with("\n") { return text[0..text.len()-1].clone() }
+    text.clone()
+}
+
+priv fn solve(text: str) -> Option<str> {
+    if text.is_empty() { return .Some("") }
+    let rows = unframe(text).split("\n")
+    rows.sort_by { a, b => a.cmp(b) }
+    let out = ""
+    for i in 0..rows.len() {
+        if i == 0 || rows[i] != rows[i-1] {
+            out.push("${rows[i]}\n")
+        }
+    }
+    .Some(out)
+}
+
+test "unique values" {
+    let .Some(s) = solve("b\na\nb") else { assert false; return }
+    assert s == "a\nb\n"
+}

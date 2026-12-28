@@ -1,0 +1,31 @@
+{
+  "goal": "Compare one bounded batch",
+  "files": [
+    "rules.rs", "audit.rs", "main.rs"
+  ],
+  "benefit": "Isolate deterministic logic",
+  "features": [
+    [
+      "batch",
+      "transform stdin",
+      "rules.rs",
+      "Blood std",
+      "documented_only",
+      "official skill",
+      "pipe errors",
+      "keep original",
+      "slice"
+    ],
+    [
+      "caller",
+      "operate",
+      "rules.rs",
+      "existing process",
+      "retained",
+      "contract",
+      "deployment",
+      "keep original",
+      "outside"
+    ]
+  ]
+}

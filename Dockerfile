@@ -1,4 +1,4 @@
-FROM rust:slim AS build
+FROM rust:1.100-slim-bookworm AS build
 WORKDIR /cli
 COPY . .
 RUN cargo build --release --locked && target/release/rewrite-in-blood validate

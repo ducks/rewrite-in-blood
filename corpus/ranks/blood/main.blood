@@ -1,0 +1,49 @@
+namespace app
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(4097)?
+        if data.len() <= 4096 {
+            if (try data.to_str()) is .Ok(text) {
+                if solve(text) is .Some(result) {
+                    std.sys.Stdio.write_out(result)?
+                    return 0
+                }
+            }
+        }
+        std.sys.Stdio.write_err_bytes("invalid\n")?
+        2
+    }
+}
+
+priv fn unframe(text: str) -> str {
+    if text.ends_with("\n") { return text[0..text.len()-1].clone() }
+    text.clone()
+}
+
+priv fn solve(text: str) -> Option<str> {
+    if text.is_empty() { return .Some("") }
+    let samples: Vec<u64> = []
+    for line in unframe(text).split("\n") {
+        if line.is_empty() { return .None }
+        for ch in line.chars() {
+            if ch < 48 || ch > 57 { return .None }
+        }
+        let parsed: Option<u64> = try std.num.parse_u64(line)
+        let .Some(n) = parsed else { return .None }
+        samples.push(n)
+    }
+    samples.sort_by { a, b => a.cmp(b) }
+    let out = ""
+    let percents: Vec<u64> = [50, 95, 99]
+    for p in percents {
+        let value = samples[(samples.len() * p - 1) / 100]
+        out.push("${value}\n")
+    }
+    .Some(out)
+}
+
+test "lower median" {
+    let .Some(s) = solve("2\n1") else { assert false; return }
+    assert s == "1\n2\n2\n"
+}

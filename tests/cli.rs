@@ -224,3 +224,58 @@ fn install_locally() {
         assert!(p.join("../../../skills/rib-port/SKILL.md").is_file());
     }
 }
+
+#[test]
+fn donor_offline() {
+    let tmp = setup();
+    let d = tmp.path();
+    let run = |a: &[&str], c| cli(d, a, c);
+    run(&["compatibility", "validate"], 0);
+    run(
+        &[
+            "recheck",
+            "--baseline",
+            "missing",
+            "--toolchain",
+            "blood",
+            "--output",
+            "new",
+        ],
+        5,
+    );
+    run(&["corpus", "run", "top", "--output", "missing-tools"], 3);
+    run(&INIT, 0);
+    let answer = run(
+        &[
+            "assess",
+            "out",
+            "--file",
+            "main.py",
+            "--capability",
+            "top.ORDER",
+            "--requirement",
+            "Unicode collation",
+        ],
+        0,
+    );
+    assert_eq!(answer["decision"], "investigate");
+    let dry = run(&["eval", "dry-run", "dns"], 0);
+    assert_eq!(dry["arms"].as_array().unwrap().len(), 4);
+    assert_eq!(
+        dry["trials"][1]["measurements"]["independently_accepted"],
+        false
+    );
+    let context = run(&["context", "rib-verify"], 0).to_string();
+    assert!(context.contains("rib-verify") && !context.contains("guides/go.md"));
+    let mut m: Value =
+        serde_json::from_slice(&fs::read(d.join("out/migration.json")).unwrap()).unwrap();
+    m["catalog"] = json!("e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71");
+    m["version"] = json!("0.1.0");
+    fs::write(d.join("out/migration.json"), m.to_string()).unwrap();
+    run(&["status", "out"], 0);
+    assert_eq!(
+        fs::read_to_string(d.join("out/migration.json")).unwrap(),
+        m.to_string()
+    );
+    assert!(!d.join("read only/SENTINEL").exists());
+}
