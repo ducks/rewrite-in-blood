@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "slice": "rust-dispatch",
+  "policy": "exact",
+  "properties": [
+    "FIFO",
+    "ORDER",
+    "INVALID"
+  ],
+  "cases": [
+    {
+      "id": "tie",
+      "origin": "fixture",
+      "seed": null,
+      "property": "FIFO"
+    },
+    {
+      "id": "first",
+      "origin": "fixture",
+      "seed": null,
+      "property": "ORDER"
+    },
+    {
+      "id": "last",
+      "origin": "fixture",
+      "seed": null,
+      "property": "ORDER"
+    },
+    {
+      "id": "missing",
+      "origin": "fixture",
+      "seed": null,
+      "property": "INVALID"
+    }
+  ],
+  "excluded": [
+    "audit clock",
+    "other malformed forms"
+  ]
+}

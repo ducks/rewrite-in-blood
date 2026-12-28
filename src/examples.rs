@@ -1,6 +1,6 @@
 use super::*;
 use crate::{evidence::*, process::*};
-pub const NAMES: [&str; 3] = ["python-order", "rust-lease", "go-dispatch"];
+pub const NAMES: [&str; 4] = ["rust-dispatch", "python-order", "rust-lease", "go-dispatch"];
 pub fn copy(prefix: &str, d: &Path) -> Result<()> {
     for (p, b) in ASSETS {
         if let Some(name) = p.strip_prefix(prefix) {
@@ -32,6 +32,7 @@ pub fn save(w: &Path, base: &str, data: &[u8], result: Output) -> Result<()> {
 }
 pub fn run(name: &str, w: &Path) -> Result<Value> {
     let (language, runtime, wrong, right, property) = match name {
+        "rust-dispatch" => ("rust", "rustc", "if a < b", "if a <= b", "FIFO"),
         "python-order" => (
             "python",
             "python3",
@@ -67,7 +68,11 @@ pub fn run(name: &str, w: &Path) -> Result<Value> {
         .prefix("rib-source-")
         .tempdir_in(parent)?;
     copy(&prefix, source.path())?;
-    init(source.path(), w, language, "port-one-slice")?;
+    if name == "rust-dispatch" {
+        cross::worked(source.path(), w)?;
+    } else {
+        init(source.path(), w, language, "port-one-slice")?;
+    }
     let source = source.keep();
     for p in ["contracts.json", "contract.md", "review.json"] {
         write(w, &format!("artifacts/{p}"), asset(&format!("{sol}{p}"))?)?
@@ -105,13 +110,15 @@ pub fn run(name: &str, w: &Path) -> Result<Value> {
     let mut tools = json!({"schema_version":1,"runtime":version,"blood":null,"source":if language=="python"{json!(["python3","-B","main.py"])}else{json!(["./original"])},"target":["./app"],"environment":{"LC_ALL":"C","HOME":"temporary","BLOOD_TOOLCHAIN":"local","BLOOD_OFFLINE":"1","GOPROXY":"off","GOTOOLCHAIN":"local","GOENV":"off","GOCACHE":"temporary","BLOOD_CACHE_DIR":"isolated","BLOOD_TOOLCHAIN_AUTO":"0","BLOOD_CALLS":"off"},"tests":{"source":"passed","blood":"not run"}});
     put(w, "captures/repaired/tools.json", tools.clone())?;
     baseline(w, "repaired", true)?;
-    write(
-        w,
-        "artifacts/plan.md",
-        format!(
-            "# {name}\n\nUse the captured source batch and contract. Compare one process at a time with rewrite-in-blood verify . and roll back by invoking the original.\n"
-        ),
-    )?;
+    if name != "rust-dispatch" {
+        write(
+            w,
+            "artifacts/plan.md",
+            format!(
+                "# {name}\n\nUse the captured source batch and contract. Compare one process at a time with rewrite-in-blood verify . and roll back by invoking the original.\n"
+            ),
+        )?;
+    }
     let compiler = probe("blood")?;
     ensure!(
         compiler == pin()?.compiler,

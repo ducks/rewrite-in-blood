@@ -30,3 +30,4 @@ jobs:
           export BIN="$PWD/result/bin/rewrite-in-blood"
           nix develop --no-write-lock-file .#full -c python3 tests/full.py
           nix develop --no-write-lock-file .#full -c python3 tests/donor.py all
+          nix develop --no-write-lock-file .#full -c python3 tests/crossmatch.py native

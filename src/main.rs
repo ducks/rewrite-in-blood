@@ -9,6 +9,7 @@ use std::{
     path::{Path, PathBuf},
 };
 mod catalog;
+mod cross;
 mod donor;
 mod evidence;
 mod examples;
@@ -42,6 +43,8 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    #[command(flatten)]
+    Cross(cross::Command),
     #[command(flatten)]
     Donor(donor::Command),
     /// Install local discovery entries in an initialized migration workspace
@@ -144,6 +147,7 @@ enum Cmd {
 fn run(cmd: Cmd) -> Result<Value> {
     let c = catalog()?;
     Ok(match cmd {
+        Cmd::Cross(cmd) => cross::dispatch(cmd)?,
         Cmd::Donor(cmd) => donor::dispatch(cmd)?,
         Cmd::Report { workspace: w } if w.join("run.json").exists() => donor::report(&w)?,
         Cmd::Verify {
@@ -279,16 +283,30 @@ fn main() {
     };
     match result {
         Ok(data) => {
-            if machine {
-                println!("{}", json!({"schema_version":1,"kind":kind,"data":data}))
-            } else if kind == "context" {
-                for item in data.as_array().unwrap() {
-                    println!("{}", item["body"].as_str().unwrap())
-                }
-            } else if let Some(s) = data.as_str() {
-                println!("{s}")
+            let output = if machine {
+                json!({"schema_version":1,"kind":kind,"data":data}).to_string()
+            } else if matches!(kind, "candidates" | "analyze")
+                && let Some(summary) = cross::human(&data)
+            {
+                summary
+            } else if kind == "context"
+                && let Some(items) = data.as_array()
+            {
+                items
+                    .iter()
+                    .filter_map(|v| v["body"].as_str())
+                    .collect::<Vec<_>>()
+                    .join("\n")
             } else {
-                println!("{data:#}")
+                data.as_str()
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| format!("{data:#}"))
+            };
+            if let Err(e) = writeln!(std::io::stdout().lock(), "{output}")
+                && e.kind() != std::io::ErrorKind::BrokenPipe
+            {
+                eprintln!("output failed: {e}");
+                std::process::exit(5)
             }
         }
         Err((code, message)) => {

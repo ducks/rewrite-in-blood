@@ -4,6 +4,7 @@ CLI = target/debug/rewrite-in-blood
 help:
 	@echo "setup doctor build release test test-unit test-integration check fmt fmt-check lint validate demo examples verify-examples ci dist docker-build docker-test clean"
 	@echo "corpus-list corpus-test compatibility-check donor-demo donor-integration regression-demo bw006-dry-run"
+	@echo "crossmatch-demo crossmatch-test crossmatch-integration"
 	@echo "ci runs portable checks. verify-examples requires Blood and all native runtimes."
 setup:
 	cargo fetch --locked
@@ -37,7 +38,7 @@ examples: build
 	$(CLI) example list
 verify-examples: build
 	python3 tests/full.py
-ci: fmt-check check lint test-unit test-integration validate
+ci: fmt-check check lint test-unit test-integration validate crossmatch-test
 dist: release
 	bash scripts/dist.sh
 docker-build:
@@ -62,3 +63,11 @@ regression-demo: build
 	python3 tests/donor.py regression
 bw006-dry-run: build
 	$(CLI) eval dry-run top
+
+.PHONY: crossmatch-demo crossmatch-test crossmatch-integration
+crossmatch-demo: build
+	python3 tests/crossmatch.py demo
+crossmatch-test: build
+	python3 tests/crossmatch.py
+crossmatch-integration: build
+	python3 tests/crossmatch.py native

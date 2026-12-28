@@ -122,7 +122,7 @@ pub fn init(src: &Path, out: &Path, lang: &str, intent: &str) -> Result<Value> {
     Ok(json!({"created":dest,"intent":intent,"draft":true}))
 }
 #[cfg(target_os = "linux")]
-fn publish(root: &Path, dest: &Path) -> Result<()> {
+pub(crate) fn publish(root: &Path, dest: &Path) -> Result<()> {
     use std::os::unix::ffi::OsStrExt;
     let a = std::ffi::CString::new(root.as_os_str().as_bytes())?;
     let b = std::ffi::CString::new(dest.as_os_str().as_bytes())?;
@@ -142,15 +142,17 @@ fn publish(root: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 #[cfg(not(target_os = "linux"))]
-fn publish(_: &Path, _: &Path) -> Result<()> {
+pub(crate) fn publish(_: &Path, _: &Path) -> Result<()> {
     bail!("blocked: exclusive workspace creation requires Linux")
 }
+const DONOR_CATALOG: &str = "f2b6f5c79188ff539574d52b62cc703803d2ba3add7282abacbc504bf6a3f0eb";
 const LEGACY: &str = "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71";
 pub fn metadata(w: &Path) -> Result<Value> {
     let m = get(w, "migration.json")?;
     guide(string(&m, "from")?)?;
     ensure!(
-        (m["catalog"] == revision() || m["catalog"] == LEGACY) && m["upstream"] == pin()?.revision,
+        (m["catalog"] == revision() || m["catalog"] == DONOR_CATALOG || m["catalog"] == LEGACY)
+            && m["upstream"] == pin()?.revision,
         "catalog or pin changed"
     );
     ensure!(
@@ -173,12 +175,17 @@ pub fn metadata(w: &Path) -> Result<Value> {
     );
     Ok(m)
 }
-fn legacy_asset(path: &str, data: &[u8]) -> Result<bool> {
-    let hashes: Value = serde_json::from_slice(asset("corpus/v1-skills.json")?)?;
+fn legacy_asset(path: &str, data: &[u8], donor: bool) -> Result<bool> {
+    let hashes: Value = serde_json::from_slice(asset(if donor {
+        "corpus/v2-skills.json"
+    } else {
+        "corpus/v1-skills.json"
+    })?)?;
     Ok(hashes[path] == hash(data))
 }
 pub fn check(w: &Path) -> Result<()> {
-    let legacy = metadata(w)?["catalog"] == LEGACY;
+    let catalog = metadata(w)?["catalog"].clone();
+    let legacy = catalog == LEGACY || catalog == DONOR_CATALOG;
     for (p, b) in ASSETS {
         if p.starts_with("skills")
             || p.starts_with("guides/")
@@ -187,7 +194,7 @@ pub fn check(w: &Path) -> Result<()> {
         {
             let data = read(w, p)?;
             ensure!(
-                data == *b || (legacy && legacy_asset(p, &data)?),
+                data == *b || (legacy && legacy_asset(p, &data, catalog == DONOR_CATALOG)?),
                 "changed asset {p}"
             )
         }
@@ -353,6 +360,12 @@ pub fn status(w: &Path) -> Result<Value> {
     let inv = get(w, INV)?;
     let comp = get(w, COMP)?;
     let mut v = json!({"intent":m["intent"],"next":"assess declared files","unknown":["dynamic dependencies","release readiness"],"release_ready":false,"decision":comp["decision"]});
+    if w.join("artifacts/analysis-scope.json").exists()
+        && !cross::current(w, Path::new(string(&m, "source")?)).unwrap_or(false)
+    {
+        v["next"] = json!("stale source scope, rescan before planning");
+        return Ok(v);
+    }
     if inv["draft"] == true {
         return Ok(v);
     }

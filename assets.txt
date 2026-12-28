@@ -21,6 +21,7 @@ corpus/top/source/LICENSE
 corpus/top/source/main.rs
 corpus/top/source/original.rs
 corpus/v1-skills.json
+corpus/v2-skills.json
 examples/extract/dependencies.txt
 examples/extract/parser.py
 examples/extract/review.json
@@ -30,6 +31,9 @@ examples/python-order/main.py
 examples/python-order/test_order.py
 examples/retain/dependencies.txt
 examples/retain/review.json
+examples/rust-dispatch/audit.rs
+examples/rust-dispatch/main.rs
+examples/rust-dispatch/rules.rs
 examples/rust-lease/lib.rs
 examples/rust-lease/main.rs
 guides/go.md
@@ -87,6 +91,15 @@ solutions/python-order/fixtures/repeat
 solutions/python-order/fixtures/spaces
 solutions/python-order/fixtures/tie
 solutions/python-order/review.json
+solutions/rust-dispatch/blood/main.blood
+solutions/rust-dispatch/blood/package.blood
+solutions/rust-dispatch/contract.md
+solutions/rust-dispatch/contracts.json
+solutions/rust-dispatch/fixtures/first
+solutions/rust-dispatch/fixtures/last
+solutions/rust-dispatch/fixtures/missing
+solutions/rust-dispatch/fixtures/tie
+solutions/rust-dispatch/review.json
 solutions/rust-lease/blood/main.blood
 solutions/rust-lease/blood/package.blood
 solutions/rust-lease/contract.md

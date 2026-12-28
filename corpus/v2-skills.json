@@ -1,0 +1,21 @@
+{
+  "skills/rewrite-in-blood/SKILL.md": "4c471b28ae2092446565a9e4f0b3586f8358fe4450f7dcdb350dc0223a19565a",
+  "skills/rib-assess/SKILL.md": "193643ec7372b89f6bd76f919321778385654304393eeeb10217e4acf587fb3a",
+  "skills/rib-characterize/SKILL.md": "0d54b25cdcfdc59581d865b65e98485dfced0b3e4092cd7113f3ed6d15c07dd0",
+  "skills/rib-concurrency/SKILL.md": "f707066cd7aa26db7982847ab222f37a8b3e6a69fa8cabbc1a04adc09f756e2a",
+  "skills/rib-dependencies/SKILL.md": "99eb6071f0dd293dc8f9a8ee7b21c6d8396acca8e7ddd6a91b7f8bf93bcd7c9b",
+  "skills/rib-errors/SKILL.md": "aa265e3665a633e743e680df02faa59363ffa15750a23bd4a7a4a121d460f06b",
+  "skills/rib-inventory/SKILL.md": "2cbd00653d3cfaa8eeb3b13bace2adaeaf206283d9cabd3812d55b0d30d0a28b",
+  "skills/rib-nix/SKILL.md": "264f51b7dc1579c5f24fa462de7f9d4b7b8646f0c69b205bb873f93abd525eda",
+  "skills/rib-ownership/SKILL.md": "a3d9ccedade7d3bf4263b35dc0486cbf2a36e5959b215e1a2099cef7f4178b30",
+  "skills/rib-plan/SKILL.md": "3bc8ad24e52fcbc6babd1857dd9faa16deb3d72355b2cb16a5734a3269918509",
+  "skills/rib-port/SKILL.md": "210f0cd9cb1d5b50835dff73e4757e017541ee0f1791653b4f24611af688e86c",
+  "skills/rib-repair/SKILL.md": "2619654fe099093ee51304f9873bbe01db94141b68ca9c67ea4be4a8ded00d85",
+  "skills/rib-report/SKILL.md": "788c04a7b493989fa1912a0aa40e9f337446097ae660bbc3ba623d5cd3972da9",
+  "skills/rib-review/SKILL.md": "2611ba9486952a3603bcdfd01eaa496165faf82d4e966ad15d672c7dff5bf601",
+  "skills/rib-services/SKILL.md": "fd29f664b86b3434197105d25ade2a5f01e5b2e43492a3a707c2ccd881741a9b",
+  "skills/rib-specify/SKILL.md": "bd051a1d8b820de09601721de1407250cb8ab125d51c92c48347b8061a3a78a0",
+  "skills/rib-testing/SKILL.md": "9bdc7a44be9d9f0ca37f6b3d67f5ab3162f23f81c5dfa35dcc318a18908ade57",
+  "skills/rib-types/SKILL.md": "23c12e4dae04b1b338669f1cd31bad51a847a474f27572c7e91f8f5bd08d0cd6",
+  "skills/rib-verify/SKILL.md": "2baa7b99c521fa607437b123ce14deb37d88befc453f5d636eab00b1969ea28c"
+}

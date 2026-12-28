@@ -16,3 +16,5 @@ Write report.md with reproduction, recommendation and next experiment. Stop at r
 Next when applicable → [rewrite-in-blood](../rewrite-in-blood/SKILL.md)
 
 After a recheck compare `regression report OLD NEW` with `compatibility matrix --from rust --run OLD --run NEW`. Cite exact case IDs, compiler versions, exclusions and any conflicts. Keep an unresolved check visible even when totals agree. Record the reason and reviewer for any accepted divergence and keep the measured difference. For a downstream file use `export bloodwork NEW --output PUBLIC` and validate with `eval validate PUBLIC`. Stop on stale evidence. BW-006 simulations provide no model performance data.
+
+On resume after source edits, compare `impact OLD NEW` and read the selected caller only. A new Unicode caller can invalidate an ASCII assumption without changing the callee. Record changed assumptions separately from observed execution changes. Preserve historical runs and request a fresh baseline when identity changed.
