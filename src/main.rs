@@ -8,6 +8,7 @@ use std::{
     io::Write,
     path::{Path, PathBuf},
 };
+mod bridge;
 mod catalog;
 mod cross;
 mod donor;
@@ -43,6 +44,11 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    /// Pilot the reviewed lease decision locally
+    Bridge {
+        #[command(subcommand)]
+        action: bridge::Command,
+    },
     #[command(flatten)]
     Cross(cross::Command),
     #[command(flatten)]
@@ -144,9 +150,10 @@ enum Cmd {
         workspace: PathBuf,
     },
 }
-fn run(cmd: Cmd) -> Result<Value> {
+fn run(cmd: Cmd, machine: bool) -> Result<Value> {
     let c = catalog()?;
     Ok(match cmd {
+        Cmd::Bridge { action } => bridge::dispatch(action, machine)?,
         Cmd::Cross(cmd) => cross::dispatch(cmd)?,
         Cmd::Donor(cmd) => donor::dispatch(cmd)?,
         Cmd::Report { workspace: w } if w.join("run.json").exists() => donor::report(&w)?,
@@ -255,17 +262,18 @@ fn main() {
         .map(String::as_str)
         .unwrap_or("help");
     let result = match Cli::try_parse_from(&args) {
-        Ok(cli) => run(cli.cmd).map_err(|e| {
+        Ok(cli) => run(cli.cmd, machine).map_err(|e| {
             let msg = format!("{e:#}");
             (
-                if [
-                    "unknown skill",
-                    "unsupported language",
-                    "unknown example",
-                    "invalid intent",
-                ]
-                .iter()
-                .any(|p| msg.starts_with(p))
+                if msg == "invalid"
+                    || [
+                        "unknown skill",
+                        "unsupported language",
+                        "unknown example",
+                        "invalid intent",
+                    ]
+                    .iter()
+                    .any(|p| msg.starts_with(p))
                 {
                     2
                 } else if msg.starts_with("blocked") {

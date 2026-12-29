@@ -217,7 +217,7 @@ fn install_locally() {
     assert!(!d.join("out/.agents").exists());
     assert_eq!(fs::read_to_string(&entry).unwrap(), "mine");
     fs::remove_file(entry).unwrap();
-    assert_eq!(cli(d, &args, 0)["created"], 38);
+    assert_eq!(cli(d, &args, 0)["created"], 42);
     assert_eq!(cli(d, &args, 0)["created"], 0);
     for root in [".agents", ".claude"] {
         let p = d.join("out").join(root).join("skills/rib-port");

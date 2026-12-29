@@ -2,7 +2,7 @@ use super::*;
 use std::collections::{BTreeMap, BTreeSet};
 mod reduce;
 mod regression;
-mod run;
+pub(crate) mod run;
 mod study;
 use run::*;
 const IDS: &[&str] = &["dns", "ranks", "top"];
@@ -221,7 +221,7 @@ fn spec(id: &str) -> Result<Spec> {
     s.validate()?;
     Ok(s)
 }
-fn fresh(p: &Path) -> Result<()> {
+pub(crate) fn fresh(p: &Path) -> Result<()> {
     ensure!(
         p.file_name().is_some() && !p.components().any(|x| x == std::path::Component::ParentDir),
         "unsafe output"

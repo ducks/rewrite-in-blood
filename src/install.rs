@@ -34,6 +34,9 @@ pub fn install(w: &Path, agent: Agent) -> Result<Value> {
         for item in catalog()?.skills {
             let name = item.name;
             let path = skill(&name);
+            if !safe(w, &path)?.exists() {
+                continue;
+            }
             let (front, _) = content(&path)?
                 .split_once("\n---\n")
                 .context("skill header")?;

@@ -145,13 +145,17 @@ pub(crate) fn publish(root: &Path, dest: &Path) -> Result<()> {
 pub(crate) fn publish(_: &Path, _: &Path) -> Result<()> {
     bail!("blocked: exclusive workspace creation requires Linux")
 }
+const CROSS_CATALOG: &str = "da09a1e755172786f68a17df452ada27ca1666199c99568bdbf918d1e93061d7";
 const DONOR_CATALOG: &str = "f2b6f5c79188ff539574d52b62cc703803d2ba3add7282abacbc504bf6a3f0eb";
 const LEGACY: &str = "e34474a1c10d8f62c17291f5bf8f3d3c164d3356e218370103481de7e2adff71";
 pub fn metadata(w: &Path) -> Result<Value> {
     let m = get(w, "migration.json")?;
     guide(string(&m, "from")?)?;
     ensure!(
-        (m["catalog"] == revision() || m["catalog"] == DONOR_CATALOG || m["catalog"] == LEGACY)
+        (m["catalog"] == revision()
+            || m["catalog"] == CROSS_CATALOG
+            || m["catalog"] == DONOR_CATALOG
+            || m["catalog"] == LEGACY)
             && m["upstream"] == pin()?.revision,
         "catalog or pin changed"
     );
@@ -175,26 +179,38 @@ pub fn metadata(w: &Path) -> Result<Value> {
     );
     Ok(m)
 }
-fn legacy_asset(path: &str, data: &[u8], donor: bool) -> Result<bool> {
-    let hashes: Value = serde_json::from_slice(asset(if donor {
-        "corpus/v2-skills.json"
-    } else {
-        "corpus/v1-skills.json"
-    })?)?;
+fn legacy_asset(path: &str, data: &[u8], catalog: &Value) -> Result<bool> {
+    let hashes: Value = serde_json::from_slice(asset(
+        if catalog == CROSS_CATALOG || path == "skills.json" {
+            "corpus/v3-skills.json"
+        } else if catalog == DONOR_CATALOG {
+            "corpus/v2-skills.json"
+        } else {
+            "corpus/v1-skills.json"
+        },
+    )?)?;
     Ok(hashes[path] == hash(data))
 }
 pub fn check(w: &Path) -> Result<()> {
     let catalog = metadata(w)?["catalog"].clone();
-    let legacy = catalog == LEGACY || catalog == DONOR_CATALOG;
+    let legacy = catalog == CROSS_CATALOG || catalog == LEGACY || catalog == DONOR_CATALOG;
     for (p, b) in ASSETS {
         if p.starts_with("skills")
             || p.starts_with("guides/")
             || p.starts_with("upstream/")
             || p.starts_with("schemas/")
         {
+            if legacy
+                && matches!(
+                    *p,
+                    "skills/rib-bridge/SKILL.md" | "skills/rib-shadow/SKILL.md"
+                )
+            {
+                continue;
+            }
             let data = read(w, p)?;
             ensure!(
-                data == *b || (legacy && legacy_asset(p, &data, catalog == DONOR_CATALOG)?),
+                data == *b || (legacy && legacy_asset(p, &data, &catalog)?),
                 "changed asset {p}"
             )
         }

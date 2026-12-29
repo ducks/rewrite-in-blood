@@ -1,0 +1,10 @@
+namespace app
+extern service Rust {
+    fn decide(a: u32, b: u32, d: u32, t: u32) -> u32 = "rust_lease"
+}
+pub fn main() -> u8 {
+    provide { Rust } {
+        if Rust.decide(0, 0, 0, 0) != 2 { return 1 }
+        0
+    }
+}

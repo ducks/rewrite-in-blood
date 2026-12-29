@@ -69,3 +69,7 @@ The BW-006 proposal uses schema_version 2, study, specimen, revision, cases_sha2
 ## Crossmatching schema 3
 
 [Crossmatching](crossmatching.md) stores analysis.json with schema_version 3, CLI, parser policy, model and SHA-256 digest over the compact serialized model. The CLI envelope stays at 1. The file inventory, symbols, import maps, groups and requirements are canonical. Candidate lists, witnesses and reports are derived. local.json holds only a local root mapping and schema version. A plan keeps the selected facts in artifacts/selection.json and the source identity in artifacts/analysis-scope.json. A stale scan cannot initialize a fresh plan. Preserve old captures separately. No snapshot authenticates an author.
+
+## Universal Donor
+
+The [lease pilot](bridge.md) reads a schema 1 Crossmatching selection and scope alongside the draft, without upgrading it. The adjacent schema 1 boundary.json records the manual review and identity of the selected plan. The sibling verification directory holds verification.json and captures/{source,target}/ID with the same stdin, stdout, stderr and exit.json layout. Source records encode direct return values. Invalid wire requests target only the decoder. The independently retained digest of verification.json binds all observed stream digests. Offline replay recomputes the rows, while local selection also requires current bindings and the explicit executable. A report never grants permission to execute. Demo traces are local observations and carry no selection authority.

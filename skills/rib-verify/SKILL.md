@@ -16,3 +16,5 @@ Archive evidence.json and report first differing byte. Stop on incomplete execut
 Next when applicable → [rib-repair](../rib-repair/SKILL.md)
 
 On compiler change read only the frozen run and requested trusted path. Use `recheck --baseline OLD --toolchain /opt/blood/bin/blood --output NEW`, then `regression report OLD NEW`. Check binary identity, property rows, stderr, exit, files and independent expectations. An identical compiler gives a repeat. A missing tool leaves the result open. If equal streams violate expectations, record a contract conflict. Send the first new difference and retry to repair without touching either implementation.
+
+Compare ordered delivery IDs, decision origin and real call counts. Reverify a changed host, artifact, platform or protocol before [selection](../rib-shadow/SKILL.md).

@@ -1,0 +1,25 @@
+namespace app
+
+priv fn classify(bits: str) -> str {
+    if bits == "111" { return "supported" }
+    if bits == "100" { return "contract_conflict" }
+    if bits == "010" { return "candidate_regression" }
+    if bits == "001" { return "possible_correction" }
+    if bits == "000" { return "both_violate" }
+    "unresolved"
+}
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(4)?
+        if (try data.to_str()) is .Ok(text) {
+            if text.len() == 3 {
+                for i in 0..3 {
+                    if text.byte(i) != 48 && text.byte(i) != 49 { return 2 }
+                }
+                std.sys.Stdio.write_out(classify(text))?
+                return 0
+            }
+        }
+        2
+    }
+}

@@ -1,0 +1,7 @@
+namespace app
+@export("lease")
+pub fn lease(a: u32, b: u32, d: u32, t: u32) -> u32 {
+    if a > 999999 || b > 999999 || d > 999999 || t > 999999 { return 0 }
+    if a != b { return 1 }
+    if t <= d { 2 } else { 3 }
+}

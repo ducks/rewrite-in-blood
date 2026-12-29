@@ -28,7 +28,7 @@ def digest():
 
 before = digest()
 print(cli("validate"))
-assert len(cli("tree")["skills"]) == 19
+assert len(cli("tree")["skills"]) == 21
 doctor = cli("doctor")
 print(doctor, flush=True)
 if not doctor["blood_match"]:

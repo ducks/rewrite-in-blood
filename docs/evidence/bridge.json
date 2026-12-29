@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "origin": "Redacted local live run, synthetic orders, release build. Replay only.",
+  "platform": "Linux-6.6.162-2-MANJARO-x86_64-with-glibc2.44",
+  "compiler": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+  "caller_before": "f3a57753b58b59267e5659033f260c2af5a041aa153703087987bc6232b82767",
+  "caller_after": "f3a57753b58b59267e5659033f260c2af5a041aa153703087987bc6232b82767",
+  "broken": "6a1eb98e546ab6eaf02ed09d92c3e88a9c6f077d32e730acf0f488c2ff50a5f1",
+  "repaired": "906fb299a98894325353563f3c5b212eace38d23d6037ef4e8e1cf2af9c8913e",
+  "contract": "002f83764b9e37ef715308ff30baa817a14d7f83d44bb257eeb337b28a692117",
+  "cases": 22,
+  "failures": [
+    "inclusive",
+    "duplicate",
+    "maximum"
+  ],
+  "repaired_supported": true,
+  "first": {
+    "blood": "late",
+    "case": "inclusive",
+    "decision": "on-time",
+    "id": 0,
+    "ns": 5648924,
+    "origin": "rust",
+    "outcome": "disagreement",
+    "reason": null,
+    "rust": "on-time"
+  },
+  "effects": [
+    [
+      0,
+      "A",
+      0,
+      0
+    ],
+    [
+      5,
+      "C",
+      1,
+      0
+    ],
+    [
+      6,
+      "D",
+      999999,
+      999999
+    ]
+  ],
+  "routes": {
+    "baseline": {
+      "agreement": 0,
+      "bytes": 0,
+      "candidate_calls": 0,
+      "disagreement": 0,
+      "failures": 0,
+      "fallbacks": 0,
+      "launch_attempts": 0,
+      "original_calls": 7,
+      "shadow_attempts": 0
+    },
+    "candidate": {
+      "agreement": 0,
+      "bytes": 823,
+      "candidate_calls": 7,
+      "disagreement": 0,
+      "failures": 0,
+      "fallbacks": 0,
+      "launch_attempts": 7,
+      "original_calls": 0,
+      "shadow_attempts": 0
+    },
+    "closed": {
+      "agreement": 0,
+      "bytes": 0,
+      "candidate_calls": 0,
+      "disagreement": 0,
+      "failures": 1,
+      "fallbacks": 0,
+      "launch_attempts": 0,
+      "original_calls": 0,
+      "shadow_attempts": 0
+    },
+    "fallback": {
+      "agreement": 0,
+      "bytes": 0,
+      "candidate_calls": 0,
+      "disagreement": 0,
+      "failures": 7,
+      "fallbacks": 7,
+      "launch_attempts": 0,
+      "original_calls": 7,
+      "shadow_attempts": 0
+    },
+    "rollback": {
+      "agreement": 0,
+      "bytes": 0,
+      "candidate_calls": 0,
+      "disagreement": 0,
+      "failures": 0,
+      "fallbacks": 0,
+      "launch_attempts": 0,
+      "original_calls": 7,
+      "shadow_attempts": 0
+    }
+  },
+  "python": {
+    "original": {
+      "attempts": 0,
+      "original_calls": 7,
+      "preflight": 0,
+      "effects": [
+        [
+          0,
+          "A",
+          0,
+          0
+        ],
+        [
+          5,
+          "C",
+          1,
+          0
+        ],
+        [
+          6,
+          "D",
+          999999,
+          999999
+        ]
+      ]
+    },
+    "shadow": {
+      "attempts": 7,
+      "original_calls": 7,
+      "preflight": 0,
+      "effects": [
+        [
+          0,
+          "A",
+          0,
+          0
+        ],
+        [
+          5,
+          "C",
+          1,
+          0
+        ],
+        [
+          6,
+          "D",
+          999999,
+          999999
+        ]
+      ]
+    },
+    "candidate": {
+      "attempts": 7,
+      "original_calls": 0,
+      "preflight": 7,
+      "effects": [
+        [
+          0,
+          "A",
+          0,
+          0
+        ],
+        [
+          5,
+          "C",
+          1,
+          0
+        ],
+        [
+          6,
+          "D",
+          999999,
+          999999
+        ]
+      ]
+    },
+    "rollback": {
+      "attempts": 0,
+      "original_calls": 7,
+      "preflight": 0,
+      "effects": [
+        [
+          0,
+          "A",
+          0,
+          0
+        ],
+        [
+          5,
+          "C",
+          1,
+          0
+        ],
+        [
+          6,
+          "D",
+          999999,
+          999999
+        ]
+      ]
+    }
+  },
+  "verdict": [
+    {
+      "bits": "000",
+      "blood": "both_violate",
+      "rust": "both_violate"
+    },
+    {
+      "bits": "001",
+      "blood": "possible_correction",
+      "rust": "possible_correction"
+    },
+    {
+      "bits": "010",
+      "blood": "candidate_regression",
+      "rust": "candidate_regression"
+    },
+    {
+      "bits": "011",
+      "blood": "unresolved",
+      "rust": "unresolved"
+    },
+    {
+      "bits": "100",
+      "blood": "contract_conflict",
+      "rust": "contract_conflict"
+    },
+    {
+      "bits": "101",
+      "blood": "unresolved",
+      "rust": "unresolved"
+    },
+    {
+      "bits": "110",
+      "blood": "unresolved",
+      "rust": "unresolved"
+    },
+    {
+      "bits": "111",
+      "blood": "supported",
+      "rust": "supported"
+    }
+  ],
+  "probes": {
+    "export": "conformance-tested",
+    "import": "conformance-tested",
+    "wasm": "conformance-tested"
+  },
+  "timings": [
+    {
+      "size": 1,
+      "summary": {
+        "batch": {
+          "max_ns": 16897369,
+          "median_ns": 6609103,
+          "n": 9,
+          "overhead_ns": 6608884,
+          "per_second": 151.30646322201363,
+          "ratio": 30178.552511415524
+        },
+        "candidate": {
+          "max_ns": 13353302,
+          "median_ns": 6743480,
+          "n": 9,
+          "overhead_ns": 6743261,
+          "per_second": 148.29138664309824,
+          "ratio": 30792.146118721463
+        },
+        "original": {
+          "max_ns": 497,
+          "median_ns": 219,
+          "n": 9,
+          "overhead_ns": 0,
+          "per_second": 4566210.0456621,
+          "ratio": 1.0
+        },
+        "shadow": {
+          "max_ns": 11303079,
+          "median_ns": 7057717,
+          "n": 9,
+          "overhead_ns": 7057498,
+          "per_second": 141.6888775789678,
+          "ratio": 32227.018264840182
+        }
+      }
+    },
+    {
+      "size": 10,
+      "summary": {
+        "batch": {
+          "max_ns": 16016726,
+          "median_ns": 5106904,
+          "n": 9,
+          "overhead_ns": 5104971,
+          "per_second": 1958.1335384412944,
+          "ratio": 2641.9575788929124
+        },
+        "candidate": {
+          "max_ns": 76253241,
+          "median_ns": 62714592,
+          "n": 9,
+          "overhead_ns": 62712659,
+          "per_second": 159.45252422275186,
+          "ratio": 32444.17589239524
+        },
+        "original": {
+          "max_ns": 2879,
+          "median_ns": 1933,
+          "n": 9,
+          "overhead_ns": 0,
+          "per_second": 5173305.742369374,
+          "ratio": 1.0
+        },
+        "shadow": {
+          "max_ns": 81484894,
+          "median_ns": 62429110,
+          "n": 9,
+          "overhead_ns": 62427177,
+          "per_second": 160.18168447379756,
+          "ratio": 32296.487325400933
+        }
+      }
+    },
+    {
+      "size": 100,
+      "summary": {
+        "batch": {
+          "max_ns": 11979144,
+          "median_ns": 2358294,
+          "n": 9,
+          "overhead_ns": 2349657,
+          "per_second": 42403.534080144374,
+          "ratio": 273.04550191038555
+        },
+        "candidate": {
+          "max_ns": 894124054,
+          "median_ns": 259901786,
+          "n": 9,
+          "overhead_ns": 259893149,
+          "per_second": 384.76072649997104,
+          "ratio": 30091.673729304155
+        },
+        "original": {
+          "max_ns": 13803,
+          "median_ns": 8637,
+          "n": 9,
+          "overhead_ns": 0,
+          "per_second": 11578094.24568716,
+          "ratio": 1.0
+        },
+        "shadow": {
+          "max_ns": 647535188,
+          "median_ns": 262021124,
+          "n": 9,
+          "overhead_ns": 262012487,
+          "per_second": 381.64861852893966,
+          "ratio": 30337.05268032882
+        }
+      }
+    },
+    {
+      "size": 1000,
+      "summary": {
+        "batch": {
+          "max_ns": 6460516,
+          "median_ns": 3963405,
+          "n": 9,
+          "overhead_ns": 3850173,
+          "per_second": 252308.30561095825,
+          "ratio": 35.00251695633743
+        },
+        "candidate": {
+          "max_ns": 4263125688,
+          "median_ns": 2474947713,
+          "n": 9,
+          "overhead_ns": 2474834481,
+          "per_second": 404.04894000279836,
+          "ratio": 21857.316951038574
+        },
+        "original": {
+          "max_ns": 148997,
+          "median_ns": 113232,
+          "n": 9,
+          "overhead_ns": 0,
+          "per_second": 8831425.745372333,
+          "ratio": 1.0
+        },
+        "shadow": {
+          "max_ns": 6964681756,
+          "median_ns": 2346097589,
+          "n": 9,
+          "overhead_ns": 2345984357,
+          "per_second": 426.23972876858875,
+          "ratio": 20719.386648650558
+        }
+      }
+    }
+  ]
+}

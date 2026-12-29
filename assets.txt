@@ -22,6 +22,7 @@ corpus/top/source/main.rs
 corpus/top/source/original.rs
 corpus/v1-skills.json
 corpus/v2-skills.json
+corpus/v3-skills.json
 examples/extract/dependencies.txt
 examples/extract/parser.py
 examples/extract/review.json
@@ -46,6 +47,7 @@ schemas/migration.json
 skills.json
 skills/rewrite-in-blood/SKILL.md
 skills/rib-assess/SKILL.md
+skills/rib-bridge/SKILL.md
 skills/rib-characterize/SKILL.md
 skills/rib-concurrency/SKILL.md
 skills/rib-dependencies/SKILL.md
@@ -59,10 +61,18 @@ skills/rib-repair/SKILL.md
 skills/rib-report/SKILL.md
 skills/rib-review/SKILL.md
 skills/rib-services/SKILL.md
+skills/rib-shadow/SKILL.md
 skills/rib-specify/SKILL.md
 skills/rib-testing/SKILL.md
 skills/rib-types/SKILL.md
 skills/rib-verify/SKILL.md
+solutions/bridge/batch.blood
+solutions/bridge/cases.json
+solutions/bridge/host.py
+solutions/bridge/lease/main.blood
+solutions/bridge/lease/package.blood
+solutions/bridge/verdict/main.blood
+solutions/bridge/verdict/package.blood
 solutions/go-dispatch/blood/main.blood
 solutions/go-dispatch/blood/package.blood
 solutions/go-dispatch/contract.md

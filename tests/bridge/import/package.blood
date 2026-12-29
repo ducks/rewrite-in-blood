@@ -1,0 +1,8 @@
+Package {
+    name: "app"
+    entry: "app.main"
+    ffi: Ffi {
+        symbols: ["rust_lease"]
+        common: Link { lib_dirs: ["vendor"], libs: ["decision"] }
+    }
+}

@@ -150,6 +150,22 @@
         "rewrite-in-blood"
       ],
       "kind": "practice"
+    },
+    {
+      "name": "rib-bridge",
+      "description": "Assess a local caller boundary",
+      "requires": [
+        "rewrite-in-blood"
+      ],
+      "kind": "practice"
+    },
+    {
+      "name": "rib-shadow",
+      "description": "Compare a synthetic queue and undo local selection",
+      "requires": [
+        "rib-bridge"
+      ],
+      "kind": "practice"
     }
   ],
   "guides": [

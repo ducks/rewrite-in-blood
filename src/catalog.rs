@@ -103,7 +103,7 @@ impl Catalog {
     pub fn validate(&self) -> Result<()> {
         ensure!(
             self.schema_version == 1
-                && self.skills.len() == 19
+                && self.skills.len() == 21
                 && self.guides == ["python", "rust", "go"],
             "catalog schema"
         );
