@@ -1,0 +1,47 @@
+namespace app
+
+@derive(std.Json)
+priv struct Request {
+    v: u64,
+    id: u64,
+    op: str,
+    active: u64,
+    reported: u64,
+    deadline: u64,
+    completed: u64,
+}
+@derive(std.Json)
+priv struct Response {
+    v: u64,
+    id: u64,
+    decision: str,
+}
+
+priv fn decide(q: Request) -> str {
+    if q.active != q.reported { return "stale" }
+    if q.completed <= q.deadline { "on-time" } else { "late" }
+}
+
+priv fn solve(text: str) -> Option<str> {
+    let .Ok(q) = try std.json.decode<Request>(text) else { return .None }
+    if std.json.encode(q) != text { return .None }
+    if q.v != 1 || q.op != "lease" || q.id > 999999 { return .None }
+    if q.active > 999999 || q.reported > 999999 { return .None }
+    if q.deadline > 999999 || q.completed > 999999 { return .None }
+    .Some(std.json.encode(Response { v: 1, id: q.id, decision: decide(q) }))
+}
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let data = std.sys.Stdio.read_all_bytes(257)?
+        if data.len() <= 256 {
+            if (try data.to_str()) is .Ok(text) {
+                if solve(text) is .Some(result) {
+                    std.sys.Stdio.write_out(result)?
+                    return 0
+                }
+            }
+        }
+        std.sys.Stdio.write_err_bytes("invalid\n")?
+        2
+    }
+}

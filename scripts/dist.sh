@@ -5,6 +5,11 @@ mkdir -p dist
 tmp=$(mktemp -d)
 mkdir "$tmp/$name"
 cp LICENSE README.md target/release/rewrite-in-blood "$tmp/$name/"
+mkdir -p "$tmp/$name/docs" "$tmp/$name/tests/bridge"
+cp docs/bridge.md "$tmp/$name/docs/"
+mkdir -p "$tmp/$name/docs/evidence"
+cp docs/evidence/bridge.json "$tmp/$name/docs/evidence/"
+cp tests/bridge/transcript.py "$tmp/$name/tests/bridge/"
 cp upstream/anomaly/LICENSE "$tmp/$name/ANOMALY-LICENSE"
 for donor in corpus/*/source/LICENSE; do
   id=$(basename "$(dirname "$(dirname "$donor")")")

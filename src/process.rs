@@ -53,6 +53,41 @@ pub fn execute(
     input: &[u8],
     seconds: u64,
 ) -> Result<Output> {
+    supervise(dir, exe, args, input, Duration::from_secs(seconds), None)
+}
+
+pub fn request(exe: &Path, input: &[u8]) -> Result<Output> {
+    let d = tempfile::tempdir()?;
+    supervise(
+        d.path(),
+        exe,
+        &[],
+        input,
+        Duration::from_millis(500),
+        Some(256),
+    )
+}
+
+pub fn batch(exe: &Path, input: &[u8]) -> Result<Output> {
+    let d = tempfile::tempdir()?;
+    supervise(
+        d.path(),
+        exe,
+        &[],
+        input,
+        Duration::from_millis(500),
+        Some(65536),
+    )
+}
+
+fn supervise(
+    dir: &Path,
+    exe: &Path,
+    args: &[&str],
+    input: &[u8],
+    limit: Duration,
+    stdout_limit: Option<usize>,
+) -> Result<Output> {
     let mut stdin = tempfile::tempfile()?;
     stdin.write_all(input)?;
     stdin.rewind()?;
@@ -93,6 +128,9 @@ pub fn execute(
         cmd.env("RUSTUP_HOME", Path::new(&h).join(".rustup"))
             .env("RUSTUP_AUTO_INSTALL", "0");
     }
+    if stdout_limit.is_some() {
+        cmd.env_clear().env("LC_ALL", "C");
+    }
     let start = Instant::now();
     let mut child = match cmd.spawn() {
         Ok(c) => c,
@@ -107,6 +145,9 @@ pub fn execute(
     };
     let group = child.id() as i32;
     let (mut state, code) = loop {
+        if start.elapsed() > limit {
+            break ("timeout", None);
+        }
         if let Some(status) = child.try_wait()? {
             break (
                 if status.code().is_some() {
@@ -117,13 +158,15 @@ pub fn execute(
                 status.code(),
             );
         }
-        if start.elapsed() > Duration::from_secs(seconds) {
-            break ("timeout", None);
-        }
+
         if out.metadata()?.len() > 65536 || err.metadata()?.len() > 65536 {
             break ("truncated", None);
         }
-        std::thread::sleep(Duration::from_millis(5))
+        std::thread::sleep(Duration::from_micros(if stdout_limit.is_some() {
+            250
+        } else {
+            5000
+        }))
     };
     // Each process starts its own group, including ordinary tool descendants.
     unsafe {
@@ -142,6 +185,9 @@ pub fn execute(
     };
     let out = bytes(&mut out)?;
     let err = bytes(&mut err)?;
+    if stdout_limit.is_some_and(|n| out.len() > n || err.len() > 4096) {
+        state = "truncated";
+    }
     Ok(Output {
         state: state.into(),
         code,

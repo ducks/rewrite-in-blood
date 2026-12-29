@@ -483,6 +483,9 @@ pub fn dispatch(cmd: Command) -> Result<Value> {
     }
 }
 pub fn worked(root: &Path, out: &Path) -> Result<()> {
+    selected(root, out, "rules::dispatch")
+}
+pub fn selected(root: &Path, out: &Path, id: &str) -> Result<()> {
     let d = tempfile::tempdir()?;
     let p = d.path().join("analysis");
     let scope = Scope {
@@ -498,7 +501,7 @@ pub fn worked(root: &Path, out: &Path) -> Result<()> {
         explore: false,
     };
     analyze(root, &p, scope, None, vec![])?;
-    views::plan(&p, "rules::dispatch", out)?;
+    views::plan(&p, id, out)?;
     Ok(())
 }
 pub fn current(dir: &Path, root: &Path) -> Result<bool> {

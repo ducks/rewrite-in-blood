@@ -1,0 +1,4 @@
+Package {
+    name: "app"
+    ffi: Ffi { symbols: ["lease"] }
+}

@@ -1,0 +1,12 @@
+priv fn batch(text: str) -> Option<str> {
+    let lines = text.split("\n")
+    if lines.len() > 1000 { return .None }
+    let out = "".clone()
+    for line in lines {
+        if line.len() > 256 { return .None }
+        let .Some(s) = solve(line) else { return .None }
+        out.push(s)
+        out.push( "\n")
+    }
+    .Some(out)
+}

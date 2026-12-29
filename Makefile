@@ -5,6 +5,7 @@ help:
 	@echo "setup doctor build release test test-unit test-integration check fmt fmt-check lint validate demo examples verify-examples ci dist docker-build docker-test clean"
 	@echo "corpus-list corpus-test compatibility-check donor-demo donor-integration regression-demo bw006-dry-run"
 	@echo "crossmatch-demo crossmatch-test crossmatch-integration"
+	@echo "bridge-test bridge-demo bridge-integration bridge-report bridge-bench-smoke bridge-probe"
 	@echo "ci runs portable checks. verify-examples requires Blood and all native runtimes."
 setup:
 	cargo fetch --locked
@@ -71,3 +72,22 @@ crossmatch-test: build
 	python3 tests/crossmatch.py
 crossmatch-integration: build
 	python3 tests/crossmatch.py native
+
+.PHONY: bridge-test bridge-demo bridge-integration bridge-report bridge-bench-smoke bridge-probe
+BRIDGE = target/release/rewrite-in-blood
+bridge-test:
+	cargo test --locked bridge
+bridge-demo: release
+	@work=$$(mktemp -d); echo "$$work/run"; $(BRIDGE) bridge demo "$$work/run" > "$$work/output.json" && python3 tests/bridge/transcript.py "$$work/run"
+bridge-integration: release
+	BIN=$(BRIDGE) python3 tests/bridge/live.py
+bridge-probe:
+	python3 tests/bridge/probe.py
+bridge-report:
+	@test -n "$(RUN)" || { echo 'Set RUN to a demo directory'; exit 2; }
+	$(BRIDGE) bridge report "$(RUN)/repaired-verification"
+bridge-bench-smoke: release
+	@set -eu; work=$$(mktemp -d); echo "$$work/bench.json"; \
+	$(BRIDGE) bridge demo "$$work/run" > "$$work/demo.json"; \
+	receipt=$$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["repaired"]["verification"]["receipt"])' "$$work/demo.json"); \
+	$(BRIDGE) bridge bench "$$work/run/repaired" "$$work/run/repaired-verification" "$$receipt" > "$$work/bench.json"

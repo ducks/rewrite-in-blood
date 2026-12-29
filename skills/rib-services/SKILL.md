@@ -14,3 +14,5 @@ Inject tick 10 twice instead of sleeping until expiry.
 Record boundary and deterministic replay fixtures. Stop when hidden global state still affects results.
 
 Next when applicable → [rib-plan](../rib-plan/SKILL.md)
+
+Retain the effect sink. Supply generation and timestamps once to both adapters. See [rib-shadow](../rib-shadow/SKILL.md) for failure routing.

@@ -3,7 +3,7 @@ use crate::evidence::{diff, observe};
 use crate::examples::{build, copy, save};
 use crate::process::{execute, tool};
 
-pub(super) fn verdict(parity: bool, a: bool, b: bool) -> &'static str {
+pub(crate) fn verdict(parity: bool, a: bool, b: bool) -> &'static str {
     match (parity, a, b) {
         (true, true, true) => "supported",
         (true, false, false) => "contract_conflict",
@@ -156,7 +156,7 @@ pub(super) fn load(w: &Path) -> Result<Value> {
     );
     Ok(r)
 }
-fn digest(path: &Path) -> Result<String> {
+pub(crate) fn digest(path: &Path) -> Result<String> {
     let mut h = Sha256::new();
     std::io::copy(&mut fs::File::open(path)?, &mut h)?;
     Ok(format!("{:x}", h.finalize()))
@@ -172,7 +172,7 @@ pub(super) fn resolve(name: &str) -> Result<PathBuf> {
     );
     Ok(path.to_owned())
 }
-pub(super) fn compiler(dir: &Path, path: &Path) -> Result<Value> {
+pub(crate) fn compiler(dir: &Path, path: &Path) -> Result<Value> {
     let version = |d: &Path| execute(d, path, &["-V"], &[], 10)?.success();
     let outside = version(tempfile::tempdir()?.path())?;
     let inside = version(dir)?;
