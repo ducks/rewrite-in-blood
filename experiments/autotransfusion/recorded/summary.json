@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "slug": "autotransfusion",
+  "origin": "external comparison",
+  "generations": {
+    "G0": "f3a57753b58b59267e5659033f260c2af5a041aa153703087987bc6232b82767",
+    "G1": "a703198a7a5cc7dc069844d24476ce954129c17923a7ed8fe0914016fab162ab",
+    "G2": "ca2ddbbd4e15531a34072e2a78b579b8a63d64c7a2306e0dfa778d0d51abdd6a"
+  },
+  "rust_source": "60e06774fb71702f420a91a35f05a3cb0bba924e337886837a6d82f616d0218c",
+  "public_families": 30,
+  "subsets": 11,
+  "agreement": {
+    "G0-G1": 24,
+    "G0-G2": 24,
+    "G1-G2": 26
+  },
+  "independent": {
+    "G0": 26,
+    "G1": 27,
+    "G2": 27
+  },
+  "denominator": 27,
+  "cases": [
+    {
+      "case": "help",
+      "values": [
+        "dd91e5d087a2e54267ebd045f8a9b56e2f1f76f9851aa5641896280861625842",
+        "8ff07cc0965eda1325290bc9bf35df779c6aab43090d36512e9c064967c77fb1",
+        "a43bf48c25350b6819120dca305ab406dfa2c5c9e2c7a9bbedb492e98402724b"
+      ],
+      "agreement": {
+        "G0-G1": false,
+        "G0-G2": false,
+        "G1-G2": false
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "three-way drift",
+      "raw": [
+        "e673c4624bec19877f7622c5ee1e470fa2e48d0775f85fe21d144df938c387ca",
+        "877710bb7c144ebadd6a37dc20d25751cbbaa52b238e8ce179986171f519b058",
+        "ce69b56f53466234d6d0064929b8e4e7ffdcfb244516145ffe141ff3fb42937b"
+      ]
+    },
+    {
+      "case": "invalid",
+      "values": [
+        "26786cb2906c4c8cf562f37c1e565e6375d12f7cb0ea67bfd38558a97d6ca12b",
+        "bd2aead14bcc9860a2007affe16f82efc98666ef11bd331663f07db32cde51da",
+        "bd2aead14bcc9860a2007affe16f82efc98666ef11bd331663f07db32cde51da"
+      ],
+      "agreement": {
+        "G0-G1": false,
+        "G0-G2": false,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "shared divergence",
+      "raw": [
+        "e1b0c30025e95bb25946a306a1bb01e0acdc241a423c044715e54c28a87ab906",
+        "278cc5e8a8ddb3836506e354df5daa3dfa720e6d936f1e66f3bc3cb29802c9df",
+        "278cc5e8a8ddb3836506e354df5daa3dfa720e6d936f1e66f3bc3cb29802c9df"
+      ]
+    },
+    {
+      "case": "tree",
+      "values": [
+        "f6e30ca742bdc8045b686e6ba4a94b00dc5f3b210c83b1db9b61c09ba4e1679f",
+        "f6e30ca742bdc8045b686e6ba4a94b00dc5f3b210c83b1db9b61c09ba4e1679f",
+        "f6e30ca742bdc8045b686e6ba4a94b00dc5f3b210c83b1db9b61c09ba4e1679f"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "c14b5809de43dd4eb1ad0bc07cd5a2771d6d698af103bfb5cc7e1f3382e2099e",
+        "c14b5809de43dd4eb1ad0bc07cd5a2771d6d698af103bfb5cc7e1f3382e2099e",
+        "c14b5809de43dd4eb1ad0bc07cd5a2771d6d698af103bfb5cc7e1f3382e2099e"
+      ]
+    },
+    {
+      "case": "list",
+      "values": [
+        "73e74be69ad4d759aa78208f657ad1ad62af27908f5736029aaf653d07b37cce",
+        "73e74be69ad4d759aa78208f657ad1ad62af27908f5736029aaf653d07b37cce",
+        "73e74be69ad4d759aa78208f657ad1ad62af27908f5736029aaf653d07b37cce"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "0bbe1157af9770d92683f9d1f8f53fce44fe26f9548bd7dbf9b55fa1b0596082",
+        "0bbe1157af9770d92683f9d1f8f53fce44fe26f9548bd7dbf9b55fa1b0596082",
+        "0bbe1157af9770d92683f9d1f8f53fce44fe26f9548bd7dbf9b55fa1b0596082"
+      ]
+    },
+    {
+      "case": "guide",
+      "values": [
+        "c5beda3067b941a29411dd3cd6d9a4016a61aa4e22e29e993c0cd7dc58268899",
+        "c5beda3067b941a29411dd3cd6d9a4016a61aa4e22e29e993c0cd7dc58268899",
+        "c5beda3067b941a29411dd3cd6d9a4016a61aa4e22e29e993c0cd7dc58268899"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "75653c6f0b141aedbc2c328b0cc756569bdeaabbd55a4298b75a9532bdf5bd53",
+        "75653c6f0b141aedbc2c328b0cc756569bdeaabbd55a4298b75a9532bdf5bd53",
+        "75653c6f0b141aedbc2c328b0cc756569bdeaabbd55a4298b75a9532bdf5bd53"
+      ]
+    },
+    {
+      "case": "show",
+      "values": [
+        "0b67de52527a587b6915e79a70c6d645ec6c19fa469dde078cf747fd1378e49a",
+        "0b67de52527a587b6915e79a70c6d645ec6c19fa469dde078cf747fd1378e49a",
+        "0b67de52527a587b6915e79a70c6d645ec6c19fa469dde078cf747fd1378e49a"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "8cde0d315cc98a0d378b75cc5d6a96fa9f15269cf27a4ad77d42f783f0c2fe3d",
+        "8cde0d315cc98a0d378b75cc5d6a96fa9f15269cf27a4ad77d42f783f0c2fe3d",
+        "8cde0d315cc98a0d378b75cc5d6a96fa9f15269cf27a4ad77d42f783f0c2fe3d"
+      ]
+    },
+    {
+      "case": "unknown",
+      "values": [
+        "23e3f8b558f5211fca53b73740b94138c8377acc9da842545b1da480e9e7bdb3",
+        "23e3f8b558f5211fca53b73740b94138c8377acc9da842545b1da480e9e7bdb3",
+        "23e3f8b558f5211fca53b73740b94138c8377acc9da842545b1da480e9e7bdb3"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "c0b01c1a2e444c78f54bc752feb31fdbd79b48b0b70a56646ba1112a513150c4",
+        "c0b01c1a2e444c78f54bc752feb31fdbd79b48b0b70a56646ba1112a513150c4",
+        "c0b01c1a2e444c78f54bc752feb31fdbd79b48b0b70a56646ba1112a513150c4"
+      ]
+    },
+    {
+      "case": "context",
+      "values": [
+        "b2292c71f2ce61739c380ac2f88d3650f5365df1352e77171904b8b6f35d4571",
+        "b2292c71f2ce61739c380ac2f88d3650f5365df1352e77171904b8b6f35d4571",
+        "b2292c71f2ce61739c380ac2f88d3650f5365df1352e77171904b8b6f35d4571"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "e7d016182c6ac4ad8c20a75da06e23926dbb1ae4399b0162a29de652d21f0317",
+        "e7d016182c6ac4ad8c20a75da06e23926dbb1ae4399b0162a29de652d21f0317",
+        "e7d016182c6ac4ad8c20a75da06e23926dbb1ae4399b0162a29de652d21f0317"
+      ]
+    },
+    {
+      "case": "init",
+      "values": [
+        "ed32e8047e3ac1e4db3c81eeffd98e19c4548097cbff4e14c1ff04b3dbec3b24",
+        "ed32e8047e3ac1e4db3c81eeffd98e19c4548097cbff4e14c1ff04b3dbec3b24",
+        "ed32e8047e3ac1e4db3c81eeffd98e19c4548097cbff4e14c1ff04b3dbec3b24"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "b4a0ba83d663a5e6a515ffaf3f962aa3f5ccfc4853ea2ae09eb89118deb51a23",
+        "071c7840c48a7fad2fae33625eab5bebcc1efcaa5f2fc6829950de957cd3c3c4",
+        "92f7c1c6d35f12d4d9cc89729e1abce73fc5a827518ddf995d7cbaa5ddf9d15b"
+      ]
+    },
+    {
+      "case": "collision",
+      "values": [
+        "9e1b034a7866b0dbfa5833155af5e46353cd4cccd5d47b0111c4fd969e06ca13",
+        "9e1b034a7866b0dbfa5833155af5e46353cd4cccd5d47b0111c4fd969e06ca13",
+        "9e1b034a7866b0dbfa5833155af5e46353cd4cccd5d47b0111c4fd969e06ca13"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": [
+        "8a147e65137120122df76fd6a01abe196b5e7c28cf56ad90bed90226150106e5",
+        "8a147e65137120122df76fd6a01abe196b5e7c28cf56ad90bed90226150106e5",
+        "8a147e65137120122df76fd6a01abe196b5e7c28cf56ad90bed90226150106e5"
+      ]
+    },
+    {
+      "case": "missing",
+      "values": [
+        "baseline",
+        "baseline",
+        "baseline"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "mismatch",
+      "values": [
+        "repair",
+        "repair",
+        "repair"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "nonzero",
+      "values": [
+        "repair",
+        "repair",
+        "repair"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "repair",
+      "values": [
+        "review",
+        "review",
+        "review"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "common-wrong",
+      "values": [
+        "review",
+        "conflict",
+        "conflict"
+      ],
+      "agreement": {
+        "G0-G1": false,
+        "G0-G2": false,
+        "G1-G2": true
+      },
+      "correct": [
+        false,
+        true,
+        true
+      ],
+      "classification": "shared divergence",
+      "raw": null
+    },
+    {
+      "case": "status",
+      "values": [
+        "review",
+        "review",
+        "review"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "substitution",
+      "values": [
+        "stale",
+        "stale",
+        "stale"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "empty",
+      "values": [
+        "stale",
+        "stale",
+        "stale"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "missing-case",
+      "values": [
+        "incomplete",
+        "incomplete",
+        "incomplete"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "policy",
+      "values": [
+        "stale",
+        "stale",
+        "stale"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "stale",
+      "values": [
+        "stale",
+        "stale",
+        "stale"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "verify-failure",
+      "values": [
+        4,
+        4,
+        4
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "verify",
+      "values": [
+        0,
+        0,
+        0
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "fresh/rib-types",
+      "values": [
+        "10d2eed55128f78a673ef6dd5e3c9853e078be2dc92a1ff877e13f2a9d2b70f2",
+        "10d2eed55128f78a673ef6dd5e3c9853e078be2dc92a1ff877e13f2a9d2b70f2",
+        "10d2eed55128f78a673ef6dd5e3c9853e078be2dc92a1ff877e13f2a9d2b70f2"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "fresh/rib-port",
+      "values": [
+        "7e7e93db77b98a441bb1977dd3d7306d290a63d65209cc76d197c7d4bb81e32d",
+        "7e7e93db77b98a441bb1977dd3d7306d290a63d65209cc76d197c7d4bb81e32d",
+        "7e7e93db77b98a441bb1977dd3d7306d290a63d65209cc76d197c7d4bb81e32d"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "fresh/rib-characterize",
+      "values": [
+        "2ecc4d9025e71c8675db2163f37b6a49dfa1f10be0a3b652b455008d5eb6ae42",
+        "2ecc4d9025e71c8675db2163f37b6a49dfa1f10be0a3b652b455008d5eb6ae42",
+        "2ecc4d9025e71c8675db2163f37b6a49dfa1f10be0a3b652b455008d5eb6ae42"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    },
+    {
+      "case": "fresh/rib-bridge",
+      "values": [
+        "dfc59b854830ed1502bdfec6326dd263d263ab1b5e414888381290cbc6b889b1",
+        "dfc59b854830ed1502bdfec6326dd263d263ab1b5e414888381290cbc6b889b1",
+        "dfc59b854830ed1502bdfec6326dd263d263ab1b5e414888381290cbc6b889b1"
+      ],
+      "agreement": {
+        "G0-G1": true,
+        "G0-G2": true,
+        "G1-G2": true
+      },
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "classification": "preserved",
+      "raw": null
+    }
+  ],
+  "token_cost": null,
+  "authoring_cost": null,
+  "example_differences": [
+    {
+      "case": "help",
+      "expected": "usage and commands",
+      "observed": "G0 full help, G1 pipe-separated synopsis, G2 condensed help"
+    },
+    {
+      "case": "invalid",
+      "expected": "error envelope with code 2",
+      "observed": "G0 includes the unknown option in the diagnostic. Both ports say invalid arguments."
+    },
+    {
+      "case": "common-wrong",
+      "expected": "conflict",
+      "observed": "G0 recommends review after identical mutated skill bodies. G1 and G2 flag the independent mismatch."
+    }
+  ]
+}

@@ -145,3 +145,84 @@ fn original_cli_conformance() -> Result<()> {
     }
     Ok(())
 }
+
+/// Opt-in, real Rust caller. Use only the explicit, reviewed pilot paths.
+#[test]
+#[ignore = "requires two local Blood builds"]
+fn autotransfusion() -> Result<()> {
+    let bind = |key| -> Result<Binding> {
+        let path = clean(Path::new(&std::env::var(key)?))?;
+        Ok(Binding {
+            sha: digest(&path)?,
+            path,
+        })
+    };
+    let good = bind("AUTO_GOOD")?;
+    let bad = bind("AUTO_BAD")?;
+    let expected = [
+        "both_violate",
+        "possible_correction",
+        "candidate_regression",
+        "unresolved",
+        "contract_conflict",
+        "unresolved",
+        "unresolved",
+        "supported",
+    ];
+    let round = |mode: Mode, artifact: &Binding| -> Result<Value> {
+        let mut rows = vec![];
+        let mut accepted = vec![];
+        let (mut calls, mut launches) = (0, 0);
+        for (i, want) in expected.iter().enumerate() {
+            let bits = format!("{i:03b}");
+            let rust = (mode != Mode::Candidate).then(|| {
+                calls += 1;
+                verdict(i & 4 != 0, i & 2 != 0, i & 1 != 0)
+            });
+            let blood = if mode == Mode::Original {
+                None
+            } else {
+                launches += 1;
+                let o = artifact.call(bits.as_bytes())?;
+                ensure!(
+                    o.state == "exit" && o.code == Some(0) && o.err.is_empty(),
+                    "pilot failed"
+                );
+                Some(String::from_utf8(o.out)?)
+            };
+            let answer = rust.or(blood.as_deref()).context("missing decision")?;
+            ensure!(answer == *want, "incorrect effective decision");
+            if answer == "supported" {
+                accepted.push(bits.clone());
+            }
+            rows.push(
+                json!({"case":bits,"rust":rust,"blood":blood,"effective":answer,"expected":want}),
+            );
+        }
+        ensure!(accepted == ["111"], "incorrect effects");
+        Ok(json!({"mode":mode,"direct":calls,"launches":launches,"rows":rows,"accepted":accepted}))
+    };
+    let original = round(Mode::Original, &bad)?;
+    let shadow = round(Mode::Shadow, &bad)?;
+    let verified = |report: &Value| {
+        report["rows"]
+            .as_array()
+            .is_some_and(|rows| rows.len() == 8 && rows.iter().all(|r| r["blood"] == r["expected"]))
+    };
+    ensure!(
+        !verified(&shadow) && shadow["rows"][4]["blood"] == "supported",
+        "missing negative"
+    );
+    let repaired = round(Mode::Shadow, &good)?;
+    ensure!(verified(&repaired), "selection blocked");
+    let candidate = round(Mode::Candidate, &good)?;
+    let rollback = round(Mode::Original, &bad)?;
+    ensure!(candidate["direct"] == 0 && rollback == original, "routing");
+    let out = PathBuf::from(std::env::var("AUTO_REPORT")?);
+    let mut f = fs::File::create_new(out)?;
+    serde_json::to_writer_pretty(
+        &mut f,
+        &json!({"schema_version":1,"host":host()?,"broken":bad.sha,"verified":good.sha,"original":original,"shadow":shadow,"repaired":repaired,"candidate":candidate,"rollback":rollback}),
+    )?;
+    Ok(())
+}

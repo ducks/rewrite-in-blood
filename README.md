@@ -141,3 +141,32 @@ These samples exclude production integration, file permissions and concurrent ca
 See [development and releases](CONTRIBUTING.md), [precedents](docs/precedents.md), [evidence and safety](docs/protocol.md) and [roadmap](ROADMAP.md).
 
 The [saved run summaries](docs/evidence/) include source and target identities, every case decision and the original counterexamples. Use example run to regenerate a workspace with the raw streams. These summaries alone cannot be verified as captures.
+
+## Autotransfusion
+
+We used the Rust tool (G0) to guide a native Blood migration core (G1). G1 then prepared a fresh workspace for a second port (G2) of the **same Rust source**. One coding session authored both ports. The Rust CLI remains the default.
+
+`make auto-demo` replays [the recorded comparison](experiments/autotransfusion/recorded/summary.json). These are bounded checks of 11 command subsets. G0 accepted a supplied pair of identical wrong responses under its parity policy. Both Blood implementations requested contract review.
+
+```text
+Replay · G0 selected donor::run::verdict
+Shadow 100 supported versus contract_conflict
+Verified direct calls 0 rollback launches 0
+G1 baseline → repair → review → stale
+G2 baseline → repair → review → stale
+Recorded observations 60e06774fb71702f420a91a35f05a3cb0bba924e337886837a6d82f616d0218c
+Native subsets 11 of 30 Rust command families
+G0 contract 26/27
+G1 contract 27/27
+G2 contract 27/27
+G0-G1 agreement 24/27
+G0-G2 agreement 24/27
+G1-G2 agreement 26/27
+help three-way drift
+invalid shared divergence
+common-wrong shared divergence
+Limits: lexical selection, one-case evidence, external capture and packaging, no full CLI.
+Shared-context second port. Replay only. G2 smoke passed. Stop at G2.
+```
+
+See [the live rebuild, clean handoff and exclusions](experiments/autotransfusion/README.md). Use `make auto-test` for offline evaluator controls. A live comparison requires separately supplied G2 source.
