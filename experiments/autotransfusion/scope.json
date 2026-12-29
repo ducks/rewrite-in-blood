@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "unit": "30 top-level Rust command families, excluding clap help. Subsets never count as full coverage.",
+  "native_targets": {
+    "list": "no flags, ordered skill catalog",
+    "tree": "no flags, exact catalog",
+    "show": "skill name, exact body",
+    "guide": "language, exact body",
+    "context": "one name plus --with, ordered transitive prerequisites, unique; unknown returns 2",
+    "init": "--source subject --from rust --output work, draft and resources; collision returns 5",
+    "plan": "work --candidate qualified-name, narrow lexical selection, retain effects, fail on stale",
+    "next": "work, source drift or missing, failed, repaired observations",
+    "status": "work, same bounded resume decision",
+    "verify": "work, one exact reviewed UTF-8 case, status/stderr/stdout and freshness, mismatch 4",
+    "report": "work, local verdict and limits"
+  },
+  "outside_native": ["bridge","analyze","candidates","explain","graph","impact","eval","recheck","regression","corpus","compatibility","export","install","example","baseline","import","doctor","validate","assess"],
+  "contract": "JSON envelope v1 on stdout, errors on stderr. Preserve event order, bytes and termination. Canonicalize only JSON object order and insignificant whitespace in CLI envelopes. Compare init draft and resource bytes separately. Compare next and verify by declared action/status. Never normalize capture bytes. Additional operations remain gaps.",
+  "core": ["init","context","plan","missing","mismatch","repair","stale"],
+  "controls": ["omitted-skill","inverted-prerequisite","stale-success","nonzero","common-wrong"],
+  "prediction": {
+    "analyzer": "investigate, partial coverage. No numeric estimate",
+    "human": "Verdict should port directly. Expect different representations for filesystem, CLI and evidence. Full syntax analysis likely blocked by tree-sitter dependencies.",
+    "acceptance": "8 classifications, shadow catches a compiled fault, 0 original calls after verified selection, no launch on rollback. All seven workflow checks required before B.",
+    "rollback": "Keep G0 as the default. Discard an unsuccessful new workspace."
+  }
+}

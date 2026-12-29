@@ -1,0 +1,268 @@
+namespace pilot
+
+priv fn verdict(parity: bool, first: bool, second: bool) -> str {
+    if parity {
+        if first && second { return "supported" }
+        if !first && !second { return "contract_conflict" }
+    } else {
+        if first && !second { return "candidate_regression" }
+        if second && !first { return "possible_correction" }
+        if !first && !second { return "both_violate" }
+    }
+    "unresolved"
+}
+
+priv fn sha(s: str) -> str {
+    std.enc.hex_32(std.crypto.sha256(s))
+}
+
+priv fn bits() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+        let raw = std.sys.Stdio.read_all_bytes(4)?
+        if raw.len() != 3 { return 2 }
+        for i in 0..3 {
+            if raw.byte(i) != 48 && raw.byte(i) != 49 { return 2 }
+        }
+        std.sys.Stdio.write_out(verdict(raw.byte(0) == 49, raw.byte(1) == 49, raw.byte(2) == 49))?
+        0
+}
+
+test "parity alone is insufficient" {
+    assert verdict(true, false, false) == "contract_conflict"
+    assert sha("abc").len() == 64
+}
+
+@derive(std.Json)
+priv struct Skill { name: str, r#requires: Vec<str> }
+@derive(std.Json)
+priv struct File { path: str, body: str }
+@derive(std.Json)
+priv struct Bundle { catalog: str, skills: Vec<Skill>, files: Vec<File> }
+@derive(std.Json)
+priv struct Entry { body: str, path: str, sha256: str }
+
+priv fn body(b: Bundle, path: str) -> str {
+    for f in b.files {
+        if f.path == path { return f.body.clone() }
+    }
+    ""
+}
+
+priv fn token(s: str) -> bool {
+    if s.is_empty() || s.len() > 120 { return false }
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if !(c >= 97 && c <= 122 || c >= 65 && c <= 90 || c >= 48 && c <= 57 || c == 45 || c == 95) { return false }
+    }
+    true
+}
+
+priv fn visit(b: Bundle, name: str, mut seen: Vec<str>, mut out: Vec<Entry>, depth: u64) -> bool {
+    if seen.contains(name) { return true }
+    if depth > 32 || !token(name) { return false }
+    for s in b.skills {
+        if s.name == name {
+            let path = "skills/${name}/SKILL.md"
+            let text = body(b, path)
+            if text.is_empty() { return false }
+            for dep in s.r#requires {
+                if !visit(b, dep, mut seen, mut out, depth+1) { return false }
+            }
+            seen.push(name.clone())
+            out.push(Entry { path: path, sha256: sha(text), body: text })
+            return true
+        }
+    }
+    false
+}
+
+priv fn reply(kind: str, data: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let key = std.json.encode(kind)
+    std.sys.Stdio.write_out("{\"data\":${data},\"kind\":${key},\"schema_version\":1}\n")?
+    0
+}
+
+priv fn error(code: u8, message: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let msg = std.json.encode(message)
+    std.sys.Stdio.write_err_bytes("{\"data\":{\"code\":${code},\"message\":${msg}},\"kind\":\"error\",\"schema_version\":1}\n")?
+    code
+}
+
+priv fn read(p: str) -> str needs { std.sys.Fs } {
+    let value: Option<str> = try std.sys.Fs.read_text(p)
+    if value is .Some(data) { return data }
+    ""
+}
+
+priv fn dispatch(a: Vec<str>, b: Bundle) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    if a.len() < 2 || a[0] != "--json" { return error(2, "expected --json COMMAND")? }
+    let op = a[1]
+    if op == "--help" && a.len() == 2 {
+        return reply("help", std.json.encode("Usage: rib --json list|tree|show|guide|context|init|plan|status|next|verify|report"))?
+    }
+    if (op == "list" || op == "tree") && a.len() == 2 { return reply(op,b.catalog)? }
+    if (op == "show" || op == "guide") && a.len() == 3 {
+        let path = if op == "show" { "skills/${a[2]}/SKILL.md" } else { "guides/${a[2]}.md" }
+        let text = body(b,path)
+        if text.is_empty() { return error(2,"missing resource")? }
+        return reply(op,std.json.encode(text))?
+    }
+    if op == "context" && a.len() >= 3 && a.len() % 2 == 1 {
+        let seen: Vec<str> = []
+        let out: Vec<Entry> = []
+        for i in 2..a.len() {
+            if i % 2 == 0 {
+                if !visit(b,a[i],mut seen,mut out,0) { return error(2,"unknown skill ${a[i]}")? }
+            } else if a[i] != "--with" { return error(2,"expected --with")? }
+        }
+        return reply(op,std.json.encode(out))?
+    }
+    workspace(a,b)?
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() { return bits()? }
+        let .Ok(bundle) = try std.json.decode<Bundle>(read("bundle.json")) else { return error(5,"invalid bundle")? }
+        dispatch(args,bundle)?
+    }
+}
+
+priv fn stamp() -> str needs { std.sys.Fs } {
+    let names = read("subject/files.txt").split("\n")
+    if names.len() > 128 { return "" }
+    let pairs: Vec<str> = []
+    for name in names {
+        if !name.ends_with(".rs") || name.starts_with("/") || name.contains("..") { return "" }
+        let data = read("subject/${name}")
+        if data.is_empty() { return "" }
+        let key = std.json.encode(name)
+        pairs.push("${key}: \"${sha(data)}\"")
+    }
+    let inner = std.text.join(pairs,", ")
+    sha("{${inner}}")
+}
+
+priv fn write(path: str, data: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let p = "work/${path}"
+    std.sys.Fs.make_dir_all(std.path.parent(p) ?? "work")?
+    std.sys.write_text(p,data)?
+}
+
+priv fn init(b: Bundle, source: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    if std.sys.Fs.exists("work")? { return error(5,"output exists or inside source")? }
+    for f in b.files {
+        if f.path.starts_with("/") || f.path.contains("..") { return error(5,"invalid resource")? }
+        write(f.path,f.body)?
+    }
+    write("AGENTS.md",body(b,"templates/entry.md"))?
+    write("CLAUDE.md",body(b,"templates/entry.md"))?
+    write(".arf/roadmap.arf",body(b,"templates/roadmap.arf"))?
+    write(".arf/specs/migration.arf",body(b,"templates/migration.arf"))?
+    write("artifacts/source.sha256",source)?
+    write("migration.json","{\"schema_version\":1,\"source\":\"subject\",\"from\":\"rust\",\"intent\":\"port-one-slice\",\"snapshot\":\"${source}\"}")?
+    reply("init","{\"created\":\"work\",\"draft\":true,\"intent\":\"port-one-slice\"}")?
+}
+
+priv fn select(id: str) -> str needs { std.sys.Fs } {
+    let parts = id.split("::")
+    let name = parts[parts.len()-1]
+    if !token(name) { return "" }
+    let hits: Vec<str> = []
+    for file in read("subject/files.txt").split("\n") {
+        let text = read("subject/${file}")
+        let decl = text.split("fn ${name}(")
+        if decl.len() == 2 {
+            if parts.len() > 1 && !file.ends_with("/${parts[parts.len()-2]}.rs") { continue }
+            let fragment = decl[1].split("\n}")[0]
+            if fragment.contains("fs::") || fragment.contains("write(") || fragment.contains("Command::") {
+                hits.push("retain")
+            } else if fragment.contains("callback(") || fragment.contains("dyn ") || fragment.contains("!(") {
+                hits.push("investigate")
+            } else { hits.push("compare") }
+        }
+    }
+    if hits.len() == 1 { hits[0].clone() } else { "" }
+}
+
+@derive(std.Json)
+priv struct Contract {
+    schema_version: u64,
+    source: str,
+    policy: str,
+    id: str,
+    input: str,
+    expected: str,
+}
+@derive(std.Json)
+priv struct Evidence {
+    schema_version: u64,
+    contract: str,
+    target: str,
+}
+@derive(std.Json)
+priv struct Exit { schema_version: u64, termination: str, code: u64 }
+
+priv fn capture(side: str, spec: Contract) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let p = "work/captures/trial/${side}/${spec.id}"
+    for f in ["stdin","stdout","stderr","exit.json"] {
+        if !std.sys.Fs.exists("${p}/${f}")? { return "" }
+    }
+    let .Ok(status) = try std.json.decode<Exit>(read("${p}/exit.json")) else { return "" }
+    if status.termination != "exit" || status.schema_version != 1 || status.code > 255 { return "" }
+    let input = std.sys.Fs.read("${p}/stdin")?
+    let stdout = std.sys.Fs.read("${p}/stdout")?
+    let stderr = std.sys.Fs.read("${p}/stderr")?
+    if std.enc.hex_32(std.crypto.sha256(input)) != spec.input { return "" }
+    sha("${status.code}:${std.enc.hex_32(std.crypto.sha256(stdout))}:${std.enc.hex_32(std.crypto.sha256(stderr))}")
+}
+
+priv fn action(source: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    let state = read("work/artifacts/decision")
+    if state == "retain" || state == "investigate" { return state.clone() }
+    if state != "compare" { return "plan" }
+    if !std.sys.Fs.exists("work/artifacts/evidence.json")? { return "baseline" }
+    let spec = read("work/artifacts/contracts.json")
+    let .Ok(c) = try std.json.decode<Contract>(spec) else { return "stale" }
+    let .Ok(e) = try std.json.decode<Evidence>(read("work/artifacts/evidence.json")) else { return "stale" }
+    if c.schema_version != 1 || e.schema_version != 1 || c.source != source || !token(c.id) || c.policy != "exact" || sha(spec) != e.contract || e.target.len() != 64 || e.target != read("work/artifacts/target.sha256") { return "stale" }
+    let before = capture("source",c)?
+    let after = capture("target",c)?
+    if before.is_empty() || after.is_empty() { return "incomplete" }
+    let classification = verdict(before == after,before == c.expected,after == c.expected)
+    if classification == "supported" { return "review" }
+    if classification == "contract_conflict" { return "conflict" }
+    "repair"
+}
+
+priv fn workspace(a: Vec<str>, b: Bundle) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let op = a[1]
+    let src = stamp()
+    if op == "init" && a.len() == 8 && a[2] == "--source" && a[3] == "subject" && a[4] == "--from" && a[5] == "rust" && a[6] == "--output" && a[7] == "work" {
+        if src.is_empty() { return error(5,"invalid snapshot")? }
+        return init(b,src)?
+    }
+    if a.len() < 3 || a[2] != "work" { return error(2,"invalid arguments")? }
+    if src.is_empty() || src != read("work/artifacts/source.sha256") {
+        if op == "next" || op == "status" { return reply(op,"{\"next\":\"stale\"}")? }
+        return error(5,"stale source")?
+    }
+    if op == "plan" && a.len() == 5 && a[3] == "--candidate" {
+        let id = a[4]
+        let decision = select(id)
+        if decision.is_empty() || id.contains("/") || id.contains("\n") { return error(5,"unknown or ambiguous candidate")? }
+        let doc = "{\"schema_version\":1,\"candidate\":${std.json.encode(id)},\"decision\":\"${decision}\",\"analysis\":\"${src}\"}"
+        write("artifacts/selection.json",doc)?
+        write("artifacts/decision",decision)?
+        write("artifacts/plan.md","# Draft ${id}\nDecision ${decision} after lexical scan for writes or callbacks. Dependencies and dynamic dispatch remain unverified.\n1. Read context rib-port with rib-bridge. Keep effects in Rust.\n2. Capture baseline and a failing edge before authoring a fresh Blood implementation from subject.\n3. Compare exact stdout, stderr and exit. Reject stale inputs. Run verify and review exclusions.\n4. To roll back keep the Rust caller.\n")?
+        return reply(op,doc)?
+    }
+    if a.len() != 3 || !(op == "next" || op == "status" || op == "verify" || op == "report") { return error(2,"invalid arguments")? }
+    let next = action(src)?
+    if op == "verify" && next != "review" {
+        if next == "repair" || next == "conflict" { return error(4,next)? }
+        return error(5,next)?
+    }
+    let count: u64 = if next == "review" || next == "repair" || next == "conflict" { 1 } else { 0 }
+    reply(op,"{\"next\":\"${next}\",\"executed\":${count},\"limit\":\"one exact supplied case\",\"release_ready\":false}")?
+}

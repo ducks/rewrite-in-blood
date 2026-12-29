@@ -1,0 +1,336 @@
+{
+  "broken": "ee173fff38212c95cf81e8ad4e721a8d4aa82220896f6ada1e22cbcad6fed9b9",
+  "candidate": {
+    "accepted": [
+      "111"
+    ],
+    "direct": 0,
+    "launches": 8,
+    "mode": "candidate",
+    "rows": [
+      {
+        "blood": "both_violate",
+        "case": "000",
+        "effective": "both_violate",
+        "expected": "both_violate",
+        "rust": null
+      },
+      {
+        "blood": "possible_correction",
+        "case": "001",
+        "effective": "possible_correction",
+        "expected": "possible_correction",
+        "rust": null
+      },
+      {
+        "blood": "candidate_regression",
+        "case": "010",
+        "effective": "candidate_regression",
+        "expected": "candidate_regression",
+        "rust": null
+      },
+      {
+        "blood": "unresolved",
+        "case": "011",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": null
+      },
+      {
+        "blood": "contract_conflict",
+        "case": "100",
+        "effective": "contract_conflict",
+        "expected": "contract_conflict",
+        "rust": null
+      },
+      {
+        "blood": "unresolved",
+        "case": "101",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": null
+      },
+      {
+        "blood": "unresolved",
+        "case": "110",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": null
+      },
+      {
+        "blood": "supported",
+        "case": "111",
+        "effective": "supported",
+        "expected": "supported",
+        "rust": null
+      }
+    ]
+  },
+  "host": "0e48850d1fbafeb42c73cd3f2fcb2873ae19ea82fb3841bac7463d854fb88b73",
+  "original": {
+    "accepted": [
+      "111"
+    ],
+    "direct": 8,
+    "launches": 0,
+    "mode": "original",
+    "rows": [
+      {
+        "blood": null,
+        "case": "000",
+        "effective": "both_violate",
+        "expected": "both_violate",
+        "rust": "both_violate"
+      },
+      {
+        "blood": null,
+        "case": "001",
+        "effective": "possible_correction",
+        "expected": "possible_correction",
+        "rust": "possible_correction"
+      },
+      {
+        "blood": null,
+        "case": "010",
+        "effective": "candidate_regression",
+        "expected": "candidate_regression",
+        "rust": "candidate_regression"
+      },
+      {
+        "blood": null,
+        "case": "011",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "100",
+        "effective": "contract_conflict",
+        "expected": "contract_conflict",
+        "rust": "contract_conflict"
+      },
+      {
+        "blood": null,
+        "case": "101",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "110",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "111",
+        "effective": "supported",
+        "expected": "supported",
+        "rust": "supported"
+      }
+    ]
+  },
+  "repaired": {
+    "accepted": [
+      "111"
+    ],
+    "direct": 8,
+    "launches": 8,
+    "mode": "shadow",
+    "rows": [
+      {
+        "blood": "both_violate",
+        "case": "000",
+        "effective": "both_violate",
+        "expected": "both_violate",
+        "rust": "both_violate"
+      },
+      {
+        "blood": "possible_correction",
+        "case": "001",
+        "effective": "possible_correction",
+        "expected": "possible_correction",
+        "rust": "possible_correction"
+      },
+      {
+        "blood": "candidate_regression",
+        "case": "010",
+        "effective": "candidate_regression",
+        "expected": "candidate_regression",
+        "rust": "candidate_regression"
+      },
+      {
+        "blood": "unresolved",
+        "case": "011",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "contract_conflict",
+        "case": "100",
+        "effective": "contract_conflict",
+        "expected": "contract_conflict",
+        "rust": "contract_conflict"
+      },
+      {
+        "blood": "unresolved",
+        "case": "101",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "unresolved",
+        "case": "110",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "supported",
+        "case": "111",
+        "effective": "supported",
+        "expected": "supported",
+        "rust": "supported"
+      }
+    ]
+  },
+  "rollback": {
+    "accepted": [
+      "111"
+    ],
+    "direct": 8,
+    "launches": 0,
+    "mode": "original",
+    "rows": [
+      {
+        "blood": null,
+        "case": "000",
+        "effective": "both_violate",
+        "expected": "both_violate",
+        "rust": "both_violate"
+      },
+      {
+        "blood": null,
+        "case": "001",
+        "effective": "possible_correction",
+        "expected": "possible_correction",
+        "rust": "possible_correction"
+      },
+      {
+        "blood": null,
+        "case": "010",
+        "effective": "candidate_regression",
+        "expected": "candidate_regression",
+        "rust": "candidate_regression"
+      },
+      {
+        "blood": null,
+        "case": "011",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "100",
+        "effective": "contract_conflict",
+        "expected": "contract_conflict",
+        "rust": "contract_conflict"
+      },
+      {
+        "blood": null,
+        "case": "101",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "110",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": null,
+        "case": "111",
+        "effective": "supported",
+        "expected": "supported",
+        "rust": "supported"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "shadow": {
+    "accepted": [
+      "111"
+    ],
+    "direct": 8,
+    "launches": 8,
+    "mode": "shadow",
+    "rows": [
+      {
+        "blood": "both_violate",
+        "case": "000",
+        "effective": "both_violate",
+        "expected": "both_violate",
+        "rust": "both_violate"
+      },
+      {
+        "blood": "possible_correction",
+        "case": "001",
+        "effective": "possible_correction",
+        "expected": "possible_correction",
+        "rust": "possible_correction"
+      },
+      {
+        "blood": "candidate_regression",
+        "case": "010",
+        "effective": "candidate_regression",
+        "expected": "candidate_regression",
+        "rust": "candidate_regression"
+      },
+      {
+        "blood": "unresolved",
+        "case": "011",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "supported",
+        "case": "100",
+        "effective": "contract_conflict",
+        "expected": "contract_conflict",
+        "rust": "contract_conflict"
+      },
+      {
+        "blood": "unresolved",
+        "case": "101",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "unresolved",
+        "case": "110",
+        "effective": "unresolved",
+        "expected": "unresolved",
+        "rust": "unresolved"
+      },
+      {
+        "blood": "supported",
+        "case": "111",
+        "effective": "supported",
+        "expected": "supported",
+        "rust": "supported"
+      }
+    ]
+  },
+  "verified": "a703198a7a5cc7dc069844d24476ce954129c17923a7ed8fe0914016fab162ab"
+}

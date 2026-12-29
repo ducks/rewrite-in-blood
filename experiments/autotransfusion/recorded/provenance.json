@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "slug": "autotransfusion",
+  "accession": null,
+  "authorship": "shared-context second port",
+  "author": "Codex in the same session",
+  "lineage": {
+    "G0": "active checkout including local Milestone 4, frozen before experiment",
+    "G1": "author used G0 context, self-analysis and plan, then wrote a new Blood package",
+    "G2": "same authoring session, new source under B after G1 gate, no solution files supplied"
+  },
+  "commit": "33a7415ab7f650dc8df23c381fe3df4120b85d8b",
+  "modified": [
+    "M Cargo.toml",
+    " M Makefile",
+    " M README.md",
+    " M ROADMAP.md",
+    " M assets.txt",
+    " M docs/protocol.md",
+    " M skills.json",
+    " M skills/rewrite-in-blood/SKILL.md",
+    " M skills/rib-assess/SKILL.md",
+    " M skills/rib-review/SKILL.md",
+    " M skills/rib-services/SKILL.md",
+    " M skills/rib-verify/SKILL.md",
+    " M src/catalog.rs",
+    " M src/cross/mod.rs",
+    " M src/donor/mod.rs",
+    " M src/donor/run.rs",
+    " M src/install.rs",
+    " M src/main.rs",
+    " M src/process.rs",
+    " M src/workspace.rs",
+    " M tests/cli.rs",
+    "?? corpus/v3-skills.json",
+    "?? docs/bridge.md",
+    "?? skills/rib-bridge/SKILL.md",
+    "?? skills/rib-shadow/SKILL.md",
+    "?? solutions/bridge/batch.blood",
+    "?? solutions/bridge/cases.json",
+    "?? solutions/bridge/host.py",
+    "?? solutions/bridge/lease/main.blood",
+    "?? solutions/bridge/lease/package.blood",
+    "?? solutions/bridge/verdict/main.blood",
+    "?? solutions/bridge/verdict/package.blood",
+    "?? src/bridge/bench.rs",
+    "?? src/bridge/experiment.rs",
+    "?? src/bridge/mod.rs",
+    "?? src/bridge/tests.rs",
+    "?? src/bridge/verify.rs"
+  ],
+  "inventory": "3e664508b5d3529f53051ec455c3a46dc71162ff0416d38be2ce1b24d790460e",
+  "rust_flags": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline"
+  ],
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "features": "default",
+  "blood": "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)",
+  "compiler_sha256": "9f0e646d41129a98fb8faf122af76083b81e15836d727d608e216f57b74d18e7",
+  "public_port_resources_in_G0_only": [
+    "corpus/dns/blood/main.blood",
+    "corpus/dns/blood/package.blood",
+    "corpus/ranks/blood/main.blood",
+    "corpus/ranks/blood/package.blood",
+    "corpus/top/blood/main.blood",
+    "corpus/top/blood/package.blood",
+    "solutions/bridge/batch.blood",
+    "solutions/bridge/lease/main.blood",
+    "solutions/bridge/lease/package.blood",
+    "solutions/bridge/verdict/main.blood",
+    "solutions/bridge/verdict/package.blood",
+    "solutions/go-dispatch/blood/main.blood",
+    "solutions/go-dispatch/blood/package.blood",
+    "solutions/python-order/blood/main.blood",
+    "solutions/python-order/blood/package.blood",
+    "solutions/rust-dispatch/blood/main.blood",
+    "solutions/rust-dispatch/blood/package.blood",
+    "solutions/rust-lease/blood/main.blood",
+    "solutions/rust-lease/blood/package.blood"
+  ],
+  "authoring_input_blood_sources": [],
+  "shared_resources": "21e036413b9a0746f28ba2dc19d5c45ee33dfc84727d3ac9decd8e902d0f09a8",
+  "rust_source": "60e06774fb71702f420a91a35f05a3cb0bba924e337886837a6d82f616d0218c",
+  "runtime": "Linux x86_64 ELF, libc and loader only in candidate sandbox",
+  "source_hashes": {
+    "G1": "7bfa2d16a46ac3f44f384807206324e68fbe6845ec4b758d20894cff61754fa4",
+    "G2": "ed50dcbc4bf292ea4ef64084a6f4bd4983e38dbed323fb8b8fa31b7a59491f83"
+  },
+  "artifacts": {
+    "G0": "f3a57753b58b59267e5659033f260c2af5a041aa153703087987bc6232b82767",
+    "G1": "a703198a7a5cc7dc069844d24476ce954129c17923a7ed8fe0914016fab162ab",
+    "G2": "ca2ddbbd4e15531a34072e2a78b579b8a63d64c7a2306e0dfa778d0d51abdd6a"
+  },
+  "rebuild_artifacts": {
+    "G0": "f3a57753b58b59267e5659033f260c2af5a041aa153703087987bc6232b82767",
+    "G1": "a703198a7a5cc7dc069844d24476ce954129c17923a7ed8fe0914016fab162ab",
+    "G2": "ca2ddbbd4e15531a34072e2a78b579b8a63d64c7a2306e0dfa778d0d51abdd6a"
+  },
+  "attempts": {
+    "G1": [
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "e99f4405d0ef99d800a2b40dd17180a66c3b277c35e0562349ef38e7148f175d",
+        "completed": false,
+        "diagnostic": "[check] rejected type_mismatch: `std.bytes.Bytes` does not support `[]` indexing; read with `b.byte(i)`, write with `b.set(i, x)`, and take a part with `b.view_of()[a..b]` (pilot.m"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "8eea6a141ed18989cfaf018cf29d149f1ca2131ff2192a43976257b8a94daf7d",
+        "completed": true,
+        "diagnostic": "ok: check",
+        "elapsed_seconds_from_log_mtimes": 0.153
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../pilot"
+        ],
+        "source": "8eea6a141ed18989cfaf018cf29d149f1ca2131ff2192a43976257b8a94daf7d",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../pilot",
+        "elapsed_seconds_from_log_mtimes": 0.95
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../wrong"
+        ],
+        "source": "df43674494d27d15b86cae9c41055f9763a41a7a8435e0903a38d84617499a6f",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../wrong",
+        "elapsed_seconds_from_log_mtimes": 0.373
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "3c3e5cd05aaa508963aebaf9dfed0f39067a893e5407e53198ad9abe6d02d61e",
+        "completed": false,
+        "diagnostic": "[load] rejected syntax_error: `requires` is a keyword; use `r#requires` to name it (main.blood) at main.blood:37:32"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "d4e02ce688f1b677681d7f56f41a7f0c8d248ca29ef14ec4b29c205e38e12182",
+        "completed": false,
+        "diagnostic": "[check] rejected service_wiring: `std.sys.Host` is the whole machine, and only a program root grants it: provide it in the body of `main` or a `test`, not in a closure there, and h"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "e93963dcd00671c5df9c615d1dfc590af9290675836d0de7df3693355ebfd392",
+        "completed": true,
+        "diagnostic": "ok: check",
+        "elapsed_seconds_from_log_mtimes": 0.557
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../rib"
+        ],
+        "source": "e93963dcd00671c5df9c615d1dfc590af9290675836d0de7df3693355ebfd392",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../rib",
+        "elapsed_seconds_from_log_mtimes": 1.877
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "60c655e5b4acb103be15495e5c9d51e474b720ccd2c3bea215e4c1e7f578a88e",
+        "completed": false,
+        "diagnostic": "[check] rejected untyped_literal: type variable ?0 is still open here; its type came from the slot type: annotate that type (pilot.workspace) at main.blood:262:81 (expr 287)"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "554b2f144796c1b08700fab52f2859ee92aeed6a1cd9108c54405285e0804a51",
+        "completed": false,
+        "diagnostic": "[check] rejected unhandled_failure: `pilot.reply` raises `std.sys.IoError`, which is not handled here \u2014 write `try ...`, or handle them with `catch` (pilot.workspace) at main.blood"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "e2bc34261f03e3af4e60f18d5dca6f38e3cc10aaa0780b90e5f97155547ba1ab",
+        "completed": true,
+        "diagnostic": "ok: check",
+        "elapsed_seconds_from_log_mtimes": 0.507
+      },
+      {
+        "command": [
+          "blood",
+          "test"
+        ],
+        "source": "e2bc34261f03e3af4e60f18d5dca6f38e3cc10aaa0780b90e5f97155547ba1ab",
+        "completed": true,
+        "diagnostic": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "elapsed_seconds_from_log_mtimes": 0.463
+      },
+      {
+        "command": [
+          "blood",
+          "lint"
+        ],
+        "source": "e2bc34261f03e3af4e60f18d5dca6f38e3cc10aaa0780b90e5f97155547ba1ab",
+        "completed": true,
+        "diagnostic": "ok: 0 lint findings",
+        "elapsed_seconds_from_log_mtimes": 0.08
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../rib"
+        ],
+        "source": "e2bc34261f03e3af4e60f18d5dca6f38e3cc10aaa0780b90e5f97155547ba1ab",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../rib",
+        "elapsed_seconds_from_log_mtimes": 2.28
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "7bfa2d16a46ac3f44f384807206324e68fbe6845ec4b758d20894cff61754fa4",
+        "completed": true,
+        "diagnostic": "ok: check",
+        "elapsed_seconds_from_log_mtimes": 0.077
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../rib"
+        ],
+        "source": "7bfa2d16a46ac3f44f384807206324e68fbe6845ec4b758d20894cff61754fa4",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../rib",
+        "elapsed_seconds_from_log_mtimes": 1.913
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "../mutant"
+        ],
+        "source": "6a44d586ea1907e2391b3b1993c89b547f42fbcce89cd58b7e350d519fde3c9e",
+        "completed": true,
+        "diagnostic": "ok: built pilot.main -> ../mutant",
+        "elapsed_seconds_from_log_mtimes": 2.07
+      },
+      {
+        "command": [
+          "blood",
+          "test"
+        ],
+        "source": "7bfa2d16a46ac3f44f384807206324e68fbe6845ec4b758d20894cff61754fa4",
+        "completed": true,
+        "diagnostic": "ok listed=0 picked=1 executed=0 passed=1 failed=0 skipped=0 refused=0 cached=1",
+        "elapsed_seconds_from_log_mtimes": 0.133
+      },
+      {
+        "command": [
+          "blood",
+          "lint"
+        ],
+        "source": "7bfa2d16a46ac3f44f384807206324e68fbe6845ec4b758d20894cff61754fa4",
+        "completed": true,
+        "diagnostic": "ok: 0 lint findings",
+        "elapsed_seconds_from_log_mtimes": 0.08
+      }
+    ],
+    "G2": [
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "f9cb43f74a87344dca6c5487bed436de4f3c42131de0e045cffc5a8f72e0ed7b",
+        "completed": false,
+        "diagnostic": "[check] rejected untyped_literal: the literal has no type from its slot: annotate the binding (`let n: u64 = 0`), suffix it (`1u64`), or type the field or parameter it fills (relay"
+      },
+      {
+        "command": [
+          "blood",
+          "check"
+        ],
+        "source": "ed50dcbc4bf292ea4ef64084a6f4bd4983e38dbed323fb8b8fa31b7a59491f83",
+        "completed": true,
+        "diagnostic": "ok: check",
+        "elapsed_seconds_from_log_mtimes": 0.37
+      },
+      {
+        "command": [
+          "blood",
+          "test"
+        ],
+        "source": "ed50dcbc4bf292ea4ef64084a6f4bd4983e38dbed323fb8b8fa31b7a59491f83",
+        "completed": true,
+        "diagnostic": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0",
+        "elapsed_seconds_from_log_mtimes": 0.717
+      },
+      {
+        "command": [
+          "blood",
+          "lint"
+        ],
+        "source": "ed50dcbc4bf292ea4ef64084a6f4bd4983e38dbed323fb8b8fa31b7a59491f83",
+        "completed": true,
+        "diagnostic": "main.blood:69:17: advice lint[manual_for_else] (relay.expand): manual search loop sets `ready` and breaks; use `for ... else` | fix: write `let ready = for ... { ... break false } ",
+        "elapsed_seconds_from_log_mtimes": 0.147
+      },
+      {
+        "command": [
+          "blood",
+          "build",
+          "-o",
+          "rib"
+        ],
+        "source": "ed50dcbc4bf292ea4ef64084a6f4bd4983e38dbed323fb8b8fa31b7a59491f83",
+        "completed": true,
+        "diagnostic": "ok: built relay.main -> rib",
+        "elapsed_seconds_from_log_mtimes": 3.867
+      }
+    ]
+  },
+  "guide_workspace": "6545054dd6f8d31ef344aa881f120877a1b3d1a552921fb5b8a66216d768a196",
+  "prediction": {
+    "candidate": "donor::run::verdict",
+    "reason": "partial coverage",
+    "decision": "investigate",
+    "confidence": null,
+    "estimated_effort": null,
+    "keep": [
+      "bridge::demo",
+      "donor::run::ledger",
+      "donor::run::simulate"
+    ],
+    "manual": {
+      "analyzer": "investigate, partial coverage. No numeric estimate",
+      "human": "Verdict should port directly. Expect different representations for filesystem, CLI and evidence. Full syntax analysis likely blocked by tree-sitter dependencies.",
+      "acceptance": "8 classifications, shadow catches a compiled fault, 0 original calls after verified selection, no launch on rollback. All seven workflow checks required before B.",
+      "rollback": "Keep G0 as the default. Discard an unsuccessful new workspace."
+    },
+    "observed": "Verdict direct. CLI and evidence needed new representations. The AST remained outside native scope.",
+    "surprise": "The actual verifier accepts equal wrong answers under parity. The caller needs independent expected bytes even with a correct verdict classifier."
+  },
+  "isolation": "Each candidate invocation uses a fresh mount namespace. The author session could see prior work. Public skill text references earlier experiments.",
+  "token_usage": null,
+  "authoring_cost": null,
+  "authoring_seconds": null,
+  "pilot_origin": "Opt-in Rust bridge test with the complete rebuilt G1 binary. The earlier component-only pilot remains in private authoring results.",
+  "public_artifact": "Frozen G0 Rust files, shared data and separate native executables. Only relative IDs appear in this export.",
+  "commands": [
+    "make auto-plan",
+    "make auto-test",
+    "make auto-demo",
+    "make auto-integration RUN=\"$run\" G2_SOURCE=\"$reviewed_package\"",
+    "make auto-report RUN=\"$run\""
+  ],
+  "interventions": [
+    "The author chose the verdict helper after reviewing partial coverage.",
+    "The reference scan exceeded its initial 1 MiB file cap. The bounded retry allowed 8 MiB.",
+    "Public resources were materialized separately from the binary.",
+    "Two Blood packages were authored in one session. No external model was called.",
+    "The G2 linter suggested a for-else rewrite. The tested source is unchanged."
+  ],
+  "not_observed": [
+    "independent second author",
+    "complete Rust CLI equivalence",
+    "production workload",
+    "BPM unavailable on PATH"
+  ]
+}

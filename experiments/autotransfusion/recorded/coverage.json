@@ -1,0 +1,337 @@
+{
+  "analyze": {
+    "invocations": {
+      "analyze": "Read syntax and manifests without running the project\n\nUsage: rib analyze [OPTIONS] --output <OUTPUT> <SOURCE>\n\nArguments:\n  <SOURCE>  \n\nOptions:\n      --json                           \n      --output <OUTPUT>                \n      --goal <GOAL>                    [default: pilot] [possible values: pilot, preserve-behavior, replace-dependency]\n      --dependency <DEPENDENCY>        \n      --operation <OPERATION>          \n      --component <COMPONENT>          \n      --configuration <CONFIGURATION>  [default: \"unexpanded default configuration\"]\n      --max-files <MAX_FILES>          [default: 512]\n      --max-bytes <MAX_BYTES>          [default: 4194304]\n      --max-edges <MAX_EDGES>          [default: 8192]\n      --max-depth <MAX_DEPTH>          [default: 24]\n      --explore                        \n      --annotations <ANNOTATIONS>      \n      --run <RUN>                      \n  -h, --help                           Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "assess": {
+    "invocations": {
+      "assess": "Snapshot declared files and evaluate reviewed features\n\nUsage: rib assess [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --file <FILE>                \n      --json                       \n      --review <REVIEW>            \n      --capability <CAPABILITY>    \n      --requirement <REQUIREMENT>  \n      --observation <OBSERVATION>  \n  -h, --help                       Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "baseline": {
+    "invocations": {
+      "baseline": "Seal a source-only baseline before porting\n\nUsage: rib baseline [OPTIONS] --run <RUN> <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "bridge": {
+    "invocations": {
+      "bridge": "Pilot the reviewed lease decision locally\n\nUsage: rib bridge [OPTIONS] <COMMAND>\n\nCommands:\n  plan        Materialize the embedded Rust specimen and its Crossmatching plan offline\n  demo        Build both ports and exercise cutover, loss and rollback in a new directory\n  verify      Test an explicitly trusted local build without committing decisions\n  report      Replay a verification without launching either program\n  check       Check an external receipt and local evidence offline\n  experiment  Compare the real donor verdict helper in a disposable caller\n  bench       Measure the verified artifact and a separate experimental batch build\n  decide      Preserve the single-line lease CLI. JSON mode adds route evidence\n  run         Apply the synthetic order queue once\n  rollback    Run the original queue without opening evidence or an artifact\n  help        Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge plan": "Materialize the embedded Rust specimen and its Crossmatching plan offline\n\nUsage: rib bridge plan [OPTIONS] <OUTPUT>\n\nArguments:\n  <OUTPUT>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge demo": "Build both ports and exercise cutover, loss and rollback in a new directory\n\nUsage: rib bridge demo [OPTIONS] <OUTPUT>\n\nArguments:\n  <OUTPUT>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge verify": "Test an explicitly trusted local build without committing decisions\n\nUsage: rib bridge verify [OPTIONS] <PLAN> <ARTIFACT> <OUTPUT>\n\nArguments:\n  <PLAN>      \n  <ARTIFACT>  \n  <OUTPUT>    \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge report": "Replay a verification without launching either program\n\nUsage: rib bridge report [OPTIONS] <VERIFICATION>\n\nArguments:\n  <VERIFICATION>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge check": "Check an external receipt and local evidence offline\n\nUsage: rib bridge check [OPTIONS] <VERIFICATION> <RECEIPT>\n\nArguments:\n  <VERIFICATION>  \n  <RECEIPT>       \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge experiment": "Compare the real donor verdict helper in a disposable caller\n\nUsage: rib bridge experiment [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "bridge bench": "Measure the verified artifact and a separate experimental batch build\n\nUsage: rib bridge bench [OPTIONS] <ARTIFACT> <VERIFICATION> <RECEIPT>\n\nArguments:\n  <ARTIFACT>      \n  <VERIFICATION>  \n  <RECEIPT>       \n\nOptions:\n      --full  \n      --json  \n  -h, --help  Print help\n\n",
+      "bridge decide": "Preserve the single-line lease CLI. JSON mode adds route evidence\n\nUsage: rib bridge decide [OPTIONS]\n\nOptions:\n      --json                         \n      --mode <MODE>                  [default: original] [possible values: original, shadow, candidate]\n      --artifact <ARTIFACT>          \n      --sha256 <SHA256>              SHA-256 of the reviewed executable for shadow\n      --verification <VERIFICATION>  \n      --receipt <RECEIPT>            Independently retained verification.json SHA-256 for candidate\n      --fallback                     \n  -h, --help                         Print help\n\n",
+      "bridge run": "Apply the synthetic order queue once\n\nUsage: rib bridge run [OPTIONS]\n\nOptions:\n      --json                         \n      --mode <MODE>                  [default: original] [possible values: original, shadow, candidate]\n      --artifact <ARTIFACT>          \n      --sha256 <SHA256>              SHA-256 of the reviewed executable for shadow\n      --verification <VERIFICATION>  \n      --receipt <RECEIPT>            Independently retained verification.json SHA-256 for candidate\n      --fallback                     \n  -h, --help                         Print help\n\n",
+      "bridge rollback": "Run the original queue without opening evidence or an artifact\n\nUsage: rib bridge rollback [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "candidates": {
+    "invocations": {
+      "candidates": "Rank first experiments in a saved snapshot\n\nUsage: rib candidates [OPTIONS] <ANALYSIS>\n\nArguments:\n  <ANALYSIS>  \n\nOptions:\n      --json           \n      --limit <LIMIT>  [default: 5]\n  -h, --help           Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "compatibility": {
+    "invocations": {
+      "compatibility": "Read capability records and optionally validate local observations\n\nUsage: rib compatibility [OPTIONS] <COMMAND>\n\nCommands:\n  list      \n  search    \n  show      \n  matrix    \n  validate  \n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n",
+      "compatibility list": "Usage: rib compatibility list [OPTIONS]\n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n",
+      "compatibility search": "Usage: rib compatibility search [OPTIONS] <QUERY>\n\nArguments:\n  <QUERY>  \n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n",
+      "compatibility show": "Usage: rib compatibility show [OPTIONS] <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n",
+      "compatibility matrix": "Usage: rib compatibility matrix [OPTIONS] --from <FROM>\n\nOptions:\n      --from <FROM>  \n      --json         \n      --run <RUN>    \n  -h, --help         Print help\n\n",
+      "compatibility validate": "Usage: rib compatibility validate [OPTIONS]\n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "context": {
+    "invocations": {
+      "context": "Assemble ordered prerequisites, practices and optional official syntax\n\nUsage: rib context [OPTIONS] <NAME>\n\nArguments:\n  <NAME>  \n\nOptions:\n      --json                 \n      --with <WITH>          \n      --from <FROM>          \n      --official             \n      --upstream <UPSTREAM>  Verify a local copy of the pinned official bundle and include the skill\n  -h, --help                 Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "one name plus --with, ordered transitive prerequisites, unique; unknown returns 2",
+    "tests": [
+      "context",
+      "cycle",
+      "broken-link",
+      "unknown"
+    ]
+  },
+  "corpus": {
+    "invocations": {
+      "corpus": "Inspect or execute the embedded donor corpus\n\nUsage: rib corpus [OPTIONS] <COMMAND>\n\nCommands:\n  dispatch  Demonstrate a FIFO error and repair using Go and Blood\n  list      \n  show      \n  run       \n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "corpus dispatch": "Demonstrate a FIFO error and repair using Go and Blood\n\nUsage: rib corpus dispatch [OPTIONS] --output <OUTPUT>\n\nOptions:\n      --json             \n      --output <OUTPUT>  \n  -h, --help             Print help\n\n",
+      "corpus list": "Usage: rib corpus list [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "corpus show": "Usage: rib corpus show [OPTIONS] <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "corpus run": "Usage: rib corpus run [OPTIONS] --output <OUTPUT> <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --json                   \n      --output <OUTPUT>        \n      --negative               \n      --toolchain <TOOLCHAIN>  [default: blood]\n  -h, --help                   Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "doctor": {
+    "invocations": {
+      "doctor": "Probe installed tools in isolation\n\nUsage: rib doctor [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "eval": {
+    "invocations": {
+      "eval": "Prepare an isolated BW-006 arm or inspect a simulated evaluation\n\nUsage: rib eval [OPTIONS] <COMMAND>\n\nCommands:\n  prepare   \n  dry-run   \n  validate  \n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "eval prepare": "Usage: rib eval prepare [OPTIONS] --condition <CONDITION> --output <OUTPUT> <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --condition <CONDITION>  \n      --json                   \n      --output <OUTPUT>        \n  -h, --help                   Print help\n\n",
+      "eval dry-run": "Usage: rib eval dry-run [OPTIONS] <ID>\n\nArguments:\n  <ID>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "eval validate": "Usage: rib eval validate [OPTIONS] <DIRECTORY>\n\nArguments:\n  <DIRECTORY>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "example": {
+    "invocations": {
+      "example": "Run only embedded, reviewed examples\n\nUsage: rib example [OPTIONS] <COMMAND>\n\nCommands:\n  list  \n  run   \n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "example list": "Usage: rib example list [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "example run": "Usage: rib example run [OPTIONS] --output <OUTPUT> <NAME>\n\nArguments:\n  <NAME>  \n\nOptions:\n      --json             \n      --output <OUTPUT>  \n  -h, --help             Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "explain": {
+    "invocations": {
+      "explain": "Usage: rib explain [OPTIONS] <ANALYSIS> <ID>\n\nArguments:\n  <ANALYSIS>  \n  <ID>        \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "export": {
+    "invocations": {
+      "export": "Write an allowlisted file for downstream review\n\nUsage: rib export [OPTIONS] <COMMAND>\n\nCommands:\n  bloodwork  \n  help       Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "export bloodwork": "Usage: rib export bloodwork [OPTIONS] --output <OUTPUT> <RUN>\n\nArguments:\n  <RUN>  \n\nOptions:\n      --json             \n      --output <OUTPUT>  \n  -h, --help             Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "graph": {
+    "invocations": {
+      "graph": "Usage: rib graph [OPTIONS] --focus <FOCUS> <ANALYSIS>\n\nArguments:\n  <ANALYSIS>  \n\nOptions:\n      --focus <FOCUS>    \n      --json             \n      --format <FORMAT>  [default: dot] [possible values: dot, json]\n  -h, --help             Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "guide": {
+    "invocations": {
+      "guide": "Usage: rib guide [OPTIONS] <LANGUAGE>\n\nArguments:\n  <LANGUAGE>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "language, exact body",
+    "tests": [
+      "guide"
+    ]
+  },
+  "impact": {
+    "invocations": {
+      "impact": "Usage: rib impact [OPTIONS] <BEFORE> <AFTER>\n\nArguments:\n  <BEFORE>  \n  <AFTER>   \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "import": {
+    "invocations": {
+      "import": "Seal supplied captures under captures/RUN as unauthenticated observations\n\nUsage: rib import [OPTIONS] --run <RUN> <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --json       \n      --run <RUN>  \n  -h, --help       Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "init": {
+    "invocations": {
+      "init": "Create a separate draft workspace from metadata only\n\nUsage: rib init [OPTIONS] --source <SOURCE> --from <FROM> --output <OUTPUT>\n\nOptions:\n      --json             \n      --source <SOURCE>  \n      --from <FROM>      \n      --output <OUTPUT>  \n      --intent <INTENT>  [default: port-one-slice]\n  -h, --help             Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "--source subject --from rust --output work, draft and resources; collision returns 5",
+    "tests": [
+      "init",
+      "collision"
+    ]
+  },
+  "install": {
+    "invocations": {
+      "install": "Install local discovery entries in an initialized migration workspace\n\nUsage: rib install [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --agent <AGENT>  [default: all] [possible values: codex, claude, claux, all]\n      --json           \n  -h, --help           Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "list": {
+    "invocations": {
+      "list": "Usage: rib list [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "no flags, ordered skill catalog",
+    "tests": [
+      "list"
+    ]
+  },
+  "next": {
+    "invocations": {
+      "next": "Resume at the earliest evidence gap\n\nUsage: rib next [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "work, source drift or missing, failed, repaired observations",
+    "tests": [
+      "missing",
+      "mismatch",
+      "repair",
+      "stale",
+      "common-wrong",
+      "nonzero",
+      "empty",
+      "policy",
+      "substitution",
+      "missing-case"
+    ]
+  },
+  "plan": {
+    "invocations": {
+      "plan": "Create a new draft migration workspace\n\nUsage: rib plan [OPTIONS] --candidate <CANDIDATE> --output <OUTPUT> <ANALYSIS>\n\nArguments:\n  <ANALYSIS>  \n\nOptions:\n      --candidate <CANDIDATE>  \n      --json                   \n      --output <OUTPUT>        \n  -h, --help                   Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "work --candidate qualified-name, narrow lexical selection, retain effects, fail on stale",
+    "tests": [
+      "plan",
+      "stale-plan",
+      "retain",
+      "unknown-call"
+    ]
+  },
+  "recheck": {
+    "invocations": {
+      "recheck": "Rebuild unchanged Blood against frozen original observations\n\nUsage: rib recheck [OPTIONS] --baseline <BASELINE> --toolchain <TOOLCHAIN> --output <OUTPUT>\n\nOptions:\n      --baseline <BASELINE>    \n      --json                   \n      --toolchain <TOOLCHAIN>  \n      --output <OUTPUT>        \n  -h, --help                   Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "regression": {
+    "invocations": {
+      "regression": "Compare two saved runs without executing code\n\nUsage: rib regression [OPTIONS] <COMMAND>\n\nCommands:\n  report  \n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n",
+      "regression report": "Usage: rib regression report [OPTIONS] <BASELINE> <CANDIDATE>\n\nArguments:\n  <BASELINE>   \n  <CANDIDATE>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "report": {
+    "invocations": {
+      "report": "Write a local review to artifacts/report.md\n\nUsage: rib report [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "work, local verdict and limits",
+    "tests": [
+      "report"
+    ]
+  },
+  "show": {
+    "invocations": {
+      "show": "Usage: rib show [OPTIONS] <NAME>\n\nArguments:\n  <NAME>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "skill name, exact body",
+    "tests": [
+      "show"
+    ]
+  },
+  "status": {
+    "invocations": {
+      "status": "Inspect established and missing evidence without running project code\n\nUsage: rib status [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "work, same bounded resume decision",
+    "tests": [
+      "status"
+    ]
+  },
+  "tree": {
+    "invocations": {
+      "tree": "Show dependency graph and practices\n\nUsage: rib tree [OPTIONS]\n\nOptions:\n      --json  \n  -h, --help  Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "no flags, exact catalog",
+    "tests": [
+      "tree"
+    ]
+  },
+  "validate": {
+    "invocations": {
+      "validate": "Check catalog, optional upstream checkout and workspace\n\nUsage: rib validate [OPTIONS] [WORKSPACE]\n\nArguments:\n  [WORKSPACE]  \n\nOptions:\n      --json                 \n      --upstream <UPSTREAM>  \n  -h, --help                 Print help\n\n"
+    },
+    "G0": "inventory only",
+    "descendants": "unimplemented",
+    "boundary": "outside subset",
+    "tests": []
+  },
+  "verify": {
+    "invocations": {
+      "verify": "Recompare saved bytes. Never execute the workspace\n\nUsage: rib verify [OPTIONS] <WORKSPACE>\n\nArguments:\n  <WORKSPACE>  \n\nOptions:\n      --history <HISTORY>  \n      --json               \n  -h, --help               Print help\n\n"
+    },
+    "G0": "reference exercised",
+    "descendants": "native subset",
+    "boundary": "work, one exact reviewed UTF-8 case, status/stderr/stdout and freshness, mismatch 4",
+    "tests": [
+      "verify",
+      "verify-failure"
+    ]
+  }
+}

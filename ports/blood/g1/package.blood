@@ -1,0 +1,4 @@
+Package {
+    name: "pilot"
+    entry: "pilot.main"
+}

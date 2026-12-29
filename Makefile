@@ -91,3 +91,15 @@ bridge-bench-smoke: release
 	$(BRIDGE) bridge demo "$$work/run" > "$$work/demo.json"; \
 	receipt=$$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["repaired"]["verification"]["receipt"])' "$$work/demo.json"); \
 	$(BRIDGE) bridge bench "$$work/run/repaired" "$$work/run/repaired-verification" "$$receipt" > "$$work/bench.json"
+
+# Autotransfusion
+AUTO = python3 experiments/autotransfusion/run.py
+.PHONY: auto-plan auto-test auto-demo auto-freeze auto-baseline auto-build-g1 auto-gate auto-prepare-g2 auto-build-g2 auto-compare auto-report auto-integration
+auto-plan:
+	@cat experiments/autotransfusion/scope.json
+auto-test:
+	python3 -m unittest discover -s experiments/autotransfusion
+auto-demo:
+	@$(AUTO) demo
+auto-freeze auto-baseline auto-build-g1 auto-gate auto-prepare-g2 auto-build-g2 auto-compare auto-report auto-integration:
+	@$(AUTO) $(@:auto-%=%) $(if $(RUN),--run "$(RUN)") $(if $(G2_SOURCE),--g2 "$(G2_SOURCE)")

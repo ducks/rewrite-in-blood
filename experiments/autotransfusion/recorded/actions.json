@@ -1,0 +1,14 @@
+{
+  "G1": [
+    "baseline",
+    "repair",
+    "review",
+    "stale"
+  ],
+  "G2": [
+    "baseline",
+    "repair",
+    "review",
+    "stale"
+  ]
+}

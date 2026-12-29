@@ -11,3 +11,7 @@ BW-006 has a file proposal and four simulated conditions. A downstream importer 
 [Universal Donor](docs/bridge.md) exercises local caller selection, verification and rollback with the lease queue. Native and Wasm adapters are isolated probes.
 
 For Autotransfusion, investigate `donor::run::verdict`. Check reachability at each caller, independent evidence classifications, failure handling and cost before considering any live integration. Keep verification and evidence I/O in Rust.
+
+## Autotransfusion
+
+The [shared-context experiment](experiments/autotransfusion/README.md) reached G2. Keep the original Rust tool in service. The next useful experiment is a second author working from the same G1 handoff under independent isolation. Extend evidence freshness and multi-case contracts before considering wider use. Stop the chain at G2.
