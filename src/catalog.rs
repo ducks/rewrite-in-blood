@@ -26,6 +26,14 @@ pub struct Pin {
 pub fn pin() -> Result<Pin> {
     Ok(toml::from_str(content("upstream/blood.lock.toml")?)?)
 }
+/// Capture policy is separate from the hashed workspace assets. Keep the
+/// observed label in evidence, including when the raw release is used.
+pub fn capture_compiler(version: &str) -> Result<bool> {
+    let packaged = pin()?.compiler;
+    let releases: BTreeMap<String, String> = toml::from_str(include_str!("compiler-images.toml"))?;
+    Ok(version == packaged || releases.get(&packaged).is_some_and(|raw| raw == version))
+}
+
 pub fn upstream(dir: Option<&Path>) -> Result<()> {
     let p = pin()?;
     ensure!(

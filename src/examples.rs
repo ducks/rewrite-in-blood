@@ -121,7 +121,7 @@ pub fn run(name: &str, w: &Path) -> Result<Value> {
     }
     let compiler = probe("blood")?;
     ensure!(
-        compiler == pin()?.compiler,
+        capture_compiler(&compiler)?,
         "blocked: incompatible Blood {compiler}"
     );
     let blood = tool("blood")?;

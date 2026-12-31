@@ -336,6 +336,6 @@ fn doctor() -> Result<Value> {
     for name in ["rustc", "python3", "go", "cc", "clang", "blood", "arf"] {
         v[name] = json!(process::probe(name).unwrap_or_else(|e| e.to_string()));
     }
-    v["blood_match"] = json!(v["blood"] == pin()?.compiler);
+    v["blood_match"] = json!(capture_compiler(string(&v, "blood")?)?);
     Ok(v)
 }

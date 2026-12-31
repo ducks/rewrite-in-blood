@@ -1,0 +1,5 @@
+# The raw x86_64 Linux image from the archive pinned by nix/blood.nix
+# (SHA-256 22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a).
+# autoPatchelfHook changes the image hash. Key by the complete packaged
+# identity so that a future compiler pin cannot inherit this pairing.
+"blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)" = "blood 0.0.23 (#304e45c1, store vintage #ce5d0f30)"
