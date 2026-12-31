@@ -124,7 +124,18 @@ fn supplied_capture_regressions() {
     let path = "captures/trial/tools.json";
     put(path, tools.clone());
     run(&import, 3);
-    tools["blood"] = json!("blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)");
+    let packaged = "blood 0.0.23 (#1b505c10, store vintage #ce5d0f30)";
+    let release = "blood 0.0.23 (#304e45c1, store vintage #ce5d0f30)";
+    for unknown in [
+        "blood 0.0.23 (#00000000, store vintage #ce5d0f30)",
+        "blood 0.0.23 (#304e45c1, store vintage #00000000)",
+        "blood 0.0.24 (#304e45c1, store vintage #ce5d0f30)",
+    ] {
+        tools["blood"] = json!(unknown);
+        put(path, tools.clone());
+        run(&import, 3);
+    }
+    tools["blood"] = json!(packaged);
     put(path, tools.clone());
     let fill = |state: &str, code: i32| {
         for side in ["source", "target"] {
@@ -159,12 +170,20 @@ fn supplied_capture_regressions() {
     );
     fs::rename(w.join("captures/trial"), w.join("captures/bad")).unwrap();
     fill("exit", 0);
+    tools["blood"] = json!(release);
     put(path, tools.clone());
     fs::rename(w.join("captures/trial"), w.join("captures/fresh")).unwrap();
     run(&["baseline", "out", "--run", "fresh"], 0);
     run(&["import", "out", "--run", "fresh"], 0);
     run(&verify, 0);
     let old = load(evidence);
+    assert_eq!(old["tools"]["blood"], release);
+    tools["blood"] = json!(packaged);
+    put("captures/fresh/tools.json", tools.clone());
+    run(&verify, 5);
+    tools["blood"] = json!(release);
+    put("captures/fresh/tools.json", tools.clone());
+    run(&verify, 0);
     for p in [
         "blood/main.blood",
         "fixtures/x",

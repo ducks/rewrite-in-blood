@@ -28,6 +28,8 @@ Operate in the generated directory. Keep original and target builds in separate 
 }
 ```
 
+Use the exact output of `blood --version` from the build. The Linux x86_64 release archive pinned in nix/blood.nix reports `#304e45c1` before packaging and `#1b505c10` after Nix changes the ELF loader path. Blood hashes the executable image. Schema 1 capture import, doctor and example runs recognize both complete version strings via src/compiler-images.toml. A matching version number or store vintage alone is insufficient. Changing even one supported label to the other after sealing invalidates verification. Other studies with their own compiler pins retain them.
+
 3. For each case save captures/trial1/source/ID/{stdin,stdout,stderr,exit.json}. Use separate raw files including empty streams. The following is a manual example for the reviewed Python exercise. Set ORIGINAL to the disposable source copy before starting. Repeat for each ID. Only use the exit record shown after a normal exit. Record signals, truncation, timeout or launch failure separately. Do not infer status from a shell pipeline.
 
 ```sh

@@ -147,8 +147,9 @@ pub fn evaluate(w: &Path, run: &str, origin: &str) -> Result<Value> {
     let base = format!("captures/{run}");
     let tools = get(w, &format!("{base}/tools.json"))?;
     ensure!(
-        string(&tools, "blood")? == pin()?.compiler,
-        "blocked: incompatible Blood identity"
+        capture_compiler(string(&tools, "blood")?)?,
+        "blocked: incompatible Blood identity {}",
+        string(&tools, "blood")?
     );
     string(&tools, "runtime")?;
     for k in ["source", "target"] {
