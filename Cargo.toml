@@ -1,6 +1,6 @@
 [package]
 name="rewrite-in-blood"
-version="20261227.1.0"
+version="20261231.0.0"
 repository="https://github.com/ducks/rewrite-in-blood"
 edition="2024"
 license="MIT"

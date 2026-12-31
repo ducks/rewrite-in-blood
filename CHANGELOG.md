@@ -1,3 +1,21 @@
+# 20261231.0.0
+
+Schema 1 capture import, doctor and examples now recognize the exact Linux x86_64 release and Nix-packaged images of Blood 0.0.23. Nix changes the ELF loader path, which changes the image ID. The verifier preserves the observed version and rejects changes to sealed evidence, unknown builds and unexpected store vintages.
+
+This release also includes the donor compatibility corpus, repository assessment, the lease bridge and the Autotransfusion experiment added since 20261227.1.0. These workflows retain their own toolchain policies.
+
+For Linux x86_64, download both assets into one directory and run
+
+```sh
+sha256sum -c rewrite-in-blood-20261231.0.0-x86_64-linux.tar.gz.sha256
+tar xzf rewrite-in-blood-20261231.0.0-x86_64-linux.tar.gz
+cd rewrite-in-blood-20261231.0.0-x86_64-linux
+./rewrite-in-blood validate
+./rewrite-in-blood doctor
+```
+
+Keep the previous binary for existing workspaces. For new captures record the exact output of `blood --version` from the compiler used.
+
 # 20261227.1.0
 
 ## What's new
