@@ -326,27 +326,28 @@ mod tests {
             root.join("discovery.json"),
             r#"{"parameters":[{"name":"n","min":1,"max":5}]}"#,
         )?;
-        let opts = |target: &str, out: &str| Options {
+        let cat = process::tool("cat")?;
+        let opts = |target: &Path, out: &str| Options {
             directory: root.into(),
             seed: 1,
             budget: 128,
-            source: Some("/bin/cat".into()),
+            source: Some(cat.clone()),
             target: Some(target.into()),
             output: Some(root.join(out)),
             replay: None,
         };
         assert!(
-            run(opts("/bin/true", "fail"))
+            run(opts(&process::tool("true")?, "fail"))
                 .unwrap_err()
                 .to_string()
                 .starts_with("mismatch")
         );
-        let mut replay = opts("/bin/cat", "pass");
+        let mut replay = opts(&cat, "pass");
         replay.replay = Some(root.join("fail/regression.json"));
         assert_eq!(run(replay)?["compared"], 5);
-        assert!(run(opts("/bin/cat", "pass")).is_err());
+        assert!(run(opts(&cat, "pass")).is_err());
         assert!(
-            run(opts("/bin/false", "broken"))
+            run(opts(&process::tool("false")?, "broken"))
                 .unwrap_err()
                 .to_string()
                 .starts_with("incomplete")
