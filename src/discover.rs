@@ -326,28 +326,34 @@ mod tests {
             root.join("discovery.json"),
             r#"{"parameters":[{"name":"n","min":1,"max":5}]}"#,
         )?;
-        let cat = process::tool("cat")?;
+        use std::os::unix::fs::PermissionsExt;
+        let shell = process::tool("sh")?;
+        let script = |name: &str, body: &str| -> Result<PathBuf> {
+            let path = root.join(name);
+            fs::write(&path, format!("#!{}\n{body}\n", shell.display()))?;
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o700))?;
+            Ok(path)
+        };
+        let reference = script("reference", "printf yes")?;
+        let different = script("different", "printf no")?;
+        let broken = script("broken-adapter", "exit 1")?;
         let opts = |target: &Path, out: &str| Options {
             directory: root.into(),
             seed: 1,
             budget: 128,
-            source: Some(cat.clone()),
+            source: Some(reference.clone()),
             target: Some(target.into()),
             output: Some(root.join(out)),
             replay: None,
         };
-        assert!(
-            run(opts(&process::tool("true")?, "fail"))
-                .unwrap_err()
-                .to_string()
-                .starts_with("mismatch")
-        );
-        let mut replay = opts(&cat, "pass");
+        let err = run(opts(&different, "fail")).unwrap_err();
+        assert!(err.to_string().starts_with("mismatch"), "{err:#}");
+        let mut replay = opts(&reference, "pass");
         replay.replay = Some(root.join("fail/regression.json"));
         assert_eq!(run(replay)?["compared"], 5);
-        assert!(run(opts(&cat, "pass")).is_err());
+        assert!(run(opts(&reference, "pass")).is_err());
         assert!(
-            run(opts(&process::tool("false")?, "broken"))
+            run(opts(&broken, "broken"))
                 .unwrap_err()
                 .to_string()
                 .starts_with("incomplete")
