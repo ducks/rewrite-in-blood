@@ -22,6 +22,27 @@ Same caller True
 
 Start with a working program and a reason to change it. The CLI creates a private workspace, selects guidance, fingerprints reviewed files and compares saved observations. Your agent reads the program, judges feasibility and writes Blood. Native comparisons execute reviewed embedded examples and donors with hand-authored reference ports. No translation service, deployment, model credentials or global agent setup.
 
+## Discover disagreements
+
+Create discovery.json in an experiment directory. Declare the ordered function parameters with inclusive i64 bounds, for example
+
+```json
+{"parameters":[{"name":"quantity","min":0,"max":500},{"name":"price","min":1,"max":10000}]}
+```
+
+Alternatively copy a simple parameter list into `{"signature":"quantity: u8, price: i32"}` to infer full type ranges. Supported types are i8, i16, i32, i64, u8, u16 and u32. No source code is evaluated. Use explicit bounds for narrower domains. Only independent ranges and one to eight arguments are supported.
+
+```sh
+rewrite-in-blood discover . --seed 42 --budget 128 --json
+rewrite-in-blood discover . --seed 42 --budget 128 --source ./reference --target ./candidate --output trial
+# After a mismatch and repair
+rewrite-in-blood discover . --replay trial/regression.json --source ./reference --target ./fixed --output retest
+```
+
+The first command generates inputs only. The second launches two **trusted** absolute or relative executable paths from the command line, once per input. Review both first. Each must read one JSON array from stdin, produce deterministic output, and exit zero in 500 ms with only LC_ALL=C in a fresh temporary directory. Use absolute interpreters. Process limits do not sandbox code. No command comes from a file.
+
+The generator tries limits, zero, neighbors, equal arguments and seeded random values, up to 4096 distinct cases or domain exhaustion. It compares raw stdout and stderr. A timeout, nonzero exit or truncation blocks the run. Exit 4 means disagreement. Keep the new directory private. report.json lists inputs and mismatch digests. regression.json keeps all failing inputs plus a smaller witness when found. Reduction tries up to 64 extra comparisons on the first failure and confirms its channel again. It cannot guarantee a global minimum. Replay uses the saved inputs in place of generation. These experiments are separate from sealed migration evidence. Passing a sample does not establish equivalence.
+
 ## What should move first?
 
 `make crossmatch-demo` compares a dispatch rule with a shorter wrapper. The wrapper reads the clock through a helper. The dispatch rule takes two timestamps as data, so the caller can replay a tie without controlling wall time.
