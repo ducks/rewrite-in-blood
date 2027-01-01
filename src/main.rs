@@ -11,6 +11,7 @@ use std::{
 mod bridge;
 mod catalog;
 mod cross;
+mod discover;
 mod donor;
 mod evidence;
 mod examples;
@@ -44,6 +45,8 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    /// Generate integer probes and optionally compare two trusted executables
+    Discover(discover::Options),
     /// Pilot the reviewed lease decision locally
     Bridge {
         #[command(subcommand)]
@@ -153,6 +156,7 @@ enum Cmd {
 fn run(cmd: Cmd, machine: bool) -> Result<Value> {
     let c = catalog()?;
     Ok(match cmd {
+        Cmd::Discover(opts) => discover::run(opts)?,
         Cmd::Bridge { action } => bridge::dispatch(action, machine)?,
         Cmd::Cross(cmd) => cross::dispatch(cmd)?,
         Cmd::Donor(cmd) => donor::dispatch(cmd)?,

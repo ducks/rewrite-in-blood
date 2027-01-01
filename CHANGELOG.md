@@ -1,3 +1,7 @@
+# 20270101.0.0
+
+Add seeded integer discovery, explicit differential execution, bounded shrinking and regression replay. Existing evidence formats are unchanged.
+
 # 20261231.0.0
 
 Schema 1 capture import, doctor and examples now recognize the exact Linux x86_64 release and Nix-packaged images of Blood 0.0.23. Nix changes the ELF loader path, which changes the image ID. The verifier preserves the observed version and rejects changes to sealed evidence, unknown builds and unexpected store vintages.
